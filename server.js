@@ -42,9 +42,12 @@ const qUpsert = db.prepare(`
   ON CONFLICT(id) DO UPDATE SET state = excluded.state, updated_at = excluded.updated_at
 `);
 
-// Progression par langue : espagnol = id du profil, chinois = "zh:" + id, anglais = "en:" + id
+// Progression par couple de langues. Depuis le français : espagnol = id du profil, chinois = "zh:" + id, anglais = "en:" + id
+// (clés d'origine). Sinon "<apprise>-<base>:" + id, ex. "es-en:" = espagnol appris depuis l'anglais.
+const PAIRS = ["zh", "en", "es-en", "en-es", "fr-en", "fr-es"];
+const statePaths = ["/api/state/:profile"].concat(PAIRS.map(p => `/api/${p}/state/:profile`));
 function stateKey(req){
-  const m = req.path.match(/^\/api\/(zh|en)\//);
+  const m = req.path.match(/^\/api\/([a-z]{2}(?:-[a-z]{2})?)\/state\//);
   return (m ? m[1] + ":" : "") + req.params.profile;
 }
 // Profils autorisés = ceux présents dans profile_meta (côté serveur = source de vérité)
@@ -134,7 +137,7 @@ app.post("/api/profiles", (req, res) => {
 });
 
 // Lire l'état d'un profil
-app.get(["/api/state/:profile", "/api/zh/state/:profile", "/api/en/state/:profile"], (req, res) => {
+app.get(statePaths, (req, res) => {
   const p = req.params.profile;
   if (!isValidProfile(p)) return res.status(404).json({ error: "unknown profile" });
   const row = qGet.get(stateKey(req));
@@ -156,10 +159,8 @@ function saveHandler(req, res) {
   qUpsert.run(stateKey(req), JSON.stringify(state), Date.now());
   res.json({ ok: true });
 }
-app.put("/api/state/:profile", saveHandler);
-app.post("/api/state/:profile", saveHandler);
-app.put(["/api/zh/state/:profile", "/api/en/state/:profile"], saveHandler);
-app.post(["/api/zh/state/:profile", "/api/en/state/:profile"], saveHandler);
+app.put(statePaths, saveHandler);
+app.post(statePaths, saveHandler);
 
 // Front statique
 // no-cache : le navigateur revalide à chaque fois (le service worker gère le hors-ligne)

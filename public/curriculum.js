@@ -233,7 +233,7 @@ const CURRICULUM = [
     sentences: [
       { fr: "Je cherche un appartement à louer.", es: ["Busco un piso para alquilar.", "Busco un apartamento de alquiler."], tense: "présent", tip: "En Espagne « el piso » = l'appartement." },
       { fr: "Combien coûte le loyer par mois ?", es: ["¿Cuánto cuesta el alquiler al mes?"], tense: "présent", tip: "« el alquiler » = le loyer, « al mes » = par mois." },
-      { fr: "Est-ce que les charges sont comprises ?", es: ["¿Los gastos están incluidos?"], tense: "présent", tip: "« los gastos » = les charges/frais." },
+      { fr: "Est-ce que les charges sont comprises ?", es: ["¿Los gastos están incluidos?", "¿Están incluidos los gastos?", "¿Están los gastos incluidos?"], tense: "présent", tip: "« los gastos » = les charges/frais." },
       { fr: "J'aimerais le visiter demain.", es: ["Me gustaría visitarlo mañana."], tense: "conditionnel", tip: "« visitarlo » = le visiter (lo = l'appart)." },
       { fr: "Quand est-ce que je peux emménager ?", es: ["¿Cuándo puedo mudarme?"], tense: "présent", tip: "« mudarme » = déménager/emménager." },
     ],

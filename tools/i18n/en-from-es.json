@@ -1,0 +1,2418 @@
+{
+ "days": [
+  {
+   "day": 1,
+   "theme": "Presentarse",
+   "notes": [
+    "TO BE = ser y estar: I am, you are, he/she/it is, we are, they are.",
+    "La edad se dice con BE: I am 30 (years old). Nunca «I have 30 years».",
+    "Las nacionalidades y los idiomas van con mayúscula: French, Spanish, English.",
+    "La H de hello, house, happy se pronuncia soplando aire, más suave que la J española. Es muda en hour y honest."
+   ],
+   "s": [
+    [
+     "Hola, me llamo Dylan.",
+     "My name is… = me llamo (literalmente, «mi nombre es»)."
+    ],
+    [
+     "¿Cómo te llamas?",
+     "Se pregunta con WHAT, no con HOW, y el verbo BE va delante del sujeto."
+    ],
+    [
+     "Soy francés.",
+     "El sujeto I es obligatorio y la nacionalidad lleva mayúscula."
+    ],
+    [
+     "Tengo treinta años.",
+     "La edad se dice con BE, nunca con HAVE."
+    ],
+    [
+     "Encantado de conocerte.",
+     "Nice to meet you = fórmula habitual al conocer a alguien."
+    ],
+    [
+     "Vivo en Ibiza.",
+     "IN para una ciudad o un país."
+    ],
+    [
+     "¿Hablas inglés?",
+     "Pregunta en presente: DO + sujeto + verbo."
+    ],
+    [
+     "No hablo bien inglés.",
+     "Negación: DO NOT (don't) + verbo. WELL va al final."
+    ],
+    [
+     "¿De dónde eres?",
+     "FROM se queda al final de la pregunta, no al principio como «de»."
+    ],
+    [
+     "Esta es mi novia, Rebecca.",
+     "Para presentar a alguien: This is…"
+    ],
+    [
+     "¿A qué te dedicas?",
+     "What do you do? = ¿en qué trabajas?"
+    ],
+    [
+     "Ella tiene el pelo largo y los ojos verdes.",
+     "El adjetivo va delante del nombre y nunca lleva S. Sin THE con las partes del cuerpo."
+    ]
+   ]
+  },
+  {
+   "day": 2,
+   "theme": "En la cafetería",
+   "notes": [
+    "Para pedir con educación: I would like… (I'd like…) = quisiera.",
+    "Can I have…? = ¿me pone…? (muy corriente al hablar).",
+    "How much is it? = ¿cuánto cuesta?",
+    "A cup of tea = una taza de té (llena); a tea cup = una taza para té (vacía)."
+   ],
+   "s": [
+    [
+     "Quisiera un café, por favor.",
+     "I'd like = I would like, la forma educada de «quiero»."
+    ],
+    [
+     "¿Cuánto cuesta?",
+     "How much = cuánto (precio o cantidad)."
+    ],
+    [
+     "¿Tiene leche de avena?",
+     "Have you got…? = versión británica de Do you have…?"
+    ],
+    [
+     "Sin azúcar, gracias.",
+     "No + nombre = sin (más natural que «without»)."
+    ],
+    [
+     "La cuenta, por favor.",
+     "The bill (GB) = the check (US)."
+    ],
+    [
+     "Muchas gracias, hasta pronto.",
+     "See you soon = hasta pronto."
+    ],
+    [
+     "Yo también.",
+     "Me too (al hablar); So do I (más cuidado)."
+    ],
+    [
+     "Para llevar.",
+     "To take away (GB) = to go (US)."
+    ],
+    [
+     "Tomaré un té con leche.",
+     "I'll have… = tomaré (en un bar o restaurante); no se usa «take»."
+    ],
+    [
+     "¿Está libre esta mesa?",
+     "Free = libre, y también gratis."
+    ],
+    [
+     "¿Para tomar aquí o para llevar?",
+     "GB: eat in or take away? US: for here or to go?"
+    ],
+    [
+     "¿Algo de beber?",
+     "Something + TO + verbo."
+    ]
+   ]
+  },
+  {
+   "day": 3,
+   "theme": "Hacer la compra",
+   "notes": [
+    "Presente simple: se añade -S en la 3.ª persona (he needs, she buys).",
+    "Some (frases afirmativas) / any (preguntas y negaciones).",
+    "Contable: many apples. Incontable: much bread, much milk.",
+    "Las tiendas: at the baker's = en la panadería, at the butcher's = en la carnicería."
+   ],
+   "s": [
+    [
+     "Necesito pan y leche.",
+     "I es obligatorio aunque en español no digas «yo»."
+    ],
+    [
+     "¿Dónde está la fruta?",
+     "Fruit suele ser incontable, como «la fruta»: the fruit is…"
+    ],
+    [
+     "¿Tiene huevos?",
+     "ANY en las preguntas."
+    ],
+    [
+     "Ya no queda arroz.",
+     "There is no more…, o there is no rice left (left = que queda)."
+    ],
+    [
+     "Es demasiado caro.",
+     "No olvides el sujeto IT. Too + adjetivo = demasiado."
+    ],
+    [
+     "Ella compra dos botellas de agua.",
+     "3.ª persona: she buyS."
+    ],
+    [
+     "Pago con tarjeta.",
+     "BY card, BY phone: BY para el medio, no «with»."
+    ],
+    [
+     "¿Cuántas manzanas quiere?",
+     "How many + plural contable, y luego DO + sujeto + verbo."
+    ],
+    [
+     "Estoy buscando la leche.",
+     "Look FOR = buscar · look AT = mirar."
+    ],
+    [
+     "¿Aceptan tarjeta?",
+     "Take cards = aceptar tarjeta."
+    ],
+    [
+     "No queda mucho pan.",
+     "LEFT = que queda: there is some bread left."
+    ],
+    [
+     "¿Me da una bolsa?",
+     "Can I have…? = ¿me da…? (literalmente, «¿puedo tener…?»)."
+    ]
+   ]
+  },
+  {
+   "day": 4,
+   "theme": "Preguntar el camino",
+   "notes": [
+    "El imperativo = el verbo solo: Turn left. Go straight on.",
+    "There is / There are = hay (singular / plural).",
+    "Excuse me = para llamar la atención; Sorry = para disculparse.",
+    "Next to = al lado de · opposite = enfrente de · between = entre · behind = detrás de · in front of = delante de."
+   ],
+   "s": [
+    [
+     "Disculpe, ¿dónde está la estación?",
+     "Excuse me para dirigirse a alguien."
+    ],
+    [
+     "¿Está lejos de aquí?",
+     "Hace falta el sujeto IT: Is it…? Far = lejos; near / close = cerca."
+    ],
+    [
+     "Gire a la derecha.",
+     "Imperativo: el verbo solo, sin sujeto. Aquí tampoco hay «to the»."
+    ],
+    [
+     "Siga todo recto.",
+     "Straight on (GB) / straight ahead (US)."
+    ],
+    [
+     "¿Hay una farmacia cerca de aquí?",
+     "Hay = there is; en pregunta, Is there…? Chemist = farmacia (GB)."
+    ],
+    [
+     "Estoy perdido.",
+     "To be lost = estar perdido."
+    ],
+    [
+     "Se tarda diez minutos a pie.",
+     "It takes + duración = se tarda. A pie = ON foot."
+    ],
+    [
+     "Gracias, es usted muy amable.",
+     "YOU sirve para tú y para usted. Kind = amable."
+    ],
+    [
+     "Tome la segunda a la izquierda.",
+     "On the left / on the right."
+    ],
+    [
+     "Está enfrente del banco.",
+     "Opposite (GB), sin «of» · across from (US)."
+    ],
+    [
+     "Está en la esquina.",
+     "On the corner = en la esquina · around the corner = a la vuelta de la esquina."
+    ],
+    [
+     "¿Cómo llego a la playa?",
+     "GET TO = llegar a. No olvides DO en la pregunta."
+    ]
+   ]
+  },
+  {
+   "day": 5,
+   "theme": "Contar el día de ayer",
+   "notes": [
+    "Pasado simple = acción terminada en un momento concreto (yesterday, last week, in 2019), como «comí, fui, vi».",
+    "Regulares en -ED (worked); irregulares que hay que aprender (went, ate, saw…).",
+    "Negación y pregunta con DID + verbo en forma base: I didn't go / Did you go?",
+    "La -ED suena /t/ en worked, /d/ en played e /id/ solo después de T o D: wanted, needed. No digas «work-ed».",
+    "Get: get up = levantarse, get home = llegar a casa, get dressed = vestirse, get tired = cansarse."
+   ],
+   "s": [
+    [
+     "Ayer comí en un restaurante.",
+     "EAT → ATE (irregular)."
+    ],
+    [
+     "Me levanté temprano.",
+     "GET UP → GOT UP. Sin «me»: no es reflexivo en inglés."
+    ],
+    [
+     "Vimos una buena película.",
+     "SEE → SAW. Film (GB) = movie (US)."
+    ],
+    [
+     "Ella llegó tarde.",
+     "Arrive late = llegar tarde. Ojo: lately = últimamente."
+    ],
+    [
+     "Trabajé mucho.",
+     "A lot = mucho, al final de la frase."
+    ],
+    [
+     "No fui al trabajo.",
+     "Negación en pasado: DIDN'T + forma base (go, no went)."
+    ],
+    [
+     "¿Qué hiciste ayer?",
+     "Pregunta: WHAT + DID + sujeto + forma base."
+    ],
+    [
+     "Hubo muchos problemas.",
+     "Hubo = there was / there were: en inglés concuerda con el plural."
+    ],
+    [
+     "Llegué a casa a las seis.",
+     "Get home, go home: nunca «to home»."
+    ],
+    [
+     "Cené con Rebecca.",
+     "Cenar = have dinner; igual con breakfast y lunch, sin artículo."
+    ],
+    [
+     "Me acosté tarde.",
+     "Go to bed = acostarse."
+    ],
+    [
+     "¿Dormiste bien?",
+     "DID + sujeto + forma base: did you sleep (no slept)."
+    ]
+   ]
+  },
+  {
+   "day": 6,
+   "theme": "El fin de semana pasado",
+   "notes": [
+    "LAST = pasado: last weekend, last Monday, last year (sin «the»).",
+    "AGO = hace: two days ago (después de la duración).",
+    "Go + -ING para las actividades: go swimming, go shopping, go sailing.",
+    "ON + día: on Saturday, on Monday morning. AT the weekend (GB), ON the weekend (US)."
+   ],
+   "s": [
+    [
+     "El fin de semana pasado fui a la playa.",
+     "LAST weekend, sin artículo."
+    ],
+    [
+     "Salimos a navegar.",
+     "Go sailing = salir a navegar."
+    ],
+    [
+     "Jugué al fútbol con unos amigos.",
+     "PLAY football, sin «the» ni preposición."
+    ],
+    [
+     "Me hice daño en la pierna.",
+     "HURT → HURT (misma forma). Se dice «my leg», no «the leg»."
+    ],
+    [
+     "Mis amigos vinieron a verme.",
+     "COME → CAME. El adjetivo my no cambia en plural."
+    ],
+    [
+     "Nos lo pasamos genial.",
+     "To have a great time = pasárselo genial."
+    ],
+    [
+     "Nadé durante una hora.",
+     "SWIM → SWAM. FOR + duración = durante."
+    ],
+    [
+     "Fue hace dos días.",
+     "AGO va después de la duración."
+    ],
+    [
+     "El domingo nos quedamos en casa.",
+     "ON delante de un día de la semana, donde el español pone «el»."
+    ],
+    [
+     "Gané el torneo de pádel.",
+     "Win, won, won: ganar un partido. EARN = ganar dinero."
+    ],
+    [
+     "¿Pasaste un buen fin de semana?",
+     "Se dice HAVE a good weekend, no «pass»."
+    ],
+    [
+     "Vimos una puesta de sol preciosa.",
+     "Sunset = puesta de sol · sunrise = amanecer."
+    ]
+   ]
+  },
+  {
+   "day": 7,
+   "theme": "Recuerdos de infancia",
+   "notes": [
+    "USED TO + verbo = costumbre pasada (jugaba, solía jugar): I used to play football.",
+    "Para describir lo que estaba pasando: was / were + -ING (past continuous).",
+    "When I was a child / When I was little = cuando era pequeño.",
+    "GROW UP = crecer, criarse: I grew up in France."
+   ],
+   "s": [
+    [
+     "Cuando era pequeño, jugaba al fútbol.",
+     "USED TO = costumbre pasada, como el imperfecto «jugaba»."
+    ],
+    [
+     "Vivíamos cerca del mar.",
+     "Near / by the sea = cerca del mar."
+    ],
+    [
+     "Mi abuela cocinaba muy bien.",
+     "Grandma = abuelita, yaya (familiar)."
+    ],
+    [
+     "Todos los veranos íbamos a España.",
+     "Every + SINGULAR: every summer."
+    ],
+    [
+     "Yo no tenía miedo a la oscuridad.",
+     "Tener miedo = BE afraid OF, con BE y no con HAVE."
+    ],
+    [
+     "Llovía cuando salí.",
+     "Escena (it was raining) + acción puntual (went out)."
+    ],
+    [
+     "Yo estaba viendo la tele cuando llamaste.",
+     "WAS + -ING = acción en curso en el pasado."
+    ],
+    [
+     "Aprendí español en el colegio.",
+     "Learnt (GB) = learned (US)."
+    ],
+    [
+     "Crecí en Francia.",
+     "Grow, grew, grown."
+    ],
+    [
+     "Mi abuelo nos contaba historias.",
+     "TELL + persona + cosa. History = la Historia (asignatura)."
+    ],
+    [
+     "Tenía un perro cuando era niño.",
+     "Have, had, had. Con una profesión o condición hace falta A: a child."
+    ],
+    [
+     "Jugábamos fuera hasta la noche.",
+     "UNTIL = hasta (tiempo) · as far as = hasta (lugar)."
+    ]
+   ]
+  },
+  {
+   "day": 8,
+   "theme": "Mis proyectos",
+   "notes": [
+    "BE GOING TO = intención ya decidida, como «voy a»: I'm going to move.",
+    "WILL = decisión del momento, predicción: I think it will work.",
+    "Presente continuo para algo ya fijado: I'm working tomorrow.",
+    "Después de WHEN, AS SOON AS, AFTER: presente en inglés, subjuntivo en español. When I arrive = cuando llegue."
+   ],
+   "s": [
+    [
+     "Mañana voy a trabajar.",
+     "Going to = intención; presente continuo = plan fijado."
+    ],
+    [
+     "El año que viene aprenderé chino.",
+     "NEXT year, sin «the»."
+    ],
+    [
+     "Nos iremos de vacaciones en agosto.",
+     "On holiday (GB) = on vacation (US). Los meses llevan mayúscula."
+    ],
+    [
+     "Creo que va a funcionar.",
+     "Predicción: WILL. No olvides el sujeto IT."
+    ],
+    [
+     "Algún día seré bilingüe.",
+     "One day = algún día."
+    ],
+    [
+     "Voy a mudarme.",
+     "To move (house) = mudarse."
+    ],
+    [
+     "Voy a crear una aplicación nueva.",
+     "MAKE = fabricar, crear (DO = hacer una actividad)."
+    ],
+    [
+     "Va a llover.",
+     "Sujeto IT obligatorio. Going to cuando ya se ven las señales (nubes)."
+    ],
+    [
+     "¿Qué harás en Navidad?",
+     "AT Christmas = en Navidad."
+    ],
+    [
+     "Te llamaré cuando llegue.",
+     "WHEN + presente, nunca WILL."
+    ],
+    [
+     "Abriremos un restaurante en marzo.",
+     "IN + mes."
+    ],
+    [
+     "No tengo nada planeado para mañana.",
+     "Nothing ya es negativo: nunca dos negaciones como en «no tengo nada»."
+    ]
+   ]
+  },
+  {
+   "day": 9,
+   "theme": "Organizar un viaje",
+   "notes": [
+    "Horas: at 8 (o'clock), at half past eight (8:30), at quarter to nine (8:45).",
+    "Ordinales: first, second, third, fourth… (the first day).",
+    "Book = reservar: to book a hotel.",
+    "Trip = un viaje · journey = el trayecto · travel = viajar (verbo): a business trip."
+   ],
+   "s": [
+    [
+     "Reservaré un hotel esta noche.",
+     "To book = reservar."
+    ],
+    [
+     "Cogeremos el tren de las ocho.",
+     "The eight o'clock train: la hora funciona como un adjetivo."
+    ],
+    [
+     "¿Vendrás conmigo?",
+     "Pregunta en futuro: WILL + sujeto + verbo."
+    ],
+    [
+     "Visitaremos el museo mañana.",
+     "El futuro es WILL + verbo, igual para todas las personas."
+    ],
+    [
+     "¿Cuánto cuesta tu habitación por noche?",
+     "Per night / a night = por noche."
+    ],
+    [
+     "Es mi tercer viaje a Londres.",
+     "Third = tercero. TRIP = viaje (corto)."
+    ],
+    [
+     "El primer día quiero visitar el centro de la ciudad.",
+     "ON the first day. Centre (GB) = center (US)."
+    ],
+    [
+     "Va a ser un viaje genial.",
+     "Great = genial. El adjetivo va delante: a great trip."
+    ],
+    [
+     "Prefiero el asiento de ventanilla.",
+     "Window seat = ventanilla · aisle seat = pasillo (la S de aisle es muda)."
+    ],
+    [
+     "¿Cuánto dura el trayecto?",
+     "How long = cuánto tiempo; TAKE = durar, tardar."
+    ],
+    [
+     "Estamos buscando un hotel cerca de la playa.",
+     "NEAR sin «of» ni «to»."
+    ],
+    [
+     "Nunca he estado en Japón.",
+     "Have been TO (no «in») = haber estado en un sitio."
+    ]
+   ]
+  },
+  {
+   "day": 10,
+   "theme": "En el restaurante",
+   "notes": [
+    "I'll have… = tomaré… (para pedir).",
+    "Could you…? = ¿podría…? (muy educado).",
+    "Delicious = delicioso; tasty = sabroso; spicy = picante.",
+    "SMELL = oler, TASTE = saber (sabor), LOOK = parecer, + adjetivo: it smells good.",
+    "Alergia: I'm allergic TO nuts."
+   ],
+   "s": [
+    [
+     "Una mesa para dos, por favor.",
+     "A table FOR two."
+    ],
+    [
+     "¿Qué me recomienda?",
+     "To recommend = recomendar. Sin «me»: What do you recommend?"
+    ],
+    [
+     "Tomaré el pescado.",
+     "I'll have… = tomaré…"
+    ],
+    [
+     "No muy picante, por favor.",
+     "Spicy = picante; hot también puede significar picante."
+    ],
+    [
+     "Estaba delicioso.",
+     "No se dice «very delicious»: delicious ya es fuerte."
+    ],
+    [
+     "Probé los caracoles, pero no me gustaron.",
+     "To try = probar. I didn't like them: el sujeto soy yo, no los caracoles."
+    ],
+    [
+     "¿Podríamos tomar un poco de agua?",
+     "SOME en una petición educada."
+    ],
+    [
+     "¿Podemos pagar por separado?",
+     "Separately = por separado."
+    ],
+    [
+     "¡Huele bien!",
+     "Sujeto IT obligatorio. Smell + adjetivo (good, no well)."
+    ],
+    [
+     "Soy alérgico a los frutos secos.",
+     "Allergic TO."
+    ],
+    [
+     "Hemos reservado una mesa para las ocho.",
+     "Book (GB), reserve (US)."
+    ],
+    [
+     "¿Podría traernos la cuenta?",
+     "BRING + persona + cosa. Bill (GB), check (US)."
+    ]
+   ]
+  },
+  {
+   "day": 11,
+   "theme": "En el médico",
+   "notes": [
+    "Present perfect + FOR / SINCE = desde hace / desde: I have had a headache since yesterday.",
+    "I have a headache / a stomachache / a sore throat = me duele la cabeza / la barriga / la garganta.",
+    "You should + verbo = deberías.",
+    "HURT = doler: my back hurts. En plural, sin S: my feet hurt.",
+    "El cuerpo lleva posesivo: I broke MY arm (me rompí EL brazo)."
+   ],
+   "s": [
+    [
+     "Me duele la cabeza desde ayer.",
+     "En español, presente + desde; en inglés, present perfect + SINCE."
+    ],
+    [
+     "Me puse enfermo la semana pasada.",
+     "Get sick (US) / fall ill (GB)."
+    ],
+    [
+     "Deberías descansar.",
+     "SHOULD + forma base, sin TO."
+    ],
+    [
+     "Tengo fiebre.",
+     "Con artículo: a fever. A temperature (GB) = fiebre."
+    ],
+    [
+     "Me caí y me hice daño en la rodilla.",
+     "FALL → FELL. La K de knee es muda."
+    ],
+    [
+     "Tome este medicamento dos veces al día.",
+     "Twice a day = dos veces al día."
+    ],
+    [
+     "¿Te encuentras mejor?",
+     "To feel better = encontrarse mejor. Better = comparativo de well."
+    ],
+    [
+     "Espero recuperarme pronto.",
+     "To get better = mejorar, recuperarse."
+    ],
+    [
+     "Me duele la espalda.",
+     "My back hurts = literalmente, «mi espalda duele»."
+    ],
+    [
+     "Me rompí el brazo.",
+     "Break, broke, broken + posesivo."
+    ],
+    [
+     "¿Dónde le duele?",
+     "Pregunta con DOES + forma base."
+    ],
+    [
+     "Él cogió un resfriado.",
+     "Catch a cold = resfriarse. Ojo: constipated = estreñido, no constipado."
+    ]
+   ]
+  },
+  {
+   "day": 12,
+   "theme": "Por teléfono y entregas",
+   "notes": [
+    "Presente continuo (BE + -ING) = lo que pasa en este momento: I'm driving.",
+    "Present perfect con YET / ALREADY / JUST: It hasn't arrived yet.",
+    "Could you speak more slowly, please? = ¿podría hablar más despacio?",
+    "Al teléfono: Speaking = soy yo · Hold on = no cuelgue · I'll call you back = te devuelvo la llamada."
+   ],
+   "s": [
+    [
+     "Llamo por la cita de mañana.",
+     "Appointment = cita (médico, profesional). Llamar por = call ABOUT."
+    ],
+    [
+     "Estoy conduciendo.",
+     "BE + -ING = estar + gerundio."
+    ],
+    [
+     "El repartidor está perdido.",
+     "Delivery driver = repartidor."
+    ],
+    [
+     "El paquete todavía no ha llegado.",
+     "YET al final de la frase negativa = todavía no. Parcel (GB) = package (US)."
+    ],
+    [
+     "Escribí mal la dirección.",
+     "Address se escribe con dos D y dos S."
+    ],
+    [
+     "Te estoy enviando mi ubicación por WhatsApp.",
+     "Send SOMEONE something: sin «to» después de send. Por WhatsApp = ON WhatsApp."
+    ],
+    [
+     "Ya he llegado.",
+     "ALREADY va entre have y el participio."
+    ],
+    [
+     "¿Podría hablar más despacio?",
+     "Slowly = despacio (adverbio en -LY)."
+    ],
+    [
+     "¿Quién llama?",
+     "Con WHO como sujeto no hace falta DO. Nunca «who are you?» al teléfono."
+    ],
+    [
+     "Te volveré a llamar dentro de diez minutos.",
+     "Call back = devolver la llamada. Dentro de = IN. Decisión del momento: WILL."
+    ],
+    [
+     "¿Puede dejarle el paquete al vecino?",
+     "Leave something WITH someone. Parcel (GB), package (US)."
+    ],
+    [
+     "No te oigo bien.",
+     "CAN con los verbos de percepción: I can hear, I can see."
+    ]
+   ]
+  },
+  {
+   "day": 13,
+   "theme": "Dar tu opinión",
+   "notes": [
+    "I think so / I don't think so = creo que sí / creo que no.",
+    "Comparativo corto: bigger, cheaper. Largo: more expensive, more interesting.",
+    "Better (mejor) · worse (peor): nunca «more better».",
+    "I don't mind = no me importa · I don't care = me da lo mismo (seco, evítalo si quieres ser educado).",
+    "AGREE es un verbo: I agree. Nunca «I am agree»."
+   ],
+   "s": [
+    [
+     "Creo que tienes razón.",
+     "Tener razón = to BE right, no «have reason»."
+    ],
+    [
+     "En mi opinión, es una buena idea.",
+     "IN my opinion. No olvides el sujeto IT: it is."
+    ],
+    [
+     "No estoy de acuerdo contigo.",
+     "AGREE es un verbo: I don't agree, sin BE."
+    ],
+    [
+     "Depende de la situación.",
+     "Depend ON (no «of»), y con sujeto IT."
+    ],
+    [
+     "Este es mejor que ese.",
+     "Better THAN = mejor que. ONE sustituye al nombre: this one, that one."
+    ],
+    [
+     "Es un poco caro.",
+     "A bit = un poco."
+    ],
+    [
+     "Usar Claude parece difícil, pero es muy fácil.",
+     "Un verbo como sujeto lleva -ING: Using Claude…"
+    ],
+    [
+     "Prefiero quedarme en casa.",
+     "I'd rather + forma base = prefiero."
+    ],
+    [
+     "Estoy totalmente de acuerdo.",
+     "AGREE es un verbo: no lleva BE."
+    ],
+    [
+     "Me da igual.",
+     "I don't mind = educado · I don't care = más seco."
+    ],
+    [
+     "Desde mi punto de vista, es demasiado arriesgado.",
+     "FROM my point of view."
+    ],
+    [
+     "Tú decides.",
+     "It's up to you = tú decides, depende de ti."
+    ]
+   ]
+  },
+  {
+   "day": 14,
+   "theme": "Hacer planes juntos",
+   "notes": [
+    "BEFORE / AFTER + -ING: before eating, after working (antes de comer, después de trabajar).",
+    "Let's + verbo = vamos a…; How about + -ING? = ¿y si…?",
+    "IF + presente, WILL + verbo: If I have time, I will come.",
+    "LOOK FORWARD TO + -ING = tener ganas de: I look forward to seeing you."
+   ],
+   "s": [
+    [
+     "Si tengo tiempo, vendré a verte.",
+     "IF + presente → WILL. COME, no «go», cuando vas hacia quien te escucha."
+    ],
+    [
+     "Podríamos quedar este fin de semana.",
+     "COULD = podríamos (sugerencia). Quedar = meet."
+    ],
+    [
+     "Antes de cenar, nado en el mar.",
+     "BEFORE + -ING o + nombre, sin «of»."
+    ],
+    [
+     "Después del trabajo, vamos a tomar algo.",
+     "Let's = vamos a… (sugerencia). Tomar algo = go for a drink."
+    ],
+    [
+     "Me gustaría aprender a cocinar.",
+     "Me gustaría = I would like. Learn (how) to + verbo."
+    ],
+    [
+     "¡Cuánto tiempo sin vernos!",
+     "Long time no see = expresión familiar."
+    ],
+    [
+     "Tengo muchas ganas de volver a verte.",
+     "Look forward TO + -ING (aquí «to» es una preposición)."
+    ],
+    [
+     "¿Y si vamos a la playa?",
+     "How about + -ING?"
+    ],
+    [
+     "¿A qué hora quedamos?",
+     "Shall we…? para proponer (GB). Sin AT delante de what time."
+    ],
+    [
+     "¿Te viene bien el sábado?",
+     "Does it work for you? = ¿te viene bien?"
+    ],
+    [
+     "Te recogeré a las siete.",
+     "Pick somebody up = recoger a alguien."
+    ],
+    [
+     "¡Qué ganas tengo!",
+     "I can't wait = literalmente, «no puedo esperar»."
+    ]
+   ]
+  },
+  {
+   "day": 15,
+   "theme": "Resolver un imprevisto",
+   "notes": [
+    "Present perfect = consecuencia en el presente: I've lost my phone (sigo sin tenerlo).",
+    "Pasado simple = momento concreto y terminado: I lost it yesterday.",
+    "Have to = tener que.",
+    "Policía: a fine = una multa · driving licence (GB) / driver's license (US) = carné de conducir · pull over = parar a un lado."
+   ],
+   "s": [
+    [
+     "He perdido el móvil en el metro.",
+     "Se dice MY phone, con posesivo. Underground / tube (Londres) = subway (US)."
+    ],
+    [
+     "¿Lo ha encontrado alguien?",
+     "ANYONE en una pregunta."
+    ],
+    [
+     "No sé qué hacer.",
+     "What to do = qué hacer, con TO."
+    ],
+    [
+     "Tengo que comprar uno nuevo.",
+     "A new ONE: ONE sustituye al nombre."
+    ],
+    [
+     "¡He encontrado mis llaves!",
+     "FIND → FOUND."
+    ],
+    [
+     "Por suerte, ahora todo está bien.",
+     "Everything es singular: everything IS."
+    ],
+    [
+     "El wifi no funciona.",
+     "To work = trabajar, y también funcionar."
+    ],
+    [
+     "No hay problema.",
+     "No worries = no te preocupes (muy corriente)."
+    ],
+    [
+     "La policía me puso una multa.",
+     "Give someone a fine. Police es plural: the police ARE here."
+    ],
+    [
+     "Olvidé el carné de conducir.",
+     "Licence (GB), license (US). Con posesivo: MY licence."
+    ],
+    [
+     "Se me averió el coche.",
+     "Break down = averiarse. El sujeto es my car."
+    ],
+    [
+     "¿Puede ayudarme?",
+     "Help me: el pronombre siempre va detrás del verbo."
+    ]
+   ]
+  },
+  {
+   "day": 16,
+   "theme": "En el mercado y regatear",
+   "notes": [
+    "Números: 13 thirteen / 30 thirty (cuidado con el acento), 100 a hundred, 1,000 a thousand (coma en los miles).",
+    "En inglés británico: one hundred AND five (105).",
+    "Can you give me a discount? = ¿me puede hacer un descuento?",
+    "Cost an arm and a leg = costar un ojo de la cara · a bargain = una ganga · a rip-off = un timo."
+   ],
+   "s": [
+    [
+     "¿Cuánto cuestan los tomates?",
+     "Tomato → tomatoES (plural en -es)."
+    ],
+    [
+     "Es demasiado caro para mí.",
+     "Too expensive FOR me."
+    ],
+    [
+     "¿Me puede hacer un descuento?",
+     "Discount = descuento. Se dice GIVE a discount, no «make»."
+    ],
+    [
+     "Me llevaré un kilo.",
+     "I'll take… = me llevo…"
+    ],
+    [
+     "Son ochenta y cinco euros.",
+     "El precio va con THAT IS, en singular. Eighty-five lleva guion."
+    ],
+    [
+     "Quédese con el cambio.",
+     "Change = cambio, vuelta."
+    ],
+    [
+     "¿Hay alguna oferta?",
+     "Special offer = oferta, promoción."
+    ],
+    [
+     "Ya he gastado doscientos cincuenta euros.",
+     "SPEND → SPENT. Hundred queda en singular: two hundred."
+    ],
+    [
+     "Cuesta un ojo de la cara.",
+     "En inglés cuesta «un brazo y una pierna»."
+    ],
+    [
+     "Es una ganga.",
+     "A bargain = una ganga."
+    ],
+    [
+     "¿Puedo probármelo?",
+     "Try ON = probarse una prenda."
+    ],
+    [
+     "¿Lo tiene en una talla más grande?",
+     "Size = talla · bigger = más grande."
+    ]
+   ]
+  },
+  {
+   "day": 17,
+   "theme": "Alquilar un piso",
+   "notes": [
+    "Flat (GB) = apartment (US) · landlord = casero · tenant = inquilino · rent = alquiler.",
+    "Plantas: ground floor = planta baja (GB); first floor = primer piso.",
+    "Flatmate (GB) / roommate (US) = compañero de piso.",
+    "Averías: the boiler (caldera) · a leak (fuga) · the air conditioning = el aire acondicionado."
+   ],
+   "s": [
+    [
+     "Estoy buscando un piso para alquilar.",
+     "Look FOR = buscar."
+    ],
+    [
+     "¿Cuánto es el alquiler al mes?",
+     "Rent = alquiler; to rent = alquilar."
+    ],
+    [
+     "¿Están incluidos los gastos?",
+     "Bills (GB) / utilities (US) = gastos (luz, agua…)."
+    ],
+    [
+     "Me gustaría verlo mañana.",
+     "To view a flat = visitar un piso."
+    ],
+    [
+     "¿Cuándo puedo entrar a vivir?",
+     "Move in = entrar a vivir; move out = dejar el piso."
+    ],
+    [
+     "Comparto piso.",
+     "Con artículo: I share A flat."
+    ],
+    [
+     "Vivo en el primer piso.",
+     "ON the first floor, no «in»."
+    ],
+    [
+     "Los inquilinos anteriores no pagaron durante dos años.",
+     "Previous = anterior; el adjetivo va delante y sin S."
+    ],
+    [
+     "El aire acondicionado está averiado.",
+     "Broken = roto, averiado."
+    ],
+    [
+     "Hay una fuga en el baño.",
+     "A leak = una fuga. Hay = there is."
+    ],
+    [
+     "El barrio es tranquilo.",
+     "Quiet = tranquilo (≠ quite = bastante)."
+    ],
+    [
+     "Me mudé hace tres meses.",
+     "AGO va después de la duración y pide el pasado simple."
+    ]
+   ]
+  },
+  {
+   "day": 18,
+   "theme": "Expresar emociones",
+   "notes": [
+    "-ED = lo que sientes (I'm bored = estoy aburrido) · -ING = lo que lo provoca (it's boring = es aburrido).",
+    "Make + persona + adjetivo = poner: It made me sad.",
+    "Don't worry = no te preocupes.",
+    "I miss you = te echo de menos: YO soy el sujeto, como en español.",
+    "Expresiones: exhausted / knackered (GB, familiar) = agotado, hecho polvo · speechless = sin palabras · over the moon = en el séptimo cielo."
+   ],
+   "s": [
+    [
+     "Estoy muy contento de verte.",
+     "Glad = contento. Contento de + verbo = happy TO + verbo."
+    ],
+    [
+     "Eso me puso triste.",
+     "MAKE → MADE: make someone sad."
+    ],
+    [
+     "Tengo miedo de equivocarme.",
+     "BE afraid OF + -ING. Make a mistake = equivocarse."
+    ],
+    [
+     "Hoy estoy cansado.",
+     "Tired = cansado; tiring = que cansa."
+    ],
+    [
+     "No te preocupes, todo irá bien.",
+     "Don't + verbo = imperativo negativo."
+    ],
+    [
+     "Estoy aburrido.",
+     "I'm bored (estoy aburrido) ≠ I'm boring (soy aburrido)."
+    ],
+    [
+     "Él está de mal humor.",
+     "IN a bad mood. Ojo: humour = sentido del humor."
+    ],
+    [
+     "Pasé mucho miedo.",
+     "Con BE: I was scared. Scared / frightened = asustado."
+    ],
+    [
+     "Te echo de menos.",
+     "To miss = echar de menos, y también perder un tren."
+    ],
+    [
+     "Estoy agotado.",
+     "Exhausted ya es fuerte: sin «very»."
+    ],
+    [
+     "¡Me asustaste!",
+     "Scare somebody = asustar a alguien."
+    ],
+    [
+     "Estoy orgulloso de ti.",
+     "Proud OF."
+    ]
+   ]
+  },
+  {
+   "day": 19,
+   "theme": "Contar una anécdota",
+   "notes": [
+    "WHILE + past continuous = mientras: While I was walking…",
+    "WHEN + pasado simple = cuando (acción puntual): when I saw him.",
+    "Conectores: first, then, after that, in the end = primero, luego, después, al final.",
+    "SUDDENLY / all of a sudden = de repente: la escena en past continuous, el suceso en pasado simple."
+   ],
+   "s": [
+    [
+     "El otro día me pasó algo gracioso.",
+     "Happen TO someone. Something funny es el sujeto y va delante."
+    ],
+    [
+     "Iba andando por la calle cuando lo vi.",
+     "Escena (was walking) + acción (saw)."
+    ],
+    [
+     "Al principio no entendí.",
+     "At first = al principio."
+    ],
+    [
+     "Luego nos reímos mucho.",
+     "Laugh: la GH se pronuncia F."
+    ],
+    [
+     "Nunca lo olvidaré.",
+     "NEVER va entre will y el verbo."
+    ],
+    [
+     "Mientras jugaba, me caí.",
+     "WHILE + past continuous, y repite el sujeto I."
+    ],
+    [
+     "Vinieron muchos peces y me asusté.",
+     "FISH es invariable en plural. El sujeto va delante del verbo."
+    ],
+    [
+     "Al final, todo salió bien.",
+     "Go well = salir bien."
+    ],
+    [
+     "Yo estaba en un barco y de repente vi delfines.",
+     "La escena: I was. El suceso: I saw."
+    ],
+    [
+     "No me vas a creer.",
+     "Perfecto para empezar una anécdota."
+    ],
+    [
+     "Él descubrió que era falso.",
+     "Find out = descubrir, enterarse de."
+    ],
+    [
+     "Nos echamos a reír.",
+     "Burst, burst, burst + out laughing = echarse a reír."
+    ]
+   ]
+  },
+  {
+   "day": 20,
+   "theme": "Dar consejos",
+   "notes": [
+    "SHOULD = deberías · HAD BETTER = más vale que.",
+    "If I were you, I would… = yo que tú…",
+    "Why don't you…? = ¿por qué no…?",
+    "Give somebody a hand = echar una mano · get to the point = ir al grano."
+   ],
+   "s": [
+    [
+     "Deberías descansar un poco.",
+     "SHOULD + forma base, sin TO."
+    ],
+    [
+     "Yo que tú, lo llamaría.",
+     "If I WERE you (were con todas las personas)."
+    ],
+    [
+     "Es mejor irse temprano.",
+     "It's better to… = es mejor…, con sujeto IT. Irse = leave."
+    ],
+    [
+     "Podrías probar otra cosa.",
+     "Something else = otra cosa."
+    ],
+    [
+     "No bebas demasiado.",
+     "Too much = demasiado (incontable)."
+    ],
+    [
+     "Deberías beber mucha agua.",
+     "Plenty of = mucho, de sobra."
+    ],
+    [
+     "Te aconsejo que hables con ella de eso.",
+     "Advise someone TO + verbo, sin «that». Advice (nombre) es incontable."
+    ],
+    [
+     "Abrígate bien, hace frío.",
+     "Hace frío = it IS cold. Wrap up warm = abrigarse bien."
+    ],
+    [
+     "Más vale que te vayas ahora.",
+     "HAD BETTER + forma base, sin TO."
+    ],
+    [
+     "¿Por qué no lo llamas?",
+     "Why don't you…? sirve para sugerir."
+    ],
+    [
+     "¿Me puedes echar una mano?",
+     "Give somebody a hand."
+    ],
+    [
+     "Tómate tu tiempo.",
+     "Take your time = tómate tu tiempo."
+    ]
+   ]
+  },
+  {
+   "day": 21,
+   "theme": "En el aeropuerto",
+   "notes": [
+    "Check in = facturar · boarding gate = puerta de embarque · luggage = equipaje (incontable).",
+    "Miss = perder (un vuelo, un tren); lose = perder (un objeto, un partido).",
+    "Delayed = retrasado; cancelled = cancelado.",
+    "Hand luggage / carry-on = equipaje de mano · customs = la aduana (costumbres también es customs) · boarding pass = tarjeta de embarque."
+   ],
+   "s": [
+    [
+     "¿A qué hora sale mi vuelo?",
+     "WHAT TIME = a qué hora, sin AT."
+    ],
+    [
+     "Perdí mi conexión.",
+     "Perder un vuelo = MISS, no lose."
+    ],
+    [
+     "¿Dónde está la puerta de embarque?",
+     "Gate = puerta (en el aeropuerto)."
+    ],
+    [
+     "Mi maleta no ha llegado.",
+     "Suitcase = maleta."
+    ],
+    [
+     "Aquí está mi pasaporte.",
+     "Here is = aquí está, aquí tiene."
+    ],
+    [
+     "Tengo que facturar una maleta.",
+     "To check in = facturar."
+    ],
+    [
+     "El vuelo lleva una hora de retraso.",
+     "Delayed BY + duración."
+    ],
+    [
+     "Mi vuelo ha sido cancelado.",
+     "Pasiva: BE + participio."
+    ],
+    [
+     "¿Tiene algo que declarar?",
+     "Anything en una pregunta; algo que declarar = anything TO declare."
+    ],
+    [
+     "Estoy viajando únicamente con equipaje de mano.",
+     "Luggage es incontable: nunca «a luggage»."
+    ],
+    [
+     "El embarque empieza dentro de veinte minutos.",
+     "Presente simple para un horario fijo. Dentro de = IN."
+    ],
+    [
+     "¿Dónde recojo mi maleta?",
+     "Collect = recoger. Baggage reclaim = recogida de equipajes."
+    ]
+   ]
+  },
+  {
+   "day": 22,
+   "theme": "Deporte y salud",
+   "notes": [
+    "PLAY (deportes de pelota) · GO + -ING (swimming, running) · DO (yoga, pilates, karate).",
+    "Frecuencia: once / twice / three times a week = una / dos / tres veces por semana.",
+    "Los adverbios de frecuencia van delante del verbo: I usually train in the morning.",
+    "En el entrenamiento: inhale / exhale (inspirar / espirar) · squeeze (apretar) · hold (mantener) · lower (bajar)."
+   ],
+   "s": [
+    [
+     "Voy al gimnasio tres veces por semana.",
+     "Three times A week."
+    ],
+    [
+     "Hago deporte todos los días.",
+     "Every day (2 palabras) = todos los días; everyday = cotidiano."
+    ],
+    [
+     "Me siento muy bien cuando hago ejercicio.",
+     "Feel GOOD, sin «me»: feel no es reflexivo."
+    ],
+    [
+     "Quiero volver a ponerme en forma.",
+     "Get in shape = ponerse en forma."
+    ],
+    [
+     "Normalmente corro por la mañana.",
+     "USUALLY va delante del verbo. Por la mañana = IN the morning."
+    ],
+    [
+     "Doy clases de Lagree (soy instructor).",
+     "Teach a class = dar una clase como profesor."
+    ],
+    [
+     "Me hice un esguince en el tobillo.",
+     "Sprain = hacerse un esguince; ankle = tobillo."
+    ],
+    [
+     "¿Quién ganó el partido?",
+     "WIN → WON. WHO es el sujeto: sin DID."
+    ],
+    [
+     "Aprieta los abdominales y respira.",
+     "Breathe (verbo) tiene una I larga y TH sonora · breath = la respiración."
+    ],
+    [
+     "Mantén la posición durante diez segundos.",
+     "FOR + duración."
+    ],
+    [
+     "Me tiemblan las piernas.",
+     "El sujeto es my legs. Shake, shook, shaken."
+    ],
+    [
+     "Tengo agujetas.",
+     "Sore = dolorido; con BE, no con HAVE: I am sore."
+    ]
+   ]
+  },
+  {
+   "day": 23,
+   "theme": "Trabajo y carrera",
+   "notes": [
+    "Desde hace + duración: present perfect + FOR: I have worked here for two years.",
+    "Job = un empleo; work = el trabajo (incontable, nunca «a work»).",
+    "Meeting = reunión; colleague = compañero de trabajo; boss = jefe.",
+    "Deadline = fecha límite · hire = contratar · fire = despedir · run a company = dirigir una empresa."
+   ],
+   "s": [
+    [
+     "Trabajo en una startup desde hace dos años.",
+     "Presente en español, present perfect + FOR en inglés."
+    ],
+    [
+     "Me gustaría cambiar de trabajo.",
+     "Change jobs (en plural y sin «of»)."
+    ],
+    [
+     "Tenemos una reunión importante mañana.",
+     "AN important: AN delante de vocal."
+    ],
+    [
+     "Mi jefe me felicitó.",
+     "Congratulate = felicitar."
+    ],
+    [
+     "Creo una aplicación cada semana.",
+     "Every week = cada semana."
+    ],
+    [
+     "Mis compañeros de trabajo son muy majos.",
+     "Colleague = compañero de trabajo. Nice va siempre sin S."
+    ],
+    [
+     "Estoy en una reunión, te devolveré la llamada.",
+     "Call back = devolver la llamada."
+    ],
+    [
+     "Usamos la IA en el trabajo.",
+     "AT work = en el trabajo. AI va sin artículo."
+    ],
+    [
+     "Tengo mi propia empresa.",
+     "MY OWN = mi propio, mi propia."
+    ],
+    [
+     "Tenemos que terminar antes del viernes.",
+     "BY Friday = para el viernes como muy tarde."
+    ],
+    [
+     "A ella la contrataron la semana pasada.",
+     "En inglés se usa la pasiva: WAS + participio."
+    ],
+    [
+     "Trabajo desde casa.",
+     "Work FROM home = teletrabajar."
+    ]
+   ]
+  },
+  {
+   "day": 24,
+   "theme": "Tecnología del día a día",
+   "notes": [
+    "Not… anymore = ya no: It doesn't work anymore.",
+    "Charge = cargar · download = descargar · password = contraseña.",
+    "Send me the link = envíame el enlace (sin «to» cuando la persona va primero).",
+    "Phrasal verbs: turn on / turn off = encender / apagar · log in = iniciar sesión · back up = hacer una copia de seguridad."
+   ],
+   "s": [
+    [
+     "Mi móvil ya no funciona.",
+     "ANYMORE al final de la frase negativa = ya no."
+    ],
+    [
+     "Tengo que cargar la batería.",
+     "Charge = cargar una batería; cargar un peso = carry."
+    ],
+    [
+     "¿Hay wifi aquí?",
+     "Is there…? = ¿hay…?"
+    ],
+    [
+     "He olvidado mi contraseña.",
+     "FORGET → FORGOT → FORGOTTEN."
+    ],
+    [
+     "Envíame el enlace.",
+     "Send ME the link."
+    ],
+    [
+     "Estoy descargando la aplicación.",
+     "Download = descargar."
+    ],
+    [
+     "Esta aplicación es muy útil.",
+     "Handy / useful = práctico, útil."
+    ],
+    [
+     "Te envié un mensaje.",
+     "SEND → SENT. To text = enviar un mensaje de texto."
+    ],
+    [
+     "Apaga el móvil, por favor.",
+     "Con posesivo: YOUR phone. Turn off your phone / turn it off."
+    ],
+    [
+     "No puedo iniciar sesión.",
+     "Log in = iniciar sesión."
+    ],
+    [
+     "La pantalla está rota.",
+     "Broken = roto · cracked = agrietado."
+    ],
+    [
+     "¿Puedes compartir tu pantalla?",
+     "Share your screen = compartir pantalla."
+    ]
+   ]
+  },
+  {
+   "day": 25,
+   "theme": "Cultura y salidas",
+   "notes": [
+    "Have you ever…? = ¿alguna vez has…? (present perfect de experiencia).",
+    "Never = nunca; ever = alguna vez (en una pregunta).",
+    "Do you fancy…? (GB) / Do you feel like…? = ¿te apetece…?",
+    "LISTEN TO music · WATCH a film · LOOK AT a painting · SEE = ver."
+   ],
+   "s": [
+    [
+     "Podríamos ir al cine esta noche.",
+     "Cinema (GB) = movies (US)."
+    ],
+    [
+     "¿Has visto alguna vez esta serie?",
+     "EVER = alguna vez, entre el sujeto y el participio."
+    ],
+    [
+     "El concierto empieza a las nueve.",
+     "Programa fijo: presente simple."
+    ],
+    [
+     "¿Estás libre el sábado?",
+     "ON Saturday, donde el español dice «el sábado»."
+    ],
+    [
+     "¿Te apetece salir con nosotros?",
+     "Do you want to…? o fancy + -ING (GB)."
+    ],
+    [
+     "Nunca he probado este restaurante.",
+     "NEVER + present perfect, sin otra negación."
+    ],
+    [
+     "Las entradas están agotadas.",
+     "Sold out = agotado."
+    ],
+    [
+     "¡Fue genial!",
+     "Sujeto IT obligatorio. Great / amazing / awesome = genial."
+    ],
+    [
+     "¿De qué va la película?",
+     "ABOUT se queda al final."
+    ],
+    [
+     "Fuimos a ver una exposición de arte.",
+     "Exhibition = exposición. El nombre que describe va delante: art exhibition."
+    ],
+    [
+     "Escucho música todas las mañanas.",
+     "Listen TO, aunque en español no hay preposición."
+    ],
+    [
+     "Esta noche no me apetece.",
+     "Feel like + -ING o nombre = apetecer. No olvides IT."
+    ]
+   ]
+  },
+  {
+   "day": 26,
+   "theme": "Quejarse con educación",
+   "notes": [
+    "I'm afraid… = me temo que… (para anunciar un problema con educación).",
+    "Present perfect continuous: I have been waiting for an hour = llevo una hora esperando.",
+    "Past perfect (had + participio) = pluscuamperfecto: what I had ordered = lo que había pedido.",
+    "A refund = un reembolso · a receipt = un tique de compra (la P es muda; receta de cocina = recipe) · to complain = quejarse."
+   ],
+   "s": [
+    [
+     "Disculpe, hay un error en la cuenta.",
+     "Mistake = error. ON the bill."
+    ],
+    [
+     "Esto no es lo que había pedido.",
+     "WHAT = lo que. To order = pedir en un restaurante."
+    ],
+    [
+     "La habitación no está limpia.",
+     "Clean = limpio; dirty = sucio."
+    ],
+    [
+     "Quisiera hablar con el encargado.",
+     "Speak TO someone."
+    ],
+    [
+     "Llevo una hora esperando.",
+     "Llevar + tiempo + gerundio = HAVE BEEN + -ING + FOR."
+    ],
+    [
+     "Me temo que eso es un problema.",
+     "I'm afraid… = me temo que…"
+    ],
+    [
+     "¿Podría cambiarme de habitación?",
+     "Change MY room, o change rooms (en plural)."
+    ],
+    [
+     "No importa.",
+     "Pide DOES en la negación: it doesn't matter. Never mind = da igual, déjalo."
+    ],
+    [
+     "Quisiera un reembolso.",
+     "A refund = un reembolso."
+    ],
+    [
+     "Hay demasiado ruido.",
+     "Too MUCH + incontable · too MANY + plural."
+    ],
+    [
+     "Me timaron.",
+     "En inglés la víctima es el sujeto: I got ripped off."
+    ],
+    [
+     "Perdone que le moleste.",
+     "Bother = molestar. Ojo: molest significa abusar de alguien."
+    ]
+   ]
+  },
+  {
+   "day": 27,
+   "theme": "Hacer hipótesis",
+   "notes": [
+    "2.º condicional: IF + pasado simple, WOULD + verbo (si tuviera…, viajaría…).",
+    "3.er condicional: IF + had + participio, WOULD HAVE + participio (si hubiera sabido…, no habría venido).",
+    "Unless = a menos que; even if = incluso si.",
+    "COULD HAVE + participio = podría haber · SHOULD HAVE + participio = debería haber: I should have called."
+   ],
+   "s": [
+    [
+     "Si tuviera dinero, viajaría por todas partes.",
+     "IF + pasado simple → WOULD."
+    ],
+    [
+     "Si yo fuera tú, no haría eso.",
+     "If I WERE you."
+    ],
+    [
+     "¿Qué harías si fueras yo?",
+     "In my shoes = en mi lugar (literalmente, «en mis zapatos»)."
+    ],
+    [
+     "Si tuviéramos más tiempo, nos quedaríamos.",
+     "More time = más tiempo. Quedarse = stay, sin reflexivo."
+    ],
+    [
+     "Si lo hubiera sabido, no habría venido.",
+     "3.er condicional: IF + HAD + participio, WOULD HAVE + participio."
+    ],
+    [
+     "Si llueve, no saldremos.",
+     "WON'T = will not. Nunca WILL después de IF."
+    ],
+    [
+     "Incluso si hace frío, iré a nadar.",
+     "Even if = incluso si. Hace frío = it IS cold."
+    ],
+    [
+     "No vendré a menos que me invites.",
+     "UNLESS = a menos que (+ presente, sin subjuntivo)."
+    ],
+    [
+     "Debería haberte llamado.",
+     "SHOULD HAVE + participio."
+    ],
+    [
+     "¿Y si compráramos una casa?",
+     "What if + pasado simple = ¿y si…?"
+    ],
+    [
+     "¿Qué harías con un millón de euros?",
+     "WOULD + sujeto + forma base. A million, sin «of»."
+    ],
+    [
+     "Podría ser peor.",
+     "Bad, worse, the worst."
+    ]
+   ]
+  },
+  {
+   "day": 28,
+   "theme": "Deseos",
+   "notes": [
+    "I hope + presente / futuro = espero que.",
+    "I wish + pasado simple = ojalá (algo que no es así ahora).",
+    "Want someone to do something = querer que alguien haga algo.",
+    "Felicitaciones: Merry Christmas! · Happy New Year! · Good luck! · Congratulations! · Get well soon!"
+   ],
+   "s": [
+    [
+     "Espero que estés bien.",
+     "I hope + presente: en inglés no hay subjuntivo aquí."
+    ],
+    [
+     "Quiero que vengas conmigo.",
+     "Want + persona + TO + verbo (nunca «I want that you»)."
+    ],
+    [
+     "Espero que haga buen tiempo mañana.",
+     "Hopefully = con un poco de suerte."
+    ],
+    [
+     "Ojalá hablara inglés con fluidez.",
+     "I wish + pasado simple = ojalá + subjuntivo."
+    ],
+    [
+     "¡Buen viaje!",
+     "Have a good…! = ¡buen…!"
+    ],
+    [
+     "¡Feliz cumpleaños!",
+     "Birthday = cumpleaños."
+    ],
+    [
+     "Tengo que irme ahora.",
+     "I've got to go = tengo que irme."
+    ],
+    [
+     "¡Que aproveche!",
+     "Enjoy your meal = que aproveche."
+    ],
+    [
+     "¡Feliz Navidad y feliz Año Nuevo!",
+     "Merry para Navidad, happy para el Año Nuevo."
+    ],
+    [
+     "¡Buena suerte con tu entrevista!",
+     "Good luck WITH. Entrevista de trabajo = job interview."
+    ],
+    [
+     "¡Enhorabuena!",
+     "Siempre en plural: congratulations."
+    ],
+    [
+     "Ojalá estuvieras aquí.",
+     "I WISH + pasado simple, con WERE en todas las personas."
+    ]
+   ]
+  },
+  {
+   "day": 29,
+   "theme": "Probabilidad y tiempo",
+   "notes": [
+    "Must = debe de (deducción segura) · might / may = puede que · can't = no puede (imposible).",
+    "Tiempo: siempre con IT y BE: it's raining, it's windy, it's sunny, it's freezing.",
+    "It's raining cats and dogs = llueve a cántaros.",
+    "PROBABLY va después de WILL y antes de WON'T: it will probably rain, it probably won't rain."
+   ],
+   "s": [
+    [
+     "Él debe de estar en casa ahora mismo.",
+     "MUST = deducción lógica. En casa = AT home."
+    ],
+    [
+     "Puede que llueva mañana.",
+     "MIGHT + forma base = puede que."
+    ],
+    [
+     "Llueve a cántaros.",
+     "En inglés llueven gatos y perros: expresión fija."
+    ],
+    [
+     "Hace mucho frío y viento.",
+     "Hace = it IS. Windy = ventoso."
+    ],
+    [
+     "Todavía no sé qué haré.",
+     "YET al final de la frase."
+    ],
+    [
+     "Dependerá del tiempo.",
+     "Depend ON. Weather = tiempo que hace (≠ time = tiempo del reloj)."
+    ],
+    [
+     "En otoño se caen las hojas.",
+     "Autumn (GB) = fall (US). Leaf → leaves."
+    ],
+    [
+     "No puede ser verdad.",
+     "CAN'T = imposible (deducción). Sujeto IT obligatorio."
+    ],
+    [
+     "Probablemente nevará.",
+     "WILL + probably + verbo."
+    ],
+    [
+     "Puede que ella se haya olvidado.",
+     "MAY / MIGHT HAVE + participio."
+    ],
+    [
+     "¿Qué tiempo hace?",
+     "What… LIKE? para pedir una descripción."
+    ],
+    [
+     "Cada vez hace más frío.",
+     "GET + comparativo repetido = cada vez más."
+    ]
+   ]
+  },
+  {
+   "day": 30,
+   "theme": "Conversación libre",
+   "notes": [
+    "The more…, the more… = cuanto más…, más…: The more I learn, the more I like it.",
+    "Todos los tiempos juntos: presente, pasado simple, present perfect, futuro, condicional.",
+    "Para seguir la charla: Really? = ¿de verdad? · What about you? = ¿y tú? · By the way = por cierto · Actually = en realidad."
+   ],
+   "s": [
+    [
+     "Hacía mucho tiempo que no hablábamos.",
+     "Past perfect: HAD + participio."
+    ],
+    [
+     "Cuéntame todo lo que pasó.",
+     "Tell ME: tell siempre lleva la persona. Todo lo que = everything (that)."
+    ],
+    [
+     "Estoy orgulloso de todo lo que he aprendido.",
+     "Proud OF."
+    ],
+    [
+     "Ahora puedo hablar sin ningún problema.",
+     "Without ANY problem: «without no» sería una doble negación."
+    ],
+    [
+     "Cuanto más aprendo, más interesante es.",
+     "THE more…, THE more…"
+    ],
+    [
+     "Juan se está comiendo un sándwich.",
+     "BE + -ING. Sin «se»: he is eating."
+    ],
+    [
+     "Mi inglés es cada vez mejor.",
+     "Better and better = cada vez mejor."
+    ],
+    [
+     "Gracias por ayudarme a mejorar.",
+     "Thank you FOR + -ING."
+    ],
+    [
+     "Por cierto, ¿cómo está tu familia?",
+     "By the way = por cierto. Family va en singular: how IS."
+    ],
+    [
+     "En realidad, no lo sabía.",
+     "Actually = en realidad (falso amigo: actualmente = currently)."
+    ],
+    [
+     "Llevo tres años aprendiendo inglés.",
+     "Acción que sigue: HAVE BEEN + -ING + FOR."
+    ],
+    [
+     "No tengo ni idea de lo que dijo él.",
+     "Pregunta indirecta: orden normal y sin DID."
+    ]
+   ]
+  }
+ ],
+ "lex": [
+  {
+   "id": "food",
+   "label": "Comer y beber",
+   "words": [
+    "el café",
+    "el té",
+    "el agua",
+    "la leche",
+    "la cerveza",
+    "el vino",
+    "el zumo de frutas",
+    "el arroz",
+    "el pan",
+    "el huevo",
+    "el pollo",
+    "la carne de vaca",
+    "el pescado",
+    "las gambas",
+    "las verduras",
+    "la manzana",
+    "el plátano",
+    "la sandía",
+    "la fresa",
+    "el melocotón",
+    "la patata",
+    "el tomate",
+    "el calabacín",
+    "la calabaza",
+    "el azúcar",
+    "la sal",
+    "picante",
+    "sabroso",
+    "la cuenta",
+    "la carta (del restaurante)",
+    "el desayuno",
+    "la cena",
+    "el postre",
+    "los caracoles",
+    "el horno",
+    "la receta (de cocina)"
+   ]
+  },
+  {
+   "id": "home",
+   "label": "Casa y vivienda",
+   "words": [
+    "la casa",
+    "el piso (vivienda)",
+    "el chalé (villa)",
+    "el dormitorio",
+    "la cocina (habitación)",
+    "el salón",
+    "el cuarto de baño",
+    "la cama",
+    "la mesa",
+    "la silla",
+    "el sofá",
+    "la puerta",
+    "la ventana",
+    "la llave",
+    "el casero",
+    "el inquilino",
+    "el alquiler",
+    "la fianza",
+    "mudarse",
+    "el compañero de piso",
+    "el vecino",
+    "la planta (de un edificio)",
+    "el jardín",
+    "la piscina",
+    "el agente inmobiliario",
+    "la hipoteca",
+    "la chimenea",
+    "los muebles"
+   ]
+  },
+  {
+   "id": "time",
+   "label": "Tiempo, días y meses",
+   "words": [
+    "hoy",
+    "ayer",
+    "mañana (el día siguiente)",
+    "pasado mañana",
+    "ahora",
+    "la mañana",
+    "el mediodía",
+    "la tarde (después de comer)",
+    "la tarde-noche",
+    "el fin de semana",
+    "lunes",
+    "martes",
+    "miércoles",
+    "jueves",
+    "viernes",
+    "sábado",
+    "domingo",
+    "enero",
+    "febrero",
+    "marzo",
+    "abril",
+    "mayo",
+    "junio",
+    "julio",
+    "agosto",
+    "septiembre",
+    "octubre",
+    "noviembre",
+    "diciembre",
+    "el año pasado",
+    "este año",
+    "el año que viene",
+    "la hora (duración)",
+    "el minuto",
+    "primero",
+    "segundo (2.º)",
+    "tercero",
+    "cuarto (4.º)",
+    "quinto",
+    "último"
+   ]
+  },
+  {
+   "id": "people",
+   "label": "Familia y gente",
+   "words": [
+    "el padre",
+    "la madre",
+    "los padres",
+    "el hermano",
+    "la hermana",
+    "el hijo",
+    "la hija",
+    "la abuela",
+    "el abuelo",
+    "el amigo",
+    "el novio",
+    "la novia",
+    "el profesor",
+    "el estudiante",
+    "el compañero de trabajo",
+    "el jefe",
+    "el médico",
+    "el abogado",
+    "el niño",
+    "los niños",
+    "el hombre",
+    "la mujer",
+    "la gente",
+    "el repartidor"
+   ]
+  },
+  {
+   "id": "travel",
+   "label": "Transporte y viajes",
+   "words": [
+    "el avión",
+    "el tren",
+    "el metro",
+    "el autobús",
+    "el taxi",
+    "el barco",
+    "la bicicleta",
+    "el coche",
+    "el aeropuerto",
+    "la estación (de tren)",
+    "el hotel",
+    "el pasaporte",
+    "el equipaje",
+    "la maleta",
+    "el billete (de transporte)",
+    "el vuelo",
+    "el mapa",
+    "la playa",
+    "a la izquierda",
+    "a la derecha",
+    "todo recto",
+    "lejos",
+    "cerca",
+    "el viaje (corto)",
+    "las vacaciones",
+    "en el extranjero",
+    "Inglaterra",
+    "Londres"
+   ]
+  },
+  {
+   "id": "body",
+   "label": "Cuerpo, salud y deporte",
+   "words": [
+    "la cabeza",
+    "los ojos",
+    "la mano",
+    "el pie",
+    "los pies",
+    "la pierna",
+    "la rodilla",
+    "el tobillo",
+    "la piel",
+    "el estómago",
+    "el dolor de cabeza",
+    "la fiebre",
+    "un resfriado",
+    "el medicamento",
+    "el hospital",
+    "la farmacia",
+    "la lesión",
+    "el esguince",
+    "hacerse daño",
+    "el gimnasio",
+    "correr",
+    "nadar",
+    "el fútbol",
+    "el partido",
+    "ganar",
+    "perder",
+    "cansado",
+    "sano"
+   ]
+  },
+  {
+   "id": "work",
+   "label": "Trabajo y tecnología",
+   "words": [
+    "el trabajo",
+    "el empleo",
+    "la empresa",
+    "la reunión",
+    "el ordenador",
+    "el teléfono móvil",
+    "la aplicación",
+    "el sitio web",
+    "la contraseña",
+    "el enlace",
+    "el mensaje",
+    "el correo electrónico",
+    "cargar (la batería)",
+    "descargar",
+    "el dinero",
+    "el banco",
+    "el paquete",
+    "la dirección",
+    "la inteligencia artificial",
+    "la publicidad",
+    "gratis",
+    "el cliente",
+    "el sueldo",
+    "hacer trampa"
+   ]
+  },
+  {
+   "id": "weather",
+   "label": "Tiempo, estaciones y adjetivos",
+   "words": [
+    "el tiempo (meteorológico)",
+    "llover",
+    "nevar",
+    "ventoso",
+    "soleado",
+    "nublado",
+    "frío",
+    "caliente, caluroso",
+    "la primavera",
+    "el verano",
+    "el otoño",
+    "el invierno",
+    "el paraguas",
+    "la bufanda",
+    "el abrigo",
+    "el impermeable",
+    "las hojas (de un árbol)",
+    "la tormenta",
+    "la niebla",
+    "grande",
+    "pequeño",
+    "barato",
+    "caro",
+    "rápido",
+    "lento",
+    "nuevo",
+    "viejo",
+    "hermoso, precioso",
+    "feliz, contento",
+    "triste",
+    "fácil",
+    "difícil"
+   ]
+  },
+  {
+   "id": "look",
+   "label": "Describir a alguien",
+   "words": [
+    "alto (persona)",
+    "bajo (persona)",
+    "delgado",
+    "fuerte",
+    "débil",
+    "joven",
+    "el pelo largo",
+    "rizado",
+    "liso (pelo)",
+    "ondulado",
+    "rubio",
+    "pelirrojo",
+    "calvo",
+    "la barba",
+    "las gafas",
+    "las arrugas",
+    "bonito, mono",
+    "feo",
+    "amable",
+    "divertido, gracioso",
+    "tímido",
+    "vago, perezoso",
+    "inteligente, listo",
+    "educado (cortés)",
+    "maleducado",
+    "testarudo",
+    "egoísta",
+    "valiente",
+    "ciego",
+    "sordo"
+   ]
+  },
+  {
+   "id": "expr",
+   "label": "Expresiones de todos los días",
+   "words": [
+    "no tengo ni idea",
+    "tú decides",
+    "¡qué ganas tengo!",
+    "no importa, déjalo",
+    "cuesta un ojo de la cara",
+    "ir al grano",
+    "echar una mano",
+    "quedarse sin palabras",
+    "quedarse en blanco",
+    "estar en el séptimo cielo",
+    "estar pachucho",
+    "pan comido (muy fácil)",
+    "hacer la vista gorda",
+    "estar en las nubes (distraído)",
+    "más vale tarde que nunca",
+    "de Pascuas a Ramos (muy rara vez)",
+    "romper el hielo",
+    "dejarlo por hoy",
+    "podría ser peor",
+    "¡qué alivio!",
+    "ver el lado bueno de las cosas",
+    "recomponerse, serenarse",
+    "me parece razonable, vale",
+    "no es lo mío, no me va"
+   ]
+  },
+  {
+   "id": "phrasal",
+   "label": "Phrasal verbs",
+   "words": [
+    "rendirse, abandonar",
+    "averiguar, enterarse de",
+    "buscar",
+    "cuidar de, ocuparse de",
+    "recoger (a alguien o algo)",
+    "aplazar, dejar para más tarde",
+    "encender (un aparato)",
+    "apagar (un aparato)",
+    "subir (el volumen)",
+    "rechazar / bajar (el volumen)",
+    "averiarse",
+    "romper (una pareja)",
+    "crecer, hacerse mayor",
+    "quedarse sin (algo que se acaba)",
+    "llevarse bien",
+    "continuar, seguir",
+    "encontrarse con (por casualidad)",
+    "rellenar (un formulario)",
+    "probarse (ropa)",
+    "despegar / quitarse (ropa)",
+    "montar, poner en marcha",
+    "iniciar sesión",
+    "pasar el rato (con amigos)",
+    "tirar (a la basura)",
+    "calmarse",
+    "darse prisa",
+    "aparecer, presentarse",
+    "hacer ejercicio / encontrar una solución"
+   ]
+  },
+  {
+   "id": "falsef",
+   "label": "Falsos amigos",
+   "words": [
+    "actualmente",
+    "en realidad",
+    "la biblioteca",
+    "la librería",
+    "asistir a",
+    "reanudar",
+    "resumir",
+    "esperar (a alguien o algo)",
+    "por fin",
+    "posiblemente",
+    "sensible",
+    "sensato",
+    "descansar",
+    "quedarse (en un sitio)",
+    "la moneda (pieza)",
+    "la esquina, el rincón",
+    "el día",
+    "los viajes (en general)",
+    "estar decepcionado",
+    "engañar",
+    "la ubicación",
+    "alquilar",
+    "la uva pasa",
+    "las uvas",
+    "las patatas fritas (calientes, GB)",
+    "las patatas fritas de bolsa (GB)",
+    "el conservante"
+   ]
+  },
+  {
+   "id": "clothes",
+   "label": "Ropa y colores",
+   "words": [
+    "la ropa",
+    "la camisa",
+    "la camiseta",
+    "el jersey",
+    "los pantalones",
+    "los vaqueros",
+    "el vestido",
+    "la falda",
+    "los zapatos",
+    "las zapatillas de deporte",
+    "las botas",
+    "los calcetines",
+    "el sombrero",
+    "los guantes",
+    "el cinturón",
+    "el bañador",
+    "el bolsillo",
+    "llevar puesto",
+    "la talla",
+    "ajustado, ceñido",
+    "holgado, suelto",
+    "negro",
+    "blanco",
+    "rojo",
+    "azul",
+    "verde",
+    "amarillo",
+    "rosa",
+    "morado",
+    "marrón",
+    "gris",
+    "azul claro",
+    "verde oscuro"
+   ]
+  },
+  {
+   "id": "house2",
+   "label": "Cocina y objetos",
+   "words": [
+    "la sartén",
+    "el cazo, la cacerola",
+    "el cuchillo",
+    "el tenedor",
+    "la cuchara",
+    "el plato",
+    "el vaso",
+    "la taza",
+    "el cuenco",
+    "la nevera",
+    "el congelador",
+    "el lavavajillas",
+    "la lavadora",
+    "pelar",
+    "hervir",
+    "freír",
+    "cortar",
+    "mezclar",
+    "el ajo",
+    "la cebolla",
+    "la pimienta",
+    "el aceite",
+    "la mantequilla",
+    "el queso",
+    "el jamón",
+    "la almohada",
+    "la manta",
+    "la toalla",
+    "el espejo",
+    "el cubo de basura",
+    "la luz",
+    "las escaleras",
+    "el techo (interior)",
+    "la pared",
+    "el olor",
+    "el polvo",
+    "el pañuelo de papel",
+    "la batería / la pila"
+   ]
+  },
+  {
+   "id": "police",
+   "label": "Policía, averías y estafas",
+   "words": [
+    "la multa",
+    "el carné de conducir",
+    "el seguro",
+    "respirar",
+    "parar a un lado (con el coche)",
+    "el límite de velocidad",
+    "borracho",
+    "el ladrón",
+    "robar (una cosa)",
+    "atracar (a alguien, un banco)",
+    "la estafa",
+    "mentir",
+    "decir la verdad",
+    "verdadero",
+    "falso",
+    "roto",
+    "fuera de servicio (máquina)",
+    "el técnico",
+    "el aire acondicionado",
+    "la fuga, el escape",
+    "reparar, arreglar",
+    "el neumático",
+    "la gasolina",
+    "el atasco"
+   ]
+  },
+  {
+   "id": "xmas",
+   "label": "Navidad y familia",
+   "words": [
+    "la Navidad",
+    "el regalo",
+    "adivinar",
+    "ofrecer",
+    "hacer un regalo",
+    "el anfitrión",
+    "el invitado",
+    "invitar",
+    "la fiesta",
+    "el cumpleaños",
+    "la boda",
+    "el bautizo",
+    "la madrina",
+    "el padrino",
+    "la sobrina",
+    "el sobrino",
+    "la tía",
+    "el tío",
+    "el primo",
+    "la esposa",
+    "el marido",
+    "la suegra",
+    "la infancia",
+    "el extranjero (persona)",
+    "esconder",
+    "el secreto",
+    "celebrar"
+   ]
+  },
+  {
+   "id": "links",
+   "label": "Conectores y adverbios",
+   "words": [
+    "porque",
+    "aunque",
+    "sin embargo",
+    "así que",
+    "también (en medio de la frase)",
+    "demasiado / también (al final)",
+    "bastante, suficiente",
+    "casi",
+    "ya",
+    "todavía (en frases negativas)",
+    "todavía, aún (sigue pasando)",
+    "siempre",
+    "nunca",
+    "a menudo",
+    "a veces",
+    "rara vez",
+    "pronto",
+    "más tarde",
+    "antes",
+    "después",
+    "durante (un acontecimiento)",
+    "mientras",
+    "hasta",
+    "desde (una fecha)",
+    "para / durante (una duración)",
+    "de repente",
+    "quizá",
+    "probablemente",
+    "sobre todo",
+    "en lugar de",
+    "a menos que",
+    "sin",
+    "en todas partes",
+    "en algún sitio",
+    "en ningún sitio"
+   ]
+  }
+ ]
+}

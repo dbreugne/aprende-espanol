@@ -7,301 +7,23 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#d6342b">
+<meta name="theme-color" content="#f5f0e7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="学中文">
-<style>
-  :root{
-    --bg:#f6f7fb; --card:#ffffff; --ink:#1d2433; --muted:#7b8496;
-    --line:#e8ebf2; --brand:#d6342b; --brand-soft:#fdeceb;
-    --green:#12a150; --green-soft:#e6f6ec;
-    --amber:#e0a800; --amber-soft:#fcf3d9;
-    --blue:#2f6fe8; --blue-soft:#e9f0ff;
-    --radius:18px; --shadow:0 6px 22px rgba(29,36,51,.06);
-    --font:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
-  body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
-  button{font-family:inherit;cursor:pointer;border:none;background:none}
-  input,textarea,select{font-family:inherit}
-
-  /* ---------- LAYOUT ---------- */
-  .app{max-width:720px;margin:0 auto;padding:0 16px 120px;min-height:100%}
-  .topbar{position:sticky;top:0;z-index:20;background:rgba(246,247,251,.85);backdrop-filter:blur(10px);
-    display:flex;align-items:center;justify-content:space-between;padding:14px 2px;margin-bottom:6px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.3px}
-  .brand .dot{width:26px;height:26px;border-radius:9px;background:var(--brand);display:grid;place-items:center;color:#fff;font-size:15px}
-  .who{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
-    padding:5px 6px 5px 10px;border-radius:999px;box-shadow:var(--shadow)}
-  .who .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
-  .who small{font-weight:700;font-size:13px}
-  .who svg{opacity:.5}
-
-  /* ---------- PROFILE PICKER ---------- */
-  .overlay{position:fixed;inset:0;background:linear-gradient(160deg,#fff,#f0f2f9);z-index:50;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;
-    overflow-y:auto;-webkit-overflow-scrolling:touch}
-  .overlay.form-open{justify-content:flex-start;padding-top:max(28px, env(safe-area-inset-top))}
-  .overlay.form-open h1{font-size:24px}
-  .overlay.form-open p{margin-bottom:18px}
-  .overlay.form-open #guestBtn,.overlay.form-open #guestBtn + div,.overlay.form-open a{display:none}
-  .overlay h1{font-size:30px;letter-spacing:-1px;margin-bottom:6px}
-  .overlay p{color:var(--muted);margin-bottom:28px;max-width:340px}
-  .profiles{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
-  .pcard{width:150px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 16px;
-    box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
-  .pcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(29,36,51,.12)}
-  .pcard .big{width:66px;height:66px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;
-    color:#fff;font-weight:800;font-size:26px}
-  .pcard b{font-size:17px}
-  .pcard span{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
-  .pcard.new{border-style:dashed;background:transparent;box-shadow:none}
-  .pcard.new .big{background:#fff;color:var(--muted);border:2px dashed var(--line);font-size:30px;font-weight:600}
-  .pcard.new:hover{box-shadow:none;background:var(--card)}
-  .newform{width:min(100%,340px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 20px;box-shadow:var(--shadow);text-align:left}
-  .newform h2{font-size:18px;letter-spacing:-.3px;margin-bottom:14px;text-align:center}
-  .newform label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 5px}
-  .newform input{width:100%;font-family:inherit;font-size:16px;font-weight:600;color:#1d2433;background:#f6f7fb;border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none}
-  .newform input:focus{border-color:var(--brand);background:#fff}
-  .newform .row{display:flex;gap:10px;margin-top:18px}
-  .newform button{flex:1;font-family:inherit;font-weight:800;font-size:14px;padding:12px;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:#fff;color:#1d2433}
-  .newform button.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
-  .newform button:disabled{opacity:.55;cursor:default}
-  .newform .err{color:#d63384;font-size:12.5px;font-weight:700;margin-top:10px;min-height:16px}
-
-  /* ---------- TABS ---------- */
-  .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.92);
-    backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-  .tab{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);
-    font-weight:700;font-size:10.5px;padding:6px 2px;border-radius:12px;text-align:center}
-  .tab svg{width:21px;height:21px}
-  .tab.active{color:var(--brand)}
-  .tab.active svg{stroke:var(--brand)}
-
-  /* ---------- CARDS ---------- */
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
-  .card + .card{margin-top:14px}
-  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
-  .chip.brand{background:var(--brand-soft);color:var(--brand)}
-  .chip.blue{background:var(--blue-soft);color:var(--blue)}
-  .chip.green{background:var(--green-soft);color:var(--green)}
-  .chip.amber{background:var(--amber-soft);color:#a37b00}
-  .chip.gray{background:#eef0f5;color:var(--muted)}
-
-  /* ---------- DAY HEADER ---------- */
-  .dayhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-  .dayhead .nav{display:flex;align-items:center;gap:8px}
-  .iconbtn{width:38px;height:38px;border-radius:12px;background:var(--card);border:1px solid var(--line);
-    display:grid;place-items:center;box-shadow:var(--shadow);color:var(--ink)}
-  .iconbtn:disabled{opacity:.35;cursor:not-allowed}
-  .daytitle{text-align:center}
-  .daytitle b{font-size:15px}
-  .daytitle small{display:block;color:var(--muted);font-size:12px}
-
-  .progresswrap{margin:2px 0 16px}
-  .bar{height:9px;border-radius:999px;background:#eef0f5;overflow:hidden}
-  .bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),#f5854f);transition:width .4s}
-  .progresswrap small{display:block;text-align:right;color:var(--muted);font-size:12px;margin-top:5px;font-weight:600}
-
-  /* ---------- EXERCISE ---------- */
-  .ex-count{font-size:12.5px;color:var(--muted);font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between}
-  .prompt-label{font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
-  .prompt{font-size:23px;font-weight:800;letter-spacing:-.4px;margin-bottom:18px}
-  .answer{width:100%;border:2px solid var(--line);border-radius:14px;padding:14px 15px;font-size:17px;
-    background:#fbfcfe;transition:border-color .15s;resize:none}
-  .answer:focus{outline:none;border-color:var(--brand);background:#fff}
-  .accents{display:flex;gap:5px;margin-top:10px}
-  .accents button{flex:1;min-width:0;max-width:44px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:16px;color:var(--ink)}
-  .accents button:active{background:var(--brand-soft)}
-
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;border-radius:14px;
-    font-weight:800;font-size:16px;transition:transform .1s,filter .1s}
-  .btn:active{transform:scale(.98)}
-  .btn.primary{background:var(--brand);color:#fff}
-  .btn.primary:hover{filter:brightness(1.05)}
-  .btn.ghost{background:#fff;border:1px solid var(--line);color:var(--ink)}
-  .btn.soft{background:#eef0f5;color:var(--ink)}
-  .btnrow{display:flex;gap:10px;margin-top:14px}
-  .btnrow .btn{flex:1}
-  .result .btnrow{display:none}   /* les actions du résultat passent dans la rangée principale (qui ne bouge pas) */
-
-  /* ---------- RESULT ---------- */
-  .result{margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
-  .verdict{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;margin-bottom:12px}
-  .verdict .badge{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;flex:none}
-  .yourline{font-size:19px;font-weight:700;margin-bottom:6px;word-spacing:1px}
-  .w{border-radius:6px;padding:1px 4px;margin:0 1px;display:inline-block}
-  .w.ok{background:var(--green-soft);color:var(--green)}
-  .w.typo{background:#fff1e0;color:#d9730d;text-decoration:underline solid #f08c2e;text-underline-offset:3px;text-decoration-thickness:2px}
-  .w.bad{background:var(--amber-soft);color:#a37b00;text-decoration:underline wavy #e0a800}
-  .hint-msg{font-size:14px;color:var(--muted);margin-top:4px}
-  .reveal{margin-top:14px;padding:14px;border-radius:12px;background:var(--green-soft);border:1px solid #cde ;display:none}
-  .reveal.show{display:block}
-  .reveal .lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--green);margin-bottom:4px}
-  .reveal .es{font-size:20px;font-weight:800;color:#0d7a3d}
-  .reveal .tip{font-size:13.5px;color:#3a6b4e;margin-top:8px;line-height:1.45}
-  .miss{margin-top:10px;font-size:13.5px;color:#a37b00}
-  .miss b{background:var(--amber-soft);padding:1px 6px;border-radius:6px;margin:0 2px;display:inline-block}
-
-  /* ---------- DAYS LIST ---------- */
-  .daylist{display:flex;flex-direction:column;gap:10px}
-  .dayrow{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);
-    border-radius:14px;padding:14px 16px;box-shadow:var(--shadow);text-align:left;width:100%}
-  .dayrow .num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;flex:none;font-size:15px}
-  .dayrow.locked{opacity:.55}
-  .dayrow .meta{flex:1;min-width:0}
-  .dayrow .meta b{font-size:15px;display:block}
-  .dayrow .meta small{color:var(--muted);font-size:12.5px}
-  .dayrow .stat{flex:none;font-size:12px;font-weight:800}
-
-  /* ---------- VOCAB ---------- */
-  .vhead{display:flex;gap:10px;margin-bottom:16px}
-  .vstat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;box-shadow:var(--shadow)}
-  .vstat .n{font-size:28px;font-weight:800;letter-spacing:-1px}
-  .vstat small{color:var(--muted);font-size:12px;font-weight:700}
-  .vstat.g .n{color:var(--green)} .vstat.a .n{color:var(--amber)}
-  .seg{display:flex;background:#eef0f5;border-radius:12px;padding:4px;margin-bottom:14px}
-  .seg button{flex:1;padding:9px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)}
-  .seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.06)}
-  .words{display:flex;flex-wrap:wrap;gap:8px}
-  .word{display:inline-flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
-    border-radius:12px;padding:9px 13px;box-shadow:var(--shadow)}
-  .word b{font-size:15px}
-  .word small{font-size:11px;color:var(--muted)}
-  .empty{text-align:center;color:var(--muted);padding:40px 20px;font-size:14px}
-  .empty .big{font-size:40px;margin-bottom:10px}
-
-  /* ---------- TABLEAUX DE CONJUGAISON ---------- */
-  .thint{font-size:12px;color:var(--muted);margin:0 2px 9px;font-weight:600;display:flex;align-items:center;gap:6px}
-  .tscroll{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:2px 2px 12px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
-  .tscroll::-webkit-scrollbar{height:7px}
-  .tscroll::-webkit-scrollbar-thumb{background:#d7dbe6;border-radius:99px}
-  .tcol{flex:0 0 auto;min-width:248px;max-width:300px;background:var(--card);border:1px solid var(--line);border-radius:14px;
-    box-shadow:var(--shadow);overflow:hidden;scroll-snap-align:start}
-  .tcol .th{display:block;text-align:center;padding:11px 10px;font-size:13px;font-weight:800}
-  .tcol table{width:100%;border-collapse:collapse}
-  .tcol td{padding:8px 12px;font-size:14px;border-top:1px solid var(--line);vertical-align:top}
-  .tcol td.pr{color:var(--muted);font-weight:600;white-space:nowrap;font-size:12.5px}
-  .tcol td.fm{font-weight:800}
-  .tcol .frr{display:block;color:var(--muted);font-size:11.5px;font-weight:500;font-style:italic;line-height:1.3;margin-top:1px}
-  .tex{border-top:1px dashed var(--line);padding:10px 12px 12px;background:#fbfcfe}
-  .tex-es{font-weight:800;font-size:14px;line-height:1.35}
-  .tex-fr{color:var(--muted);font-size:12px;font-style:italic;margin-top:3px;line-height:1.35}
-  .exnum{display:inline-flex;align-items:center;gap:6px}
-  .backex{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);
-    font-size:22px;line-height:1;font-weight:700;display:inline-grid;place-items:center;padding-bottom:2px;margin:-4px 2px -4px 0}
-  .th.t-brand{background:var(--brand-soft);color:var(--brand)}
-  .th.t-blue{background:var(--blue-soft);color:var(--blue)}
-  .th.t-green{background:var(--green-soft);color:var(--green)}
-  .th.t-amber{background:var(--amber-soft);color:#a37b00}
-  .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(20px);opacity:0;
-    background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;
-    box-shadow:0 8px 24px rgba(0,0,0,.25);transition:.25s;z-index:40;pointer-events:none}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-  .celebrate{text-align:center;padding:30px 10px}
-  .celebrate .big{font-size:52px;margin-bottom:10px}
-  .celebrate h3{font-size:22px;letter-spacing:-.5px;margin-bottom:6px}
-  .celebrate p{color:var(--muted);margin-bottom:20px}
-
-  .notes{margin:0 0 14px}
-  .notes summary{cursor:pointer;font-weight:800;font-size:14px;list-style:none;display:flex;align-items:center;gap:8px}
-  .notes summary::-webkit-details-marker{display:none}
-  .notes summary .chip{margin-left:auto}
-  .notes ul{margin:12px 0 0 18px;font-size:13.5px;color:#3d4556;display:flex;flex-direction:column;gap:6px}
-  .offline{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-  .offline .ic{font-size:30px}
-  .offline small{display:block;color:var(--muted);font-size:12.5px}
-  .offline .btn{width:auto;padding:10px 14px;font-size:13px;flex:none}
-  /* Mode saisie (mobile) : clavier ouvert = seule la carte en cours reste, collée en haut */
-  body.typing .tabs, body.typing .topbar, body.typing .toast{display:none!important}
-  body.typing .app{padding-bottom:0}
-  body.typing .app > section > :not(.active-card){display:none!important}
-  body.typing{overflow:hidden}
-  /* carte accrochée à la zone visible (visualViewport) : l'iPhone ne peut plus la décaler */
-  body.typing .active-card{position:fixed;left:12px;right:12px;z-index:25;margin:0;
-    top:calc(var(--vvtop, 0px) + 8px);height:calc(var(--vvh, 100dvh) - 16px);
-    padding:12px 14px;display:flex;flex-direction:column;overflow:hidden}
-  body.typing .active-card > *{flex:none}
-  body.typing .active-card .ex-count{margin-bottom:6px}
-  body.typing .active-card .prompt{font-size:19px;margin-bottom:8px}
-  /* ordre : phrase (haut) · réponse · accents · … · vérification + boutons (bas, au-dessus du clavier) */
-  body.typing .active-card .answer{order:1}
-  body.typing .active-card .answer{flex:1 1 auto;min-height:52px;height:auto}
-  body.typing .active-card .prompt-label{display:none}
-  body.typing .active-card .accents{order:2;padding-top:8px;margin-top:0}
-  body.typing .active-card .result{order:3;margin-top:8px;padding-top:8px;overflow-y:auto;flex:0 1 auto;min-height:0;max-height:62%}
-  /* clavier fermé : même mise en page, le menu du bas revient */
-  body.typing.kbclosed .tabs{display:flex!important}
-  body.typing .active-card .result .verdict{font-size:14px;margin-bottom:6px}
-  body.typing .active-card .result .yourline{font-size:16px;margin-bottom:2px}
-  body.typing .active-card .result .reveal{margin-top:8px;padding:10px}
-  body.typing .active-card .result .reveal .es{font-size:17px}
-  body.typing .active-card .result:has(.reveal.show) .miss-msg{display:none}
-  body.typing .active-card .mainrow{order:4;margin-top:8px}
-  body.typing .active-card .btn{padding:12px}
-  /* chinois */
-  .zh{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",var(--font)}
-  /* caractère + pinyin au-dessus, chaque bloc prend la largeur du plus large */
-  ruby{display:inline-flex;flex-direction:column-reverse;align-items:center;vertical-align:bottom;margin:0 .06em;line-height:1.15}
-  rt{display:block;font-size:.5em;font-weight:600;color:var(--muted);letter-spacing:0;line-height:1.1;white-space:nowrap}
-  .es.zh{line-height:1.5}
-  .zhbig{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC",var(--font);font-size:64px;font-weight:600;line-height:1.1;text-align:center}
-  body.typing .active-card .prompt.zhbig{font-size:52px}
-  .spk{border:1px solid var(--line);background:#fff;border-radius:9px;padding:2px 7px;font-size:14px;vertical-align:middle;margin-left:4px}
-  .gfiche summary{cursor:pointer;font-weight:800;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px;justify-content:space-between}
-  .gfiche summary::-webkit-details-marker{display:none}
-  .grule{font-size:14px;color:#3d4556;margin:12px 0}
-  .gex{display:flex;flex-direction:column;gap:10px}
-  .gex .zh{font-size:19px;font-weight:700;line-height:1.5}
-  .gex small{color:var(--muted);font-size:12.5px}
-  .gfiche + .gfiche{margin-top:10px}
-  .blank{display:inline-block;min-width:1.6em;text-align:center;border-bottom:3px solid var(--brand);margin:0 3px;color:var(--brand)}
-  .blank.ok{border-color:var(--green);color:var(--green)} .blank.ko{border-color:var(--amber);color:#a37b00}
-  .qopts{display:flex;gap:10px;flex-wrap:wrap}
-  .qopt{flex:1;min-width:80px;padding:14px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:22px;font-weight:700;font-family:"PingFang SC","Noto Sans SC",var(--font)}
-  .qopt.ok{border-color:var(--green);background:var(--green-soft);color:var(--green)}
-  .qopt.ko{border-color:var(--amber);background:var(--amber-soft);color:#a37b00}
-  .tgrid{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .tcolz{display:flex;flex-direction:column;align-items:center;gap:6px}
-  .tpy{font-size:18px;font-weight:700;color:var(--muted)} .tpy.ok{color:var(--green)} .tpy.ko{color:#d9730d}
-  .tbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
-  .tbtn{width:44px;height:48px;border-radius:10px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .tbtn b{font-size:17px} .tbtn small{font-size:9px;color:var(--muted)}
-  .tbtn.on{border-color:var(--brand);background:var(--brand-soft)}
-  .tbtn.right{border-color:var(--green);background:var(--green-soft)}
-  .hzgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
-  .hz{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:var(--shadow)}
-  .hz b{font-size:30px;font-weight:600;font-family:"PingFang SC","Noto Sans SC",var(--font)}
-  .hz span{font-size:13px;font-weight:700;color:var(--brand)}
-  .hz small{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.2}
-  .hz.ok{border-color:#bfe6cf;background:var(--green-soft)} .hz.ko{border-color:#f3dfa8}
-  .word b.zhw{font-size:22px;font-family:"PingFang SC","Noto Sans SC",var(--font)}
-  .langsw{display:inline-flex;background:#eef0f5;border-radius:999px;padding:4px;margin-bottom:18px;gap:2px}
-  .langsw button{padding:8px 14px;border-radius:999px;font-weight:800;font-size:13.5px;color:var(--muted)}
-  .langsw button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.08)}
-  .toplang{width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-size:18px;display:grid;place-items:center}
-  .topright{display:flex;align-items:center;gap:8px}
-  .hidden{display:none!important}
-  @media(max-width:400px){ .prompt{font-size:20px} .overlay h1{font-size:25px} }
-</style>
+<link rel="stylesheet" href="../app.css?v=20">
+<style>:root{--brand:#9a2f2a;--brand-soft:#f7e9e6}</style>
 </head>
 <body>
 
 <!-- PROFILE PICKER -->
 <div class="overlay" id="picker">
-  <div class="langsw" role="tablist" aria-label="Langue">
-    <button class="" onclick="goLang('es')">🇪🇸 Espagnol</button>
-    <button class="" onclick="goLang('en')">🇬🇧 Anglais</button>
-    <button class="on" onclick="goLang('zh')">🇨🇳 Chinois</button>
-  </div>
-  <h1>你好 ! 👋</h1>
+  <div class="langsw" id="pairPick"></div>
+  <h1>你好 !</h1>
   <p>Qui apprend le chinois aujourd'hui ? Chaque profil garde sa propre progression.</p>
   <div class="profiles" id="profileCards"></div>
   <form class="newform hidden" id="newForm" autocomplete="off">
-    <h2>✨ Nouveau profil</h2>
+    <h2>Nouveau profil</h2>
     <label for="nfFirst">Prénom</label>
     <input id="nfFirst" name="firstName" maxlength="40" placeholder="Cyril" required>
     <label for="nfLast">Nom</label>
@@ -312,21 +34,17 @@
       <button type="submit" class="primary" id="nfSubmit">Créer mon profil</button>
     </div>
   </form>
-  <button id="guestBtn" style="margin-top:26px;font-family:inherit;font-weight:800;font-size:14px;color:#1d2433;background:#fff;border:1px solid #e8ebf2;padding:12px 22px;border-radius:999px;cursor:pointer;box-shadow:0 6px 22px rgba(29,36,51,.06)">👤 Continuer en invité</button>
-  <div style="margin-top:8px;color:#7b8496;font-size:12px">Progression locale, non synchronisée</div>
+  <button id="guestBtn">Continuer en invité</button>
+  <div>Progression locale, non synchronisée</div>
 </div>
 
 <div class="app hidden" id="app">
   <div class="topbar">
-    <div class="brand"><span class="dot">中</span> Xué<span style="color:var(--brand)">Zhōngwén</span></div>
-    <div class="topright">
-    <button class="toplang" onclick="openPicker()" title="Changer de langue">🇨🇳</button>
-    <button class="who" id="whoBtn">
-      <span class="av" id="whoAv">D</span>
-      <small id="whoName">Dylan</small>
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    <div class="wordmark">Xué<span>Zhōngwén</span></div>
+    <button class="who" id="whoBtn" aria-label="Paramètres">
+      <small id="whoName"></small>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg>
     </button>
-    </div>
   </div>
 
   <!-- ===== TAB: TODAY ===== -->
@@ -344,46 +62,33 @@
 
 <div class="tabs hidden" id="tabs">
   <button class="tab active" data-tab="today">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#7b8496" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4z"/></svg>
     Aujourd'hui
   </button>
   <button class="tab" data-tab="days">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#7b8496" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
     Parcours
   </button>
   <button class="tab" data-tab="verbs">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#7b8496" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
     Grammaire
   </button>
   <button class="tab" data-tab="vocab">
-    <svg viewBox="0 0 24 24" fill="none" stroke="#7b8496" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
     Vocabulaire
   </button>
 </div>
 
 <div class="toast" id="toast"></div>
 
+<script>const LANG = "zh";</script>
+<script src="../ui.js?v=20"></script>
 <script src="pinyin-pro.js?v=1"></script>
 <script src="zh.js?v=1"></script>
 <script src="curriculum.js?v=1"></script>
 <script src="lexique.js?v=1"></script>
 <script src="grammaire.js?v=1"></script>
 <script>
-/* ============================================================
-   LANGUE (même app : espagnol à la racine, chinois dans /zh/, anglais dans /en/)
-   ============================================================ */
-const LANG = "zh";
-const LANG_KEY = "aprende_lang";
-const LANG_DIR = { es:"", zh:"zh/", en:"en/" };
-function goLang(l){
-  if(l===LANG || !(l in LANG_DIR)) return;
-  try{ localStorage.setItem(LANG_KEY, l); }catch(e){}
-  if(typeof current!=="undefined" && current && current!=="guest"){ clearTimeout(saveTimer); pushState(); }
-  const q = (typeof current!=="undefined" && current) ? "?p=" + encodeURIComponent(current) : "";
-  location.href = (LANG==="es" ? "./" : "../") + LANG_DIR[l] + q;
-}
-function openPicker(){ document.getElementById("whoBtn").click(); }
-
 /* ============================================================
    ÉTAT & PROFILS
    ============================================================ */
@@ -651,7 +356,7 @@ function renderToday(){
 
     <div class="card">
       <div class="ex-count">
-        <span class="exnum">${exHistory.length?`<button class="backex" id="prevEx" aria-label="Phrase précédente">‹</button>`:""}Phrase ${exIndex+1} / ${total}${redo?` · <span style="color:#a37b00">🔁 à refaire</span>`:""}${forceShow&&rec.cleared[exIndex]?` · <span style="color:var(--green)">✓ déjà validée</span>`:""}</span>
+        <span class="exnum">${exHistory.length?`<button class="backex" id="prevEx" aria-label="Phrase précédente">‹</button>`:""}Phrase ${exIndex+1} / ${total}${redo?` · <span style="color:var(--amber-ink)">à refaire</span>`:""}${forceShow&&rec.cleared[exIndex]?` · <span style="color:var(--green)">✓ déjà validée</span>`:""}</span>
         <span class="chip ${tenseChip(s.tag)}">${s.tag}</span>
       </div>
       <div class="prompt-label">Traduis en chinois</div>
@@ -685,7 +390,7 @@ function doCheck(){
   const s = day.sentences[exIndex];
   const ta = document.getElementById("answer");
   const val = ta.value.trim();
-  if(!val){ toast("Écris une réponse d'abord ✍️"); return; }
+  if(!val){ toast("Écris une réponse d'abord"); return; }
   attempt++;
   const res = evaluate(val, s.zh);
   const dayNum = day.day;
@@ -714,7 +419,7 @@ function doCheck(){
 
 function typoHTML(res){
   if(!res.typos || !res.typos.length) return "";
-  return `<div class="hint-msg">✍️ Petite faute (ton ou caractère homophone, en orange), pas à refaire : ${res.typos.map(t=>`<b style="color:#d9730d">${escapeHtml(t.u)}</b> → <b>${escapeHtml(t.r)}</b>`).join(", ")}</div>`;
+  return `<div class="hint-msg"> Petite faute (ton ou caractère homophone, en orange), pas à refaire : ${res.typos.map(t=>`<b style="color:var(--typo)">${escapeHtml(t.u)}</b> → <b>${escapeHtml(t.r)}</b>`).join(", ")}</div>`;
 }
 function userLineHTML(res){
   return res.userTok.map((w,i)=>
@@ -755,11 +460,11 @@ function renderResult(res, s){
       <div class="reveal" id="reveal">
         <div class="lbl">Correction</div>
         <div class="es zh">${ZH.ruby(s.zh[res.refIndex||0])} ${speakBtn(s.zh[res.refIndex||0])}</div>
-        ${s.tip?`<div class="tip">💡 ${escapeHtml(s.tip)}</div>`:""}
+        ${s.tip?`<div class="tip">${escapeHtml(s.tip)}</div>`:""}
       </div>` : `
       <div class="reveal show" style="background:var(--green-soft)">
         <div class="es zh" style="font-size:19px">${ZH.ruby(s.zh[res.refIndex||0])} ${speakBtn(s.zh[res.refIndex||0])}</div>
-        ${s.tip?`<div class="tip" style="color:#3a6b4e">💡 ${escapeHtml(s.tip)}</div>`:""}
+        ${s.tip?`<div class="tip" style="color:var(--green)">${escapeHtml(s.tip)}</div>`:""}
       </div>`}
     <div class="btnrow">
       ${!res.perfect?`<button class="btn ghost" id="revealBtn">Voir la correction</button>`:""}
@@ -776,7 +481,7 @@ function renderResult(res, s){
   document.getElementById("nextBtn").onclick = ()=>nextEx();
   mirrorResult(box);
 
-  if(res.perfect && first) toast("很好 ! 🎉");
+  if(res.perfect && first) toast("很好 !");
 }
 
 function prevEx(){
@@ -788,7 +493,7 @@ function prevEx(){
 function dayLabel(day){ return "Jour "+day.day; }
 function notesHTML(day){
   if(!day.notes) return "";
-  return `<details class="card notes"><summary>📒 À retenir <span class="chip brand">${day.notes.length} point${day.notes.length>1?"s":""}</span></summary>
+  return `<details class="card notes"><summary>À retenir <span class="chip brand">${day.notes.length} point${day.notes.length>1?"s":""}</span></summary>
     <ul>${day.notes.map(n=>`<li>${escapeHtml(n)}</li>`).join("")}</ul>
   </details>`;
 }
@@ -828,7 +533,6 @@ function celebrateHTML(day, rec){
       <div class="nav"><button class="iconbtn" id="nextDay" ${hasNext?"":"disabled"}>${chev("right")}</button></div>
     </div>
     <div class="card celebrate">
-      <div class="big">🎉</div>
       <h3>${dayLabel(day)} terminé !</h3>
       <p>${perfectCount}/${day.sentences.length} phrases justes dès le premier essai. ${hasNext?"Le jour suivant est débloqué.":"Tu as fini le parcours actuel. 太厉害了 !"}</p>
       <div class="btnrow" style="max-width:340px;margin:0 auto">
@@ -874,11 +578,7 @@ function moveToEnd(k){ const l=mistakes(); const i=l.findIndex(x=>x.k===k); if(i
 
 function reviewBannerHTML(){
   const p=pendingCount(); if(!p) return "";
-  return `<button class="card" id="reviewBanner" style="width:100%;text-align:left;display:flex;align-items:center;gap:12px;margin-bottom:14px;background:var(--amber-soft);border-color:#f3dfa8;box-shadow:var(--shadow)">
-    <div style="font-size:26px">🔁</div>
-    <div style="flex:1"><b>${p} erreur${p>1?"s":""} à revoir</b>
-      <div style="color:#a37b00;font-size:13px">Des jours précédents · à corriger jusqu'à ce que ce soit juste.</div></div>
-    <span class="chip amber">Réviser →</span></button>`;
+  return `<button class="review" id="reviewBanner"><b>${p} erreur${p>1?"s":""} à revoir</b><span>Réviser →</span></button>`;
 }
 function bindReviewBanner(){ const b=document.getElementById("reviewBanner"); if(b) b.onclick=startReview; }
 
@@ -892,7 +592,7 @@ function renderReview(){
 
   if(!reviewCurrent){
     exitTyping();
-    el.innerHTML=`<div class="card celebrate"><div class="big">🎉</div>
+    el.innerHTML=`<div class="card celebrate">
       <h3>Aucune erreur à revoir !</h3>
       <p>Tout est corrigé. Ce journal se remplira automatiquement quand tu feras de nouvelles fautes, et chaque faute reviendra ici jusqu'à ce qu'elle soit juste.</p>
       <div class="btnrow" style="max-width:320px;margin:0 auto"><button class="btn primary" id="revExit">Revenir au jour →</button></div></div>`;
@@ -918,7 +618,7 @@ function renderReview(){
   el.innerHTML=`
     <div class="dayhead">
       <div class="nav"><button class="iconbtn" id="revBack">${chev("left")}</button></div>
-      <div class="daytitle"><b>🔁 Révision des erreurs</b><small>${remaining} à corriger</small></div>
+      <div class="daytitle"><b>Révision des erreurs</b><small>${remaining} à corriger</small></div>
       <div class="nav" style="width:38px"></div>
     </div>
     <div class="card">${card}
@@ -937,7 +637,7 @@ function renderReview(){
 function doReviewCheck(){
   const it=reviewCurrent;
   const val=document.getElementById("revAnswer").value.trim();
-  if(!val){ toast("Écris une réponse ✍️"); return; }
+  if(!val){ toast("Écris une réponse"); return; }
   const box=document.getElementById("revResult"); box.classList.remove("hidden");
   const okHead = (extra)=>`<div class="verdict"><span class="badge" style="background:var(--green)">✓</span> Corrigé ! Erreur retirée du journal.</div>${extra||""}`;
   const next = `<div class="btnrow"><button class="btn primary" id="revNext">Continuer →</button></div>`;
@@ -947,14 +647,14 @@ function doReviewCheck(){
     const answerHtml = it.type==="v" ? `${ZH.ruby(it.es[0])} ${speakBtn(it.es[0])}` : `${escapeHtml(it.fr)} · ${escapeHtml(it.es[0])} ${speakBtn(it.fr)}`;
     if(r.ok){
       resolveMistake(it.k);
-      box.innerHTML = okHead(r.typo ? `<div class="hint-msg">✍️ Petite faute (en orange), pas à refaire : <b style="color:#d9730d">${escapeHtml(r.typo)}</b></div>` : "")
+      box.innerHTML = okHead(r.typo ? `<div class="hint-msg"> Petite faute (en orange), pas à refaire : <b style="color:var(--typo)">${escapeHtml(r.typo)}</b></div>` : "")
         + `<div class="reveal show"><div class="es zh">${answerHtml}</div></div>` + next;
-      toast("Erreur corrigée 🎯");
+      toast("Erreur corrigée");
     } else {
       bumpMistake(it.k); moveToEnd(it.k);
       box.innerHTML=`<div class="verdict"><span class="badge" style="background:var(--amber)">!</span> Pas encore juste.</div>
         <div class="yourline"><span class="w bad">${escapeHtml(val)}</span></div>
-        <div class="reveal show" style="background:var(--amber-soft)"><div class="lbl" style="color:#a37b00">La bonne réponse</div><div class="es zh" style="color:#a37b00">${answerHtml}</div></div>
+        <div class="reveal show" style="background:var(--amber-soft)"><div class="lbl" style="color:var(--amber-ink)">La bonne réponse</div><div class="es zh" style="color:var(--amber-ink)">${answerHtml}</div></div>
         <div class="btnrow"><button class="btn primary" id="revNext">Suivant →</button></div>`;
     }
   } else {
@@ -965,7 +665,7 @@ function doReviewCheck(){
       resolveMistake(it.k);
       box.innerHTML = okHead(`<div class="yourline">${yourHtml}</div>${typoHTML(res)}`)
         + `<div class="reveal show"><div class="es zh">${ZH.ruby(ref)} ${speakBtn(ref)}</div></div>` + next;
-      toast("Erreur corrigée 🎯");
+      toast("Erreur corrigée");
     } else {
       bumpMistake(it.k); moveToEnd(it.k); it.last=val; save();
       const extra=res.userMark.filter(x=>!x).length, miss=res.missing.length;
@@ -973,7 +673,7 @@ function doReviewCheck(){
       box.innerHTML=`<div class="verdict"><span class="badge" style="background:var(--amber)">!</span> Pas encore · ${res.good}/${res.total}</div>
         <div class="yourline">${yourHtml||'<span class="hint-msg">(vide)</span>'}</div>
         <div class="hint-msg miss-msg">${parts.join(" · ")}. Elle restera dans le journal et reviendra.</div>${typoHTML(res)}
-        <div class="reveal" id="revReveal"><div class="lbl">Correction</div><div class="es zh">${ZH.ruby(ref)} ${speakBtn(ref)}</div>${it.tip?`<div class="tip">💡 ${escapeHtml(it.tip)}</div>`:""}</div>
+        <div class="reveal" id="revReveal"><div class="lbl">Correction</div><div class="es zh">${ZH.ruby(ref)} ${speakBtn(ref)}</div>${it.tip?`<div class="tip">${escapeHtml(it.tip)}</div>`:""}</div>
         <div class="btnrow"><button class="btn ghost" id="revRevealBtn">Voir la correction</button><button class="btn primary" id="revNext">Suivant →</button></div>`;
       const rv=document.getElementById("revRevealBtn"); if(rv) rv.onclick=()=>{ document.getElementById("revReveal").classList.add("show"); rv.remove(); };
     }
@@ -995,24 +695,18 @@ function renderDays(){
     const rec = profile().done[d.day];
     const correct = dayScore(d.day);
     const started = rec && Object.keys(rec.answered||{}).length>0;
-    const numStyle = done? "background:var(--green-soft);color:var(--green)"
-                    : "background:var(--brand-soft);color:var(--brand)";
     const stat = done? `<span class="stat" style="color:var(--green)">✓ ${correct}/${d.sentences.length}</span>`
                : started? `<span class="stat" style="color:var(--muted)">${correct}/${d.sentences.length}</span>`
-               : `<span class="chip gray">À faire</span>`;
-    return `<button class="dayrow" data-day="${d.day}" style="${isCur?"border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)":""}">
-      <span class="num" style="${numStyle}">${d.day}</span>
+               : ``;
+    return `<button class="dayrow" data-day="${d.day}">
+      <span class="num"${isCur?' style="color:var(--brand)"':""}>${d.day}</span>
       <span class="meta"><b>${d.theme}${isCur?' <span class="chip brand" style="vertical-align:middle">ici</span>':""}</b><small>Niveau ${d.level} · ${d.tense}</small></span>
       ${stat}
     </button>`;
   };
   const rows = CURRICULUM.map(rowHTML).join("");
   el.innerHTML = `
-    <div class="card" style="margin-bottom:14px;display:flex;align-items:center;gap:14px">
-      <div style="font-size:34px">🗺️</div>
-      <div><b style="font-size:16px">Ton parcours</b>
-      <div style="color:var(--muted);font-size:13px">${doneTotal}/${CURRICULUM.length} jours terminés · navigue librement, saute ou reviens quand tu veux.</div></div>
-    </div>
+    <div class="pagehead"><h2>Ton parcours</h2><p>${doneTotal}/${CURRICULUM.length} jours terminés · navigue librement, saute ou reviens quand tu veux.</p></div>
     ${offlineCardHTML()}
     <div class="daylist">${rows}</div>`;
   bindOfflineCard();
@@ -1040,23 +734,22 @@ function renderVocab(){
       <b class="zhw">${escapeHtml(r.es)}</b><small style="color:var(--brand);font-weight:700">${escapeHtml(ZH.pinyinOf(r.es))}</small>
       <small>${vocabFilter==="acquis"?`✓ ${r.ok} fois juste`:`${r.ko} erreur${r.ko>1?"s":""} · ${r.ok} juste`}</small>
     </div>`).join("")
-    : `<div class="empty"><div class="big">${vocabFilter==="acquis"?"🌱":"✨"}</div>
-        ${vocabFilter==="acquis"?"Aucun mot acquis pour l'instant. Réponds juste 2 fois à un mot pour le valider !":"Rien à revoir. Continue comme ça !"}</div>`;
+    : `<div class="empty">${vocabFilter==="acquis"?"Aucun mot acquis pour l'instant. Réponds juste 2 fois à un mot pour le valider !":"Rien à revoir. Continue comme ça !"}</div>`;
 
   el.innerHTML = `
     <div class="vhead">
-      <div class="vstat g"><div class="n">${acquis.length}</div><small>MOTS ACQUIS</small></div>
-      <div class="vstat a"><div class="n">${revoir.length}</div><small>À REVOIR</small></div>
+      <div class="vstat g"><div class="n">${acquis.length}</div><small>Mots acquis</small></div>
+      <div class="vstat a"><div class="n">${revoir.length}</div><small>À revoir</small></div>
     </div>
     ${vocabSegHTML()}
     <div class="words">${cards}</div>
-    <div class="empty" style="padding-top:26px;font-size:12.5px">Un mot passe en « acquis » après ${ACQUIRE_AT} bonnes réponses.</div>
+    <div class="empty" style="padding-top:26px;font-size:14px">Un mot passe en « acquis » après ${ACQUIRE_AT} bonnes réponses.</div>
   `;
   bindVocabSeg(el);
 }
 function vocabSegHTML(){
   return `<div class="seg">
-      <button class="${vocabFilter==="lexique"?"on":""}" data-f="lexique">📚 Lexique</button>
+      <button class="${vocabFilter==="lexique"?"on":""}" data-f="lexique">Lexique</button>
       <button class="${vocabFilter==="revoir"?"on":""}" data-f="revoir">À revoir</button>
       <button class="${vocabFilter==="acquis"?"on":""}" data-f="acquis">Acquis</button>
     </div>`;
@@ -1125,20 +818,20 @@ function renderLexique(){
   const el = document.getElementById("view-vocab");
   if(!lexCurrent) newLexCard();
   const w = lexCurrent;
-  const opts = `<option value="all" ${lexSet==="all"?"selected":""}>📚 Tous les thèmes (${LEXIQUE.reduce((n,l)=>n+l.words.length,0)} mots)</option>`
+  const opts = `<option value="all" ${lexSet==="all"?"selected":""}>Tous les thèmes (${LEXIQUE.reduce((n,l)=>n+l.words.length,0)} mots)</option>`
     + LEXIQUE.map(l=>`<option value="${l.id}" ${lexSet===l.id?"selected":""}>${escapeHtml(l.label)} (${l.words.length})</option>`).join("")
-    + `<option value="num" ${lexSet==="num"?"selected":""}>🔢 Nombres (en chinois)</option>`;
+    + `<option value="num" ${lexSet==="num"?"selected":""}>Nombres (en chinois)</option>`;
   const total = lexSet==="num" ? 0 : lexWords().length;
   el.innerHTML = `
     ${vocabSegHTML()}
     <div style="margin-bottom:12px">
       <div class="prompt-label" style="margin-bottom:6px">Lexique</div>
-      <select id="lexSel" class="answer" style="padding:12px 40px 12px 14px;font-size:15px;-webkit-appearance:none;appearance:none;background:#fbfcfe url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2214%22 height=%2214%22 fill=%22none%22 stroke=%22%237b8496%22 stroke-width=%222.5%22><path d=%22M3 5l4 4 4-4%22/></svg>') no-repeat right 14px center">${opts}</select>
+      <select id="lexSel" class="answer">${opts}</select>
     </div>
     <div class="card">
       <div class="ex-count">
         <span>${lexSet==="num" ? "Nombres aléatoires" : `${lexMastered()}/${total} mots acquis`}</span>
-        <span class="chip blue">${lexSet==="num"?"🔢 chiffres → chinois":"FR → 中文"}</span>
+        <span class="chip blue">${lexSet==="num"?"chiffres → chinois":"FR → 中文"}</span>
       </div>
       <div class="prompt-label">${lexSet==="num"?"Écris ce nombre en chinois":"Comment dit-on en chinois ?"}</div>
       <div class="prompt">${escapeHtml(w.fr)}</div>
@@ -1150,7 +843,7 @@ function renderLexique(){
       </div>
       <div class="result hidden" id="lexResult"></div>
     </div>
-    <div class="empty" style="padding-top:22px;font-size:12.5px">Réponds en pinyin (tons facultatifs) ou en caractères. Les mots ratés reviennent plus souvent.</div>`;
+    <div class="empty" style="padding-top:22px;font-size:14px">Réponds en pinyin (tons facultatifs) ou en caractères. Les mots ratés reviennent plus souvent.</div>`;
   bindVocabSeg(el);
   buildAccentBar("lexAccents","lexAnswer");
   document.getElementById("lexSel").onchange = e=>{ lexSet=e.target.value; lexCurrent=null; renderLexique(); };
@@ -1163,7 +856,7 @@ function renderLexique(){
 function doLexCheck(){
   const w = lexCurrent;
   const val = document.getElementById("lexAnswer").value.trim();
-  if(!val){ toast("Écris ta réponse d'abord ✍️"); return; }
+  if(!val){ toast("Écris ta réponse d'abord"); return; }
   const r = lexCheck(val, w);
   const k = w.set==="num" ? "v|num|"+w.fr : lexKey(w);
   if(w.set!=="num"){
@@ -1178,16 +871,16 @@ function doLexCheck(){
   const answer = `${ZH.ruby(w.zh)} ${speakBtn(w.zh)}`;
   box.innerHTML = r.ok
     ? `<div class="verdict"><span class="badge" style="background:var(--green)">✓</span> Correct !</div>
-       ${r.typo?`<div class="hint-msg">✍️ Petite faute (en orange), pas à refaire : <b style="color:#d9730d">${escapeHtml(r.typo)}</b></div>`:""}
+       ${r.typo?`<div class="hint-msg"> Petite faute (en orange), pas à refaire : <b style="color:var(--typo)">${escapeHtml(r.typo)}</b></div>`:""}
        <div class="reveal show"><div class="es zh">${answer}</div></div>
        <div class="btnrow"><button class="btn primary" id="lexNext">Mot suivant →</button></div>`
     : `<div class="verdict"><span class="badge" style="background:var(--amber)">!</span> Pas tout à fait.</div>
        <div class="yourline">${userLineHTML(r.res)}</div>
-       <div class="reveal show" style="background:var(--amber-soft)"><div class="lbl" style="color:#a37b00">La bonne réponse</div><div class="es zh" style="color:#a37b00">${answer}</div>${(w.alt&&w.alt.length)?`<div class="tip" style="color:#8a6d00">Aussi : ${escapeHtml(w.alt.join("、"))}</div>`:""}</div>
+       <div class="reveal show" style="background:var(--amber-soft)"><div class="lbl" style="color:var(--amber-ink)">La bonne réponse</div><div class="es zh" style="color:var(--amber-ink)">${answer}</div>${(w.alt&&w.alt.length)?`<div class="tip" style="color:var(--amber-ink)">Aussi : ${escapeHtml(w.alt.join("、"))}</div>`:""}</div>
        <div class="btnrow"><button class="btn primary" id="lexNext">Mot suivant →</button></div>`;
   document.getElementById("lexNext").onclick = ()=>{ newLexCard(); renderLexique(); };
   mirrorResult(box);
-  if(r.ok) toast("太好了 ! 📚");
+  if(r.ok) toast("太好了 !");
 }
 
 /* ============================================================
@@ -1205,7 +898,6 @@ function offlineCardHTML(){
     : !navigator.onLine ? `Hors-ligne · ${pending ? pending+" profil(s) à synchroniser au retour du réseau" : "tout est à jour"}`
     : pending ? `${pending} profil(s) en attente de synchronisation` : "Progression synchronisée avec le serveur ✓";
   return `<div class="card offline" id="offlineCard">
-    <div class="ic">✈️</div>
     <div style="flex:1;min-width:0"><b>Mode avion</b>
       <small>${status}</small>
       <small id="syncBadge">${sync}</small></div>
@@ -1247,15 +939,15 @@ function gStore(k){ const p=profile(); if(!p[k]) p[k]={}; return p[k]; }
 function setGMode(m){ gMode=m; gQuiz=null; renderVerbs(false); window.scrollTo({top:0}); }
 function speakBtn(text){
   if(!ZH.canSpeak()) return "";
-  return `<button class="spk" type="button" data-t="${escapeHtml(text)}" onclick="ZH.speak(this.dataset.t)" aria-label="Écouter">🔊</button>`;
+  return `<button class="spk" type="button" data-t="${escapeHtml(text)}" onclick="ZH.speak(this.dataset.t)" aria-label="Écouter"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 010 6M18 6.5a7.8 7.8 0 010 11"/></svg></button>`;
 }
 
 function renderVerbs(){
   const el = document.getElementById("view-verbs");
   const seg = `<div class="seg" style="margin-bottom:14px">
-    <button class="${gMode==="gram"?"on":""}" onclick="setGMode('gram')">📖 Grammaire</button>
-    <button class="${gMode==="tons"?"on":""}" onclick="setGMode('tons')">🎵 Tons</button>
-    <button class="${gMode==="hanzi"?"on":""}" onclick="setGMode('hanzi')">字 Caractères</button></div>`;
+    <button class="${gMode==="gram"?"on":""}" onclick="setGMode('gram')">Grammaire</button>
+    <button class="${gMode==="tons"?"on":""}" onclick="setGMode('tons')">Tons</button>
+    <button class="${gMode==="hanzi"?"on":""}" onclick="setGMode('hanzi')">Caractères</button></div>`;
   if(gMode==="tons"){ el.innerHTML = seg + tonesHTML(); bindTones(); return; }
   if(gMode==="hanzi"){ renderHanzi(el, seg); return; }
   if(gQuiz){ el.innerHTML = seg + quizHTML(); bindQuiz(); return; }
@@ -1289,7 +981,7 @@ function quizHTML(){
       ${picked===null ? "" : `
         <div class="result">
           <div class="verdict"><span class="badge" style="background:${picked===q.answer?"var(--green)":"var(--amber)"}">${picked===q.answer?"✓":"!"}</span> ${picked===q.answer?"Bien joué !":"Pas tout à fait."}</div>
-          <div class="reveal show"><div class="es zh">${ZH.ruby(full)} ${speakBtn(full)}</div><div class="tip">💡 ${escapeHtml(q.why)}</div></div>
+          <div class="reveal show"><div class="es zh">${ZH.ruby(full)} ${speakBtn(full)}</div><div class="tip">${escapeHtml(q.why)}</div></div>
           <div class="btnrow" style="display:flex"><button class="btn primary" id="qNext">${i+1<g.quiz.length?"Question suivante →":"Terminer"}</button></div>
         </div>`}
     </div>`;
@@ -1305,7 +997,7 @@ function bindQuiz(){
   if(n) n.onclick = ()=>{
     if(gQuiz.i+1 < gQuiz.g.quiz.length){ gQuiz.i++; gQuiz.picked=null; renderVerbs(); return; }
     const st = gStore("gram"); st[gQuiz.g.id] = Math.max(st[gQuiz.g.id]||0, gQuiz.score); save();
-    toast(`${gQuiz.score}/${gQuiz.g.quiz.length} ${gQuiz.score===gQuiz.g.quiz.length?"🎉":""}`);
+    toast(`${gQuiz.score}/${gQuiz.g.quiz.length} `);
     gQuiz = null; renderVerbs(); window.scrollTo({top:0});
   };
 }
@@ -1337,7 +1029,7 @@ function tonesHTML(){
       ${checked ? `<div class="verdict" style="margin-top:14px"><span class="badge" style="background:${allRight?"var(--green)":"var(--amber)"}">${allRight?"✓":"!"}</span> ${allRight?"Tons justes !":"Regarde les tons en vert."}</div>` : ""}
       <div class="btnrow"><button class="btn primary" id="toneBtn">${checked?"Mot suivant →":"Vérifier"}</button></div>
     </div>
-    <div class="empty" style="padding-top:18px;font-size:12.5px">1 = haut et plat · 2 = monte · 3 = descend puis remonte · 4 = descend fort · neutre = léger.</div>`;
+    <div class="empty" style="padding-top:18px;font-size:14px">1 = haut et plat · 2 = monte · 3 = descend puis remonte · 4 = descend fort · neutre = léger.</div>`;
 }
 function bindTones(){
   document.querySelectorAll(".tbtn").forEach(b=> b.onclick=()=>{
@@ -1391,7 +1083,7 @@ function renderHanzi(el, seg){
       </div>
       <div class="result hidden" id="hzResult"></div>
     </div>
-    <div class="empty" style="padding-top:18px;font-size:12.5px">Tons facultatifs. Les caractères ratés reviennent plus souvent.</div>`;
+    <div class="empty" style="padding-top:18px;font-size:14px">Tons facultatifs. Les caractères ratés reviennent plus souvent.</div>`;
   buildAccentBar("hzAccents","hzAnswer");
   document.getElementById("hzSkip").onclick = ()=>{ newHanzi(); renderVerbs(); };
   document.getElementById("hzCheck").onclick = doHanziCheck;
@@ -1402,7 +1094,7 @@ function renderHanzi(el, seg){
 function doHanziCheck(){
   const h = hzCur, rd = hanziReading(h);
   const val = document.getElementById("hzAnswer").value.trim();
-  if(!val){ toast("Écris le pinyin ✍️"); return; }
+  if(!val){ toast("Écris le pinyin"); return; }
   const r = hanziCheck(val, rd);
   const s = hzStore(); if(!s[h.c]) s[h.c]={ok:0,ko:0};
   if(r.ok) s[h.c].ok++; else s[h.c].ko++;
@@ -1417,7 +1109,7 @@ function doHanziCheck(){
     <div class="tip">Ex. : <span class="zh">${ZH.ruby(h.w)}</span> = ${escapeHtml(h.wfr)} ${speakBtn(h.w)}</div>`;
   box.innerHTML = (r.ok
     ? `<div class="verdict"><span class="badge" style="background:var(--green)">✓</span> Correct !</div>
-       ${r.typo?`<div class="hint-msg">✍️ Petit écart de ton (en orange), pas à refaire : <b style="color:#d9730d">${escapeHtml(r.typo)}</b></div>`:""}
+       ${r.typo?`<div class="hint-msg"> Petit écart de ton (en orange), pas à refaire : <b style="color:var(--typo)">${escapeHtml(r.typo)}</b></div>`:""}
        <div class="reveal show">${info}</div>`
     : `<div class="verdict"><span class="badge" style="background:var(--amber)">!</span> Pas tout à fait.</div>
        <div class="yourline"><span class="w bad">${escapeHtml(val)}</span></div>
@@ -1594,11 +1286,9 @@ function renderPicker(){
   const wrap=document.getElementById("profileCards");
   wrap.innerHTML=Object.entries(PROFILES).filter(([id])=>id!=="guest").map(([id,p])=>`
     <button class="pcard" data-id="${esc(id)}" title="${esc(p.fullName||p.name)}">
-      <div class="big" style="background:${esc(p.color)}">${esc(p.initial)}</div>
       <b>${esc(p.name)}</b><span>${esc(p.sub)}</span>
     </button>`).join("") + `
     <button class="pcard new" id="newProfileBtn" type="button">
-      <div class="big">+</div>
       <b>Nouveau</b><span>créer un profil</span>
     </button>`;
   wrap.querySelectorAll(".pcard[data-id]").forEach(b=> b.onclick=()=>selectProfile(b.dataset.id));
@@ -1684,21 +1374,19 @@ async function selectProfile(id){
   document.getElementById("tabs").classList.remove("hidden");
   const p=PROFILES[id];
   document.getElementById("whoName").textContent=p.name;
-  const av=document.getElementById("whoAv"); av.textContent=p.initial; av.style.background=p.color;
   exIndex=0; switchTab("today");
 }
-document.getElementById("whoBtn").onclick=()=>{
+function openPicker(){
   if(current){ clearTimeout(saveTimer); pushState(); }   // flush le profil courant avant de switcher
   document.getElementById("app").classList.add("hidden");
   document.getElementById("tabs").classList.add("hidden");
   document.getElementById("picker").classList.remove("hidden");
-};
+}
 
 /* ============================================================
    INIT
    ============================================================ */
 try{ current = localStorage.getItem(CUR_KEY); }catch(e){ current = null; }
-try{ localStorage.setItem(LANG_KEY, LANG); }catch(e){}
 (function(){   // profil transmis par le sélecteur de langue
   const p = new URLSearchParams(location.search).get("p");
   if(p){ current = p; history.replaceState(null, "", location.pathname); }
@@ -1716,5 +1404,6 @@ try{ localStorage.setItem(LANG_KEY, LANG); }catch(e){}
   }
 })();
 </script>
+<script src="../settings.js?v=20"></script>
 </body>
 </html>

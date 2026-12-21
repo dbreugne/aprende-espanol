@@ -32,7 +32,7 @@ const EXTRA = {
       "Yo también = moi aussi · yo tampoco = moi non plus.",
     ],
     sentences: [
-      {"fr":"Je voudrais un café, s'il vous plaît.","es":["Quisiera un café, por favor."],"tense":"présent","tip":"QUISIERA = forme polie de querer."},
+      {"fr":"Je voudrais un café, s'il vous plaît.","es":["Quisiera un café, por favor.","Querría un café, por favor."],"tense":"présent","tip":"QUISIERA = forme polie de querer."},
       {"fr":"Moi non plus.","es":["Yo tampoco."],"tense":"présent","tip":"« tampoco » pour une phrase négative."},
     ],
   },
@@ -44,7 +44,7 @@ const EXTRA = {
     ],
     sentences: [
       {"fr":"Nous avons mangé une salade avec de la laitue, des tomates et des carottes.","es":["Comimos una ensalada con lechuga, tomate y zanahoria.","Nosotros comimos una ensalada con lechuga, tomate y zanahoria.","Comimos una ensalada con lechuga, tomates y zanahorias."],"tense":"passé","tip":"« comimos » = nous avons mangé (passé simple)."},
-      {"fr":"Poivrons de Padrón : les uns piquent, les autres non.","es":["Pimientos del padrón: unos pican, otros no.","Pimientos de Padrón: unos pican, otros no."],"tense":"présent","tip":"Dicton espagnol très connu 🌶️."},
+      {"fr":"Poivrons de Padrón : les uns piquent, les autres non.","es":["Pimientos de Padrón: unos pican, otros no.","Pimientos del padrón: unos pican, otros no."],"tense":"présent","tip":"Dicton espagnol très connu."},
     ],
   },
   4: {
@@ -76,7 +76,7 @@ const EXTRA = {
       {"fr":"Il y a eu beaucoup de problèmes.","es":["Hubo muchos problemas."],"tense":"passé","tip":"HUBO = il y a eu (passé simple de « hay »)."},
       {"fr":"Ils ont mangé du gazpacho hier.","es":["Comieron gazpacho ayer.","Ellos comieron gazpacho ayer."],"tense":"passé","tip":"Passé simple de COMER, ellos : comieron."},
       {"fr":"Qu'as-tu fait hier après avoir cuisiné avec tes amis ?","es":["¿Qué hiciste ayer después de cocinar con tus amigos?"],"tense":"passé","tip":"DESPUÉS DE + infinitif (en français : après AVOIR cuisiné)."},
-      {"fr":"J'ai fait quelques devoirs avant de dîner.","es":["Hice unos pocos deberes antes de cenar.","Yo hice unos pocos deberes antes de cenar.","Hice algunos deberes antes de cenar."],"tense":"passé","tip":"HACER au passé simple : hice (pas d'accent)."},
+      {"fr":"J'ai fait quelques devoirs avant de dîner.","es":["Hice algunos deberes antes de cenar.","Hice unos pocos deberes antes de cenar.","Yo hice unos pocos deberes antes de cenar."],"tense":"passé","tip":"HACER au passé simple : hice (pas d'accent)."},
       {"fr":"Nous avons fait du sport hier.","es":["Hicimos ejercicio ayer.","Nosotras hicimos ejercicio ayer.","Nosotros hicimos ejercicio ayer.","Hicimos deporte ayer."],"tense":"passé","tip":"« hicimos » = nous avons fait (passé simple)."},
       {"fr":"Ils ont cuisiné le dîner.","es":["Cocinaron la cena.","Ellos cocinaron la cena.","Ellas cocinaron la cena."],"tense":"passé","tip":"COCINAR, ellos, passé simple : cocinaron."},
       {"fr":"Hier matin, Dylan a cherché une recette traditionnelle sur internet.","es":["Ayer por la mañana, Dylan buscó una receta tradicional en internet."],"tense":"passé","tip":"« buscó » : accent final. « la receta » = la recette."},
@@ -171,7 +171,7 @@ const EXTRA = {
       {"fr":"Quand ça n'a pas l'air bon, non.","es":["Cuando tiene mala pinta, no."],"tense":"présent","tip":"« tener mala pinta » = ne pas avoir l'air bon."},
       {"fr":"Ça sent divinement bon !","es":["¡Huele divino!","¡Huele de maravilla!"],"tense":"présent","tip":"OLER divino = sentir très bon."},
       {"fr":"Ouvre la fenêtre, s'il te plaît ; ici ça sent la friture.","es":["Abre la ventana, por favor; aquí huele a comida frita."],"tense":"impératif","tip":"OLER A + odeur : huele a comida frita."},
-      {"fr":"Je voudrais le poisson sans arêtes.","es":["Quisiera el pescado sin espinas."],"tense":"présent","tip":"Las espinas = les arêtes · los huesos = les os."},
+      {"fr":"Je voudrais le poisson sans arêtes.","es":["Quisiera el pescado sin espinas.","Querría el pescado sin espinas."],"tense":"présent","tip":"Las espinas = les arêtes · los huesos = les os."},
       {"fr":"Je mets de l'eau dans la casserole.","es":["Echo agua en la olla.","Pongo agua en la olla."],"tense":"présent","tip":"ECHAR = verser, mettre · la olla = la marmite."},
     ],
   },

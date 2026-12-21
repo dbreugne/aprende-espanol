@@ -1,19 +1,39 @@
-# Aprende · espagnol, anglais et chinois
+# Aprende · français, espagnol, anglais (et chinois)
 
-App perso pour apprendre une langue depuis le français. Une seule app, trois langues au choix
-(sélecteur 🇪🇸 / 🇬🇧 / 🇨🇳 sur l'écran des profils, le drapeau en haut de l'app l'ouvre ; la dernière langue choisie est retenue).
+App perso pour apprendre une langue. Dans les Paramètres on choisit la **langue de base** (« Je parle ») et la
+**langue apprise** (« J'apprends ») : français, espagnol et anglais dans tous les sens, plus le chinois depuis le français.
+Chaque combinaison garde sa propre progression ; choisir comme base la langue qu'on apprenait inverse les deux.
 
-| Langue | Dossier | Adresse |
+| Langue apprise | Dossier | Adresse |
 |---|---|---|
-| 🇪🇸 Espagnol (Aprende Español) | `public/` | `/` |
-| 🇬🇧 Anglais (Learn English) | `public/en/` | `/en/` |
-| 🇨🇳 Chinois (Xué Zhōngwén · 学中文) | `public/zh/` | `/zh/` |
+| Espagnol (Aprende Español) | `public/` | `/` |
+| Anglais (Learn English) | `public/en/` | `/en/` |
+| Français (Apprends le français) | `public/fr/` | `/fr/` |
+| Chinois (Xué Zhōngwén · 学中文) | `public/zh/` | `/zh/` |
 
-- Profils partagés entre les langues ; progression séparée (côté serveur : `dylan` pour l'espagnol, `en:dylan` pour l'anglais, `zh:dylan` pour le chinois).
+- Profils partagés ; progression côté serveur : `dylan` (espagnol depuis le français), `en:dylan`, `zh:dylan`, puis `es-en:dylan` (espagnol depuis l'anglais), `en-es:`, `fr-en:`, `fr-es:`. **Ne jamais changer ces clés.**
 - Parcours de 30 jours, erreurs reproposées jusqu'à être justes du premier coup, fautes de frappe en orange, lexique par thème, nombres, mode avion (un service worker par langue), saisie mobile figée.
-- Espagnol : 84 verbes × 7 temps avec phrases d'exemple.
-- Anglais : 67 verbes × 7 temps (verbes d'état sans -ing), liste des irréguliers, contractions acceptées (I'm = I am), variantes GB/US.
+- Espagnol, anglais : 84 verbes × 7 temps ; français : 82 verbes × 6 temps, accords du passé composé acceptés.
 - Chinois : réponse en pinyin ou en caractères (tons facultatifs), grammaire + quiz, tons, 150 caractères, voix zh-CN. `public/zh/pinyin-pro.js` est une copie de [pinyin-pro](https://github.com/zh-lx/pinyin-pro) (MIT).
+
+## Où est quoi
+
+- `public/app.js` + `app.css` + `settings.js` : code commun (espagnol, anglais, français). Le chinois a sa page, avec les mêmes `app.css` et `settings.js`.
+- `public/ui.js` : couples de langues, clés de progression, dictionnaire de l'interface (français → espagnol, anglais).
+- `public/lang-xx.js` : ce qui dépend de la langue apprise (correction, nombres, accents, félicitations).
+- `public/i18n/*.js` et `public/fr/verbs.js` : **générés**, ne pas modifier à la main.
+- `tools/i18n/*.json` : traductions des cours. Le français de `fr-course.json` est la source du cours de français.
+
+Après toute modification d'un cours (nouvelles phrases toujours **à la fin** d'un jour) :
+
+```bash
+node tools/i18n/dump.mjs             # liste à traduire dans tools/i18n/src/
+node tools/i18n/check.mjs es-from-en # puis en-from-es, fr-course
+node tools/i18n/build.mjs            # régénère public/i18n et public/fr/verbs.js
+node tools/i18n/test.mjs             # corrige toutes les réponses des 6 couples
+```
+
+Puis augmenter `?v=` dans les pages, `ui.js` (packScript) et les `sw.js`, et le nom `CACHE` de chaque `sw.js`.
 
 ## Lancer
 

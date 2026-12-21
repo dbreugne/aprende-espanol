@@ -1,9 +1,12 @@
 /* Aprende Español — service worker (mode avion)
    Toute l'app est mise en cache : elle marche sans réseau.
    /api/* n'est jamais mis en cache (la progression est gérée par l'app). */
-const CACHE = "aprende-v19";
+const CACHE = "aprende-v20";
 const ASSETS = [
-  "./", "index.html", "verbs.js?v=19", "curriculum.js?v=19", "cours.js?v=19",
+  "./", "index.html", "verbs.js?v=20", "curriculum.js?v=20", "cours.js?v=20",
+  "app.css?v=20", "ui.js?v=20", "lang-es.js?v=20", "app.js?v=20", "settings.js?v=20",
+  "fonts/cormorant-400.woff2", "fonts/cormorant-500.woff2", "fonts/manrope.woff2",
+  "i18n/es-en.js?v=20",
   "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png",
 ];
 
@@ -37,6 +40,6 @@ function networkFirst(req) {
 
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.startsWith("/api/") || url.pathname.startsWith("/zh/") || url.pathname.startsWith("/en/")) return;   // /zh/ et /en/ ont leur propre service worker
+  if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.startsWith("/api/") || /^\/(zh|en|fr)\//.test(url.pathname)) return;   // ces langues ont leur propre service worker
   e.respondWith(networkFirst(e.request));
 });
