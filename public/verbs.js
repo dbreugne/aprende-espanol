@@ -221,12 +221,23 @@ const CONJ = (function () {
     { inf: "quemarse",    fr: "se brûler",        irr: true },
     { inf: "asustarse",   fr: "avoir peur",       irr: true },
     { inf: "caerse",      fr: "tomber",           irr: true },
+    { inf: "oler", fr: "sentir (odeur)", irr: true },
+    { inf: "apretar", fr: "serrer", irr: true },
+    { inf: "abrir", fr: "ouvrir", irr: true },
+    { inf: "romper", fr: "casser", irr: true },
+    { inf: "mentir", fr: "mentir", irr: true },
+    { inf: "regalar", fr: "offrir", irr: false },
+    { inf: "adivinar", fr: "deviner", irr: false },
+    { inf: "esconder", fr: "cacher", irr: false },
+    { inf: "parar", fr: "arrêter", irr: false },
+    { inf: "detestar", fr: "détester", irr: false },
   ];
 
   // Passé composé espagnol (pretérito perfecto) = haber (présent) + participe passé
   const HABER = ["he", "has", "ha", "hemos", "habéis", "han"];
   const PART_IRR = { hacer:"hecho", ver:"visto", decir:"dicho", poner:"puesto", escribir:"escrito",
-    volver:"vuelto", traer:"traído", caer:"caído", "oír":"oído", leer:"leído" };
+    volver:"vuelto", traer:"traído", caer:"caído", "oír":"oído", leer:"leído",
+    abrir:"abierto", romper:"roto" };
   function participio(inf){
     if (PART_IRR[inf]) return PART_IRR[inf];
     const stem = inf.slice(0, -2);
@@ -238,6 +249,9 @@ const CONJ = (function () {
   // imparfait/futur/conditionnel réguliers sont générés. Réfléchis = pronom + forme.
   const RP_ES = ["me", "te", "se", "nos", "os", "se"];
   const HARD = {
+    oler:{pres:["huelo","hueles","huele","olemos","oléis","huelen"]},
+    apretar:{pres:["aprieto","aprietas","aprieta","apretamos","apretáis","aprietan"]},
+    mentir:{pres:["miento","mientes","miente","mentimos","mentís","mienten"], pret:["mentí","mentiste","mintió","mentimos","mentisteis","mintieron"]},
     pensar:{pres:["pienso","piensas","piensa","pensamos","pensáis","piensan"]},
     entender:{pres:["entiendo","entiendes","entiende","entendemos","entendéis","entienden"]},
     empezar:{pres:["empiezo","empiezas","empieza","empezamos","empezáis","empiezan"], pret:["empecé","empezaste","empezó","empezamos","empezasteis","empezaron"]},
@@ -281,7 +295,7 @@ const CONJ = (function () {
   const ESTAR_PRES = ["estoy", "estás", "está", "estamos", "estáis", "están"];
   const GER_IRR = { leer:"leyendo", caer:"cayendo", "oír":"oyendo", traer:"trayendo", ir:"yendo",
     dormir:"durmiendo", pedir:"pidiendo", sentir:"sintiendo", seguir:"siguiendo", decir:"diciendo",
-    venir:"viniendo", poder:"pudiendo", vestir:"vistiendo", divertir:"divirtiendo" };
+    venir:"viniendo", poder:"pudiendo", vestir:"vistiendo", divertir:"divirtiendo", mentir:"mintiendo" };
   function gerundio(inf){
     if (GER_IRR[inf]) return GER_IRR[inf];
     return inf.slice(0, -2) + (inf.slice(-2) === "ar" ? "ando" : "iendo");
@@ -327,6 +341,16 @@ const CONJ = (function () {
 
   const SER   = ["je suis","tu es","il/elle est","nous sommes","vous êtes","ils/elles sont"];
   const FR = {
+    oler:{pres:["je sens","tu sens","il/elle sent","nous sentons","vous sentez","ils/elles sentent"], impStem:"sent", futStem:"sentir", aux:"avoir", pp:"senti"},
+    apretar:{pres:["je serre","tu serres","il/elle serre","nous serrons","vous serrez","ils/elles serrent"], impStem:"serr", futStem:"serrer", aux:"avoir", pp:"serré"},
+    abrir:{pres:["j'ouvre","tu ouvres","il/elle ouvre","nous ouvrons","vous ouvrez","ils/elles ouvrent"], impStem:"ouvr", futStem:"ouvrir", aux:"avoir", pp:"ouvert"},
+    romper:{pres:["je casse","tu casses","il/elle casse","nous cassons","vous cassez","ils/elles cassent"], impStem:"cass", futStem:"casser", aux:"avoir", pp:"cassé"},
+    mentir:{pres:["je mens","tu mens","il/elle ment","nous mentons","vous mentez","ils/elles mentent"], impStem:"ment", futStem:"mentir", aux:"avoir", pp:"menti"},
+    regalar:{pres:["j'offre","tu offres","il/elle offre","nous offrons","vous offrez","ils/elles offrent"], impStem:"offr", futStem:"offrir", aux:"avoir", pp:"offert"},
+    adivinar:{pres:["je devine","tu devines","il/elle devine","nous devinons","vous devinez","ils/elles devinent"], impStem:"devin", futStem:"deviner", aux:"avoir", pp:"deviné"},
+    esconder:{pres:["je cache","tu caches","il/elle cache","nous cachons","vous cachez","ils/elles cachent"], impStem:"cach", futStem:"cacher", aux:"avoir", pp:"caché"},
+    parar:{pres:["j'arrête","tu arrêtes","il/elle arrête","nous arrêtons","vous arrêtez","ils/elles arrêtent"], impStem:"arrêt", futStem:"arrêter", aux:"avoir", pp:"arrêté"},
+    detestar:{pres:["je déteste","tu détestes","il/elle déteste","nous détestons","vous détestez","ils/elles détestent"], impStem:"détest", futStem:"détester", aux:"avoir", pp:"détesté"},
     ser:{pres:SER, impStem:"ét", futStem:"ser", aux:"avoir", pp:"été"},
     estar:{pres:SER, impStem:"ét", futStem:"ser", aux:"avoir", pp:"été"},
     tener:{pres:["j'ai","tu as","il/elle a","nous avons","vous avez","ils/elles ont"], impStem:"av", futStem:"aur", aux:"avoir", pp:"eu"},
@@ -602,6 +626,10 @@ const CONJ = (function () {
     mudarse:["s","a Valencia","à Valence"], abrigarse:["a","bien","bien"],
     lesionarse:["a","jugando al fútbol","en jouant au foot"], quemarse:["a","con el sol","au soleil"],
     asustarse:["a","con las tormentas","des orages"], caerse:["a","en la calle","dans la rue"],
+    oler:["a","las flores","les fleurs"], apretar:["a","los abdominales","les abdominaux"], abrir:["a","la ventana","la fenêtre"],
+    romper:["a","un vaso","un verre"], mentir:["a","a mi hermano","à mon frère"], regalar:["a","un libro a mi madre","un livre à ma mère"],
+    adivinar:["a","la respuesta","la réponse"], esconder:["a","los regalos","les cadeaux"], parar:["a","el coche","la voiture"],
+    detestar:["s","el ruido","le bruit"],
   };
   function example(inf, tenseKey){
     const e = EX[inf]; if(!e) return null;

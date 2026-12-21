@@ -11,7 +11,7 @@ App perso pour apprendre une langue depuis le français. Une seule app, trois la
 
 - Profils partagés entre les langues ; progression séparée (côté serveur : `dylan` pour l'espagnol, `en:dylan` pour l'anglais, `zh:dylan` pour le chinois).
 - Parcours de 30 jours, erreurs reproposées jusqu'à être justes du premier coup, fautes de frappe en orange, lexique par thème, nombres, mode avion (un service worker par langue), saisie mobile figée.
-- Espagnol : 74 verbes × 7 temps avec phrases d'exemple.
+- Espagnol : 84 verbes × 7 temps avec phrases d'exemple.
 - Anglais : 67 verbes × 7 temps (verbes d'état sans -ing), liste des irréguliers, contractions acceptées (I'm = I am), variantes GB/US.
 - Chinois : réponse en pinyin ou en caractères (tons facultatifs), grammaire + quiz, tons, 150 caractères, voix zh-CN. `public/zh/pinyin-pro.js` est une copie de [pinyin-pro](https://github.com/zh-lx/pinyin-pro) (MIT).
 
