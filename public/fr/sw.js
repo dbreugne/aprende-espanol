@@ -1,12 +1,12 @@
 /* Apprends le français — service worker (mode avion)
    Toute l'app est mise en cache : elle marche sans réseau.
    /api/* n'est jamais mis en cache (la progression est gérée par l'app). */
-const CACHE = "fra-v1";
+const CACHE = "fra-v2";
 const ASSETS = [
-  "./", "index.html", "verbs.js?v=20",
-  "../app.css?v=20", "../ui.js?v=20", "../lang-fr.js?v=20", "../app.js?v=20", "../settings.js?v=20",
-  "../fonts/cormorant-400.woff2", "../fonts/cormorant-500.woff2", "../fonts/manrope.woff2",
-  "../i18n/fr-en.js?v=20", "../i18n/fr-es.js?v=20",
+  "./", "index.html", "verbs.js?v=21",
+  "../app.css?v=21", "../ui.js?v=21", "../faces.js?v=21", "../map.js?v=21", "../lang-fr.js?v=21", "../app.js?v=21", "../settings.js?v=21",
+  "../fonts/fredoka-600.woff2", "../fonts/manrope.woff2",
+  "../i18n/fr-en.js?v=21", "../i18n/fr-es.js?v=21",
   "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png",
 ];
 

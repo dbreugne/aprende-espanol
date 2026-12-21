@@ -11,8 +11,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="学中文">
-<link rel="stylesheet" href="../app.css?v=20">
-<style>:root{--brand:#9a2f2a;--brand-soft:#f7e9e6}</style>
+<link rel="stylesheet" href="../app.css?v=21">
+<style>:root{--brand:#9a2f2a;--brand-soft:#f7e9e6;--brand-dark:#701e1a}</style>
 </head>
 <body>
 
@@ -20,7 +20,6 @@
 <div class="overlay" id="picker">
   <div class="langsw" id="pairPick"></div>
   <h1>你好 !</h1>
-  <p>Qui apprend le chinois aujourd'hui ? Chaque profil garde sa propre progression.</p>
   <div class="profiles" id="profileCards"></div>
   <form class="newform hidden" id="newForm" autocomplete="off">
     <h2>Nouveau profil</h2>
@@ -43,7 +42,7 @@
     <div class="wordmark">Xué<span>Zhōngwén</span></div>
     <button class="who" id="whoBtn" aria-label="Paramètres">
       <small id="whoName"></small>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg>
+      <span id="whoFace"></span>
     </button>
   </div>
 
@@ -82,7 +81,9 @@
 <div class="toast" id="toast"></div>
 
 <script>const LANG = "zh";</script>
-<script src="../ui.js?v=20"></script>
+<script src="../ui.js?v=21"></script>
+<script src="../faces.js?v=21"></script>
+<script src="../map.js?v=21"></script>
 <script src="pinyin-pro.js?v=1"></script>
 <script src="zh.js?v=1"></script>
 <script src="curriculum.js?v=1"></script>
@@ -366,7 +367,7 @@ function renderToday(){
       <div class="accents" id="accents"></div>
 
       <div class="btnrow mainrow">
-        <button class="btn soft" id="skipBtn" style="flex:.5">Passer</button>
+        <button class="btn soft" id="skipBtn">Passer</button>
         <button class="btn primary" id="checkBtn">Vérifier</button>
       </div>
 
@@ -448,7 +449,7 @@ function renderResult(res, s){
     let parts=[];
     if(extra) parts.push(`${extra} mot${extra>1?"s":""} en trop`);
     if(miss)  parts.push(`${miss} caractère${miss>1?"s":""} manquant${miss>1?"s":""}`);
-    msg = `<div class="hint-msg miss-msg">${parts.join(" · ")}. Corrige ta réponse puis revérifie, ou regarde la correction.</div>` + typoHTML(res);
+    msg = `<div class="hint-msg miss-msg">${parts.join(" · ")}</div>` + typoHTML(res);
   }
   const lastOne = nextPending(currentDayData(), exIndex)===-1;
 
@@ -534,7 +535,7 @@ function celebrateHTML(day, rec){
     </div>
     <div class="card celebrate">
       <h3>${dayLabel(day)} terminé !</h3>
-      <p>${perfectCount}/${day.sentences.length} phrases justes dès le premier essai. ${hasNext?"Le jour suivant est débloqué.":"Tu as fini le parcours actuel. 太厉害了 !"}</p>
+      <p>${perfectCount}/${day.sentences.length} phrases justes dès le premier essai. ${hasNext?"":"Tu as fini le parcours actuel. 太厉害了 !"}</p>
       <div class="btnrow" style="max-width:340px;margin:0 auto">
         <button class="btn ghost" id="reviewBtn">Refaire ce jour</button>
         ${hasNext?`<button class="btn primary" id="continueBtn">Continuer →</button>`:""}
@@ -594,7 +595,6 @@ function renderReview(){
     exitTyping();
     el.innerHTML=`<div class="card celebrate">
       <h3>Aucune erreur à revoir !</h3>
-      <p>Tout est corrigé. Ce journal se remplira automatiquement quand tu feras de nouvelles fautes, et chaque faute reviendra ici jusqu'à ce qu'elle soit juste.</p>
       <div class="btnrow" style="max-width:320px;margin:0 auto"><button class="btn primary" id="revExit">Revenir au jour →</button></div></div>`;
     document.getElementById("revExit").onclick=exitReview; return;
   }
@@ -623,7 +623,7 @@ function renderReview(){
     </div>
     <div class="card">${card}
       <div class="accents" id="revAccents"></div>
-      <div class="btnrow mainrow"><button class="btn soft" id="revSkip" style="flex:.5">Passer</button><button class="btn primary" id="revCheck">Vérifier</button></div>
+      <div class="btnrow mainrow"><button class="btn soft" id="revSkip">Passer</button><button class="btn primary" id="revCheck">Vérifier</button></div>
       <div class="result hidden" id="revResult"></div>
     </div>`;
   buildAccentBar("revAccents","revAnswer");
@@ -672,7 +672,7 @@ function doReviewCheck(){
       let parts=[]; if(extra)parts.push(`${extra} mot${extra>1?"s":""} en trop`); if(miss)parts.push(`${miss} caractère${miss>1?"s":""} manquant${miss>1?"s":""}`);
       box.innerHTML=`<div class="verdict"><span class="badge" style="background:var(--amber)">!</span> Pas encore · ${res.good}/${res.total}</div>
         <div class="yourline">${yourHtml||'<span class="hint-msg">(vide)</span>'}</div>
-        <div class="hint-msg miss-msg">${parts.join(" · ")}. Elle restera dans le journal et reviendra.</div>${typoHTML(res)}
+        <div class="hint-msg miss-msg">${parts.join(" · ")}</div>${typoHTML(res)}
         <div class="reveal" id="revReveal"><div class="lbl">Correction</div><div class="es zh">${ZH.ruby(ref)} ${speakBtn(ref)}</div>${it.tip?`<div class="tip">${escapeHtml(it.tip)}</div>`:""}</div>
         <div class="btnrow"><button class="btn ghost" id="revRevealBtn">Voir la correction</button><button class="btn primary" id="revNext">Suivant →</button></div>`;
       const rv=document.getElementById("revRevealBtn"); if(rv) rv.onclick=()=>{ document.getElementById("revReveal").classList.add("show"); rv.remove(); };
@@ -687,30 +687,18 @@ function doReviewCheck(){
    ============================================================ */
 function renderDays(){
   const el = document.getElementById("view-days");
-  const cur = profile().day;
-  const doneTotal = CURRICULUM.filter(d=>dayCompleted(d.day)).length;
-  const rowHTML = d=>{
-    const done = dayCompleted(d.day);
-    const isCur = d.day===cur;
-    const rec = profile().done[d.day];
-    const correct = dayScore(d.day);
-    const started = rec && Object.keys(rec.answered||{}).length>0;
-    const stat = done? `<span class="stat" style="color:var(--green)">✓ ${correct}/${d.sentences.length}</span>`
-               : started? `<span class="stat" style="color:var(--muted)">${correct}/${d.sentences.length}</span>`
-               : ``;
-    return `<button class="dayrow" data-day="${d.day}">
-      <span class="num"${isCur?' style="color:var(--brand)"':""}>${d.day}</span>
-      <span class="meta"><b>${d.theme}${isCur?' <span class="chip brand" style="vertical-align:middle">ici</span>':""}</b><small>Niveau ${d.level} · ${d.tense}</small></span>
-      ${stat}
-    </button>`;
-  };
-  const rows = CURRICULUM.map(rowHTML).join("");
+  const steps = CURRICULUM.map(d=>{
+    const rec = profile().done[d.day], started = rec && Object.keys(rec.answered||{}).length>0;
+    return { day:d.day, theme:d.theme, tense:d.tense, level:d.level, done:dayCompleted(d.day), score: started ? dayScore(d.day)+"/"+d.sentences.length : "" };
+  });
+  const doneTotal = steps.filter(s=>s.done).length;
   el.innerHTML = `
-    <div class="pagehead"><h2>Ton parcours</h2><p>${doneTotal}/${CURRICULUM.length} jours terminés · navigue librement, saute ou reviens quand tu veux.</p></div>
-    ${offlineCardHTML()}
-    <div class="daylist">${rows}</div>`;
+    <div class="pagehead"><h2>Ton parcours</h2><span>${doneTotal}/${steps.length}</span></div>
+    <div class="progresswrap"><div class="bar"><i style="width:${Math.round(doneTotal/steps.length*100)}%"></i></div></div>
+    ${courseMap(steps, profile().day, current)}
+    ${offlineCardHTML()}`;
   bindOfflineCard();
-  el.querySelectorAll(".dayrow").forEach(b=>{
+  el.querySelectorAll(".mstep").forEach(b=>{
     b.onclick=()=>{ profile().day=parseInt(b.dataset.day); save(); exIndex=0; switchTab("today"); };
   });
 }
@@ -743,7 +731,6 @@ function renderVocab(){
     </div>
     ${vocabSegHTML()}
     <div class="words">${cards}</div>
-    <div class="empty" style="padding-top:26px;font-size:14px">Un mot passe en « acquis » après ${ACQUIRE_AT} bonnes réponses.</div>
   `;
   bindVocabSeg(el);
 }
@@ -838,12 +825,12 @@ function renderLexique(){
       <textarea class="answer" id="lexAnswer" rows="1" placeholder="${lexSet==="num"?"ex : sanshi'er ou 三十二":"ex : kafei ou 咖啡"}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"></textarea>
       <div class="accents" id="lexAccents"></div>
       <div class="btnrow mainrow">
-        <button class="btn soft" id="lexSkip" style="flex:.5">Passer</button>
+        <button class="btn soft" id="lexSkip">Passer</button>
         <button class="btn primary" id="lexCheckBtn">Vérifier</button>
       </div>
       <div class="result hidden" id="lexResult"></div>
     </div>
-    <div class="empty" style="padding-top:22px;font-size:14px">Réponds en pinyin (tons facultatifs) ou en caractères. Les mots ratés reviennent plus souvent.</div>`;
+    <div class="empty" style="padding-top:22px;font-size:14px">Réponds en pinyin (tons facultatifs) ou en caractères.</div>`;
   bindVocabSeg(el);
   buildAccentBar("lexAccents","lexAnswer");
   document.getElementById("lexSel").onchange = e=>{ lexSet=e.target.value; lexCurrent=null; renderLexique(); };
@@ -890,8 +877,7 @@ let swReady = false;
 function offlineCardHTML(){
   const pending = Object.keys(readDirty()).length;
   const supported = "serviceWorker" in navigator;
-  const status = !supported ? "Ce navigateur ne gère pas le hors-ligne."
-    : swReady ? "Tout est téléchargé : parcours, grammaire, caractères et lexique marchent sans réseau."
+  const status = swReady ? "" : !supported ? "Ce navigateur ne gère pas le hors-ligne."
     : "Téléchargement des exercices en cours…";
   const sync = API===false ? "Progression gardée sur cet appareil."
     : isGuest() ? "Invité : progression locale uniquement."
@@ -952,7 +938,7 @@ function renderVerbs(){
   if(gMode==="hanzi"){ renderHanzi(el, seg); return; }
   if(gQuiz){ el.innerHTML = seg + quizHTML(); bindQuiz(); return; }
   const done = gStore("gram");
-  el.innerHTML = seg + `<div class="thint">Touche une fiche pour la lire, puis fais le quiz (3 questions).</div>` +
+  el.innerHTML = seg +
     GRAMMAR.map(g=>`
     <details class="card gfiche">
       <summary><span>${escapeHtml(g.title)}</span>${done[g.id]!==undefined?`<span class="chip ${done[g.id]===g.quiz.length?"green":"gray"}">${done[g.id]}/${g.quiz.length}</span>`:""}</summary>
@@ -1062,7 +1048,7 @@ function renderHanzi(el, seg){
     <button class="${hzMode==="train"?"on":""}" onclick="hzMode='train';renderVerbs()">S'entraîner</button>
     <button class="${hzMode==="list"?"on":""}" onclick="hzMode='list';renderVerbs()">Liste (${HANZI.length})</button></div>`;
   if(hzMode==="list"){
-    el.innerHTML = seg + sub + `<div class="thint">${known}/${HANZI.length} caractères acquis · touche un caractère pour l'écouter.</div>
+    el.innerHTML = seg + sub + `<div class="thint">${known}/${HANZI.length} caractères acquis</div>
       <div class="hzgrid">${HANZI.map(h=>{ const r=hanziReading(h), st=s[h.c];
         const cls = st ? (st.ok>=ACQUIRE_AT && st.ok>st.ko ? "ok" : st.ko ? "ko" : "") : "";
         return `<button class="hz ${cls}" onclick="ZH.speak('${h.c}')"><b>${escapeHtml(h.c)}</b><span>${escapeHtml(r.py)}</span><small>${escapeHtml(h.fr)}</small></button>`; }).join("")}</div>`;
@@ -1078,12 +1064,12 @@ function renderHanzi(el, seg){
       <textarea class="answer" id="hzAnswer" rows="1" placeholder="ex : hǎo, hao3 ou hao" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"></textarea>
       <div class="accents" id="hzAccents"></div>
       <div class="btnrow mainrow">
-        <button class="btn soft" id="hzSkip" style="flex:.5">Passer</button>
+        <button class="btn soft" id="hzSkip">Passer</button>
         <button class="btn primary" id="hzCheck">Vérifier</button>
       </div>
       <div class="result hidden" id="hzResult"></div>
     </div>
-    <div class="empty" style="padding-top:18px;font-size:14px">Tons facultatifs. Les caractères ratés reviennent plus souvent.</div>`;
+    <div class="empty" style="padding-top:18px;font-size:14px">Tons facultatifs.</div>`;
   buildAccentBar("hzAccents","hzAnswer");
   document.getElementById("hzSkip").onclick = ()=>{ newHanzi(); renderVerbs(); };
   document.getElementById("hzCheck").onclick = doHanziCheck;
@@ -1136,6 +1122,8 @@ function switchTab(tab){
   if(tab==="verbs") renderVerbs(false);
   if(tab==="vocab") renderVocab();
   window.scrollTo({top:0});
+  const here = tab==="days" && document.querySelector(".mstep.cur");
+  if(here && here.getBoundingClientRect().top > innerHeight*.6) here.scrollIntoView({block:"center"});   // on arrive sur l'étape en cours
 }
 document.querySelectorAll(".tab").forEach(t=> t.onclick=()=>switchTab(t.dataset.tab));
 
@@ -1286,9 +1274,10 @@ function renderPicker(){
   const wrap=document.getElementById("profileCards");
   wrap.innerHTML=Object.entries(PROFILES).filter(([id])=>id!=="guest").map(([id,p])=>`
     <button class="pcard" data-id="${esc(id)}" title="${esc(p.fullName||p.name)}">
-      <b>${esc(p.name)}</b><span>${esc(p.sub)}</span>
+      <i class="tile">${faceSvg(id)}</i><b>${esc(p.name)}</b><span>${esc(p.sub)}</span>
     </button>`).join("") + `
     <button class="pcard new" id="newProfileBtn" type="button">
+      <i class="tile"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M13 4v18M4 13h18"/></svg></i>
       <b>Nouveau</b><span>créer un profil</span>
     </button>`;
   wrap.querySelectorAll(".pcard[data-id]").forEach(b=> b.onclick=()=>selectProfile(b.dataset.id));
@@ -1374,6 +1363,7 @@ async function selectProfile(id){
   document.getElementById("tabs").classList.remove("hidden");
   const p=PROFILES[id];
   document.getElementById("whoName").textContent=p.name;
+  document.getElementById("whoFace").innerHTML=faceSvg(id);
   exIndex=0; switchTab("today");
 }
 function openPicker(){
@@ -1404,6 +1394,6 @@ try{ current = localStorage.getItem(CUR_KEY); }catch(e){ current = null; }
   }
 })();
 </script>
-<script src="../settings.js?v=20"></script>
+<script src="../settings.js?v=21"></script>
 </body>
 </html>

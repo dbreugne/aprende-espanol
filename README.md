@@ -19,6 +19,7 @@ Chaque combinaison garde sa propre progression ; choisir comme base la langue qu
 ## Où est quoi
 
 - `public/app.js` + `app.css` + `settings.js` : code commun (espagnol, anglais, français). Le chinois a sa page, avec les mêmes `app.css` et `settings.js`.
+- `public/faces.js` : têtes des profils (`FACE_OF` = quel portrait pour qui). `public/map.js` : carte du parcours.
 - `public/ui.js` : couples de langues, clés de progression, dictionnaire de l'interface (français → espagnol, anglais).
 - `public/lang-xx.js` : ce qui dépend de la langue apprise (correction, nombres, accents, félicitations).
 - `public/i18n/*.js` et `public/fr/verbs.js` : **générés**, ne pas modifier à la main.

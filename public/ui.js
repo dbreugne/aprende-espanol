@@ -62,7 +62,6 @@ const I18N = {
   "{n} mots en trop": ["{n} palabras de más", "{n} extra words"],
   "{n} mot manquant": ["falta {n} palabra", "{n} missing word"],
   "{n} mots manquants": ["faltan {n} palabras", "{n} missing words"],
-  "Corrige ta réponse puis revérifie, ou regarde la correction.": ["Corrige tu respuesta y vuelve a comprobar, o mira la corrección.", "Fix your answer and check again, or see the correction."],
   "(vide)": ["(vacío)", "(empty)"],
   "Correction": ["Corrección", "Answer"],
   "Voir la correction": ["Ver la corrección", "See the answer"],
@@ -76,7 +75,6 @@ const I18N = {
   "terminé": ["terminado", "complete"],
   "Jour {n} terminé !": ["¡Día {n} terminado!", "Day {n} complete!"],
   "{a}/{b} phrases justes dès le premier essai.": ["{a}/{b} frases correctas al primer intento.", "{a}/{b} sentences right first time."],
-  "Le jour suivant est débloqué.": ["El día siguiente está desbloqueado.", "The next day is unlocked."],
   "Tu as fini le parcours actuel.": ["Has terminado el curso actual.", "You have finished the current course."],
   "Refaire ce jour": ["Repetir este día", "Redo this day"],
   "Continuer": ["Continuar", "Continue"],
@@ -84,7 +82,6 @@ const I18N = {
   "{n} erreurs à revoir": ["{n} errores por repasar", "{n} mistakes to review"],
   "Réviser": ["Repasar", "Review"],
   "Aucune erreur à revoir !": ["¡Ningún error por repasar!", "No mistakes to review!"],
-  "Tout est corrigé. Ce journal se remplira automatiquement quand tu feras de nouvelles fautes, et chaque faute reviendra ici jusqu'à ce qu'elle soit juste.": ["Todo está corregido. Este diario se llenará solo cuando cometas nuevos errores, y cada error volverá aquí hasta que lo aciertes.", "All fixed. New mistakes will be added here automatically, and each one comes back until you get it right."],
   "Revenir au jour": ["Volver al día", "Back to the day"],
   "Révision · {n} en attente": ["Repaso · {n} pendientes", "Review · {n} left"],
   "lexique": ["léxico", "word list"],
@@ -109,12 +106,10 @@ const I18N = {
   "{n} faute d'orthographe": ["{n} falta de ortografía", "{n} spelling mistake"],
   "{n} fautes d'orthographe": ["{n} faltas de ortografía", "{n} spelling mistakes"],
   "Pas encore": ["Todavía no", "Not yet"],
-  "Elle restera dans le journal et reviendra.": ["Se quedará en el diario y volverá.", "It stays on the list and will come back."],
   "La bonne forme": ["La forma correcta", "The right form"],
   "ici": ["aquí", "here"],
   "Niveau {n}": ["Nivel {n}", "Level {n}"],
   "Ton parcours": ["Tu recorrido", "Your course"],
-  "{a}/{b} jours terminés · navigue librement, saute ou reviens quand tu veux.": ["{a}/{b} días terminados · muévete con libertad, salta o vuelve cuando quieras.", "{a}/{b} days complete · move around freely, skip or come back any time."],
   "{n} fois juste": ["{n} veces bien", "right {n} times"],
   "{n} erreur": ["{n} error", "{n} mistake"],
   "{n} erreurs": ["{n} errores", "{n} mistakes"],
@@ -123,7 +118,6 @@ const I18N = {
   "Rien à revoir. Continue comme ça !": ["Nada que repasar. ¡Sigue así!", "Nothing to review. Keep it up!"],
   "Mots acquis": ["Aprendidas", "Words learnt"],
   "À revoir": ["Por repasar", "To review"],
-  "Un mot passe en « acquis » après {n} bonnes réponses.": ["Una palabra pasa a «aprendida» tras {n} respuestas correctas.", "A word counts as learnt after {n} right answers."],
   "Lexique": ["Léxico", "Word list"],
   "Acquis": ["Aprendidas", "Learnt"],
   "Tous les thèmes ({n} mots)": ["Todos los temas ({n} palabras)", "All topics ({n} words)"],
@@ -132,7 +126,6 @@ const I18N = {
   "{a}/{b} mots acquis": ["{a}/{b} palabras aprendidas", "{a}/{b} words learnt"],
   "chiffres → lettres": ["cifras → letras", "digits → words"],
   "ex :": ["ej.:", "e.g."],
-  "Les mots ratés reviennent plus souvent.": ["Las palabras falladas vuelven más a menudo.", "Words you miss come back more often."],
   "L'article (el, la…) est facultatif.": ["El artículo (el, la…) es opcional.", "The article (el, la…) is optional."],
   "L'article (the, a) et le « to » des verbes sont facultatifs.": ["El artículo (the, a) y el «to» de los verbos son opcionales.", "The article (the, a) and the \"to\" of verbs are optional."],
   "L'article (le, la, un…) est facultatif.": ["El artículo (le, la, un…) es opcional.", "The article (le, la, un…) is optional."],
@@ -141,7 +134,6 @@ const I18N = {
   "Écris ta réponse d'abord": ["Escribe primero tu respuesta", "Write your answer first"],
   "Pas tout à fait.": ["No exactamente.", "Not quite."],
   "Ce navigateur ne gère pas le hors-ligne.": ["Este navegador no permite el modo sin conexión.", "This browser does not support offline mode."],
-  "Tout est téléchargé : parcours, verbes et lexique marchent sans réseau.": ["Todo está descargado: el recorrido, los verbos y el léxico funcionan sin conexión.", "Everything is downloaded: course, verbs and word list work offline."],
   "Téléchargement des exercices en cours…": ["Descargando los ejercicios…", "Downloading the exercises…"],
   "Progression gardée sur cet appareil.": ["Progreso guardado en este dispositivo.", "Progress kept on this device."],
   "Invité : progression locale uniquement.": ["Invitado: progreso solo local.", "Guest: local progress only."],
@@ -155,8 +147,6 @@ const I18N = {
   "Verbe d'état : pas de forme en -ing (on dit « I {a} », pas « I am {b}ing »).": ["Verbo de estado: sin forma en -ing (se dice «I {a}», no «I am {b}ing»).", "Stative verb: no -ing form (we say \"I {a}\", not \"I am {b}ing\")."],
   "Verbe irrégulier": ["Verbo irregular", "Irregular verb"],
   "Verbe régulier": ["Verbo regular", "Regular verb"],
-  "Fais défiler les tableaux horizontalement": ["Desliza las tablas en horizontal", "Scroll the tables sideways"],
-  "Base · prétérit · participe passé. Touche « Tableaux » pour voir un verbe en entier.": ["Base · pasado · participio. Toca «Tablas» para ver un verbo completo.", "Base · past simple · past participle. Tap \"Tables\" to see a verb in full."],
   "Base": ["Base", "Base"],
   "Prétérit": ["Pasado simple", "Past simple"],
   "Participe": ["Participio", "Participle"],
@@ -184,7 +174,6 @@ const I18N = {
   "Erreur serveur": ["Error del servidor", "Server error"],
   "Impossible de créer le profil.": ["No se ha podido crear el perfil.", "The profile could not be created."],
   "Hors-ligne : impossible de créer un profil.": ["Sin conexión: no se puede crear un perfil.", "Offline: a profile cannot be created."],
-  "Qui apprend {la} aujourd'hui ? Chaque profil garde sa propre progression.": ["¿Quién aprende {la} hoy? Cada perfil guarda su propio progreso.", "Who is learning {la} today? Each profile keeps its own progress."],
   "Traduis, corrige, progresse": ["Traduce, corrige, progresa", "Translate, correct, improve"],
   "Nouveau profil": ["Nuevo perfil", "New profile"],
   "Prénom": ["Nombre", "First name"],
@@ -202,7 +191,6 @@ const I18N = {
   "Je parle": ["Hablo", "I speak"],
   "J'apprends": ["Aprendo", "I am learning"],
   "Pas encore commencé": ["Sin empezar", "Not started yet"],
-  "Chaque combinaison garde sa propre progression.": ["Cada combinación guarda su propio progreso.", "Each combination keeps its own progress."],
   "Profil": ["Perfil", "Profile"],
   "Changer de profil": ["Cambiar de perfil", "Switch profile"],
   "Connecte-toi une première fois pour télécharger cette langue": ["Conéctate una vez para descargar este idioma", "Go online once to download this language"],
@@ -272,7 +260,7 @@ function translatePage(){
    PACK DE TRADUCTION d'un cours (fichiers i18n/<appris>-<base>.js, générés par tools/i18n/build.mjs)
    Même ordre que le cours : seuls les textes changent, jamais les index de progression.
    ============================================================ */
-function packScript(){ if(BASE !== "fr") document.write('<script src="' + ROOT + 'i18n/' + LANG + '-' + BASE + '.js?v=20"><\/script>'); }
+function packScript(){ if(BASE !== "fr") document.write('<script src="' + ROOT + 'i18n/' + LANG + '-' + BASE + '.js?v=21"><\/script>'); }
 function applyPack(p){
   (p.days || []).forEach((d, i) => {
     const c = CURRICULUM[i];

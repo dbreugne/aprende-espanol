@@ -1,12 +1,12 @@
 /* Learn English — service worker (mode avion)
    Toute l'app est mise en cache : elle marche sans réseau.
    /api/* n'est jamais mis en cache (la progression est gérée par l'app). */
-const CACHE = "eng-v2";
+const CACHE = "eng-v3";
 const ASSETS = [
-  "./", "index.html", "verbs.js?v=20", "curriculum.js?v=20", "lexique.js?v=20", "cours.js?v=20",
-  "../app.css?v=20", "../ui.js?v=20", "../lang-en.js?v=20", "../app.js?v=20", "../settings.js?v=20",
-  "../fonts/cormorant-400.woff2", "../fonts/cormorant-500.woff2", "../fonts/manrope.woff2",
-  "../i18n/en-es.js?v=20",
+  "./", "index.html", "verbs.js?v=21", "curriculum.js?v=21", "lexique.js?v=21", "cours.js?v=21",
+  "../app.css?v=21", "../ui.js?v=21", "../faces.js?v=21", "../map.js?v=21", "../lang-en.js?v=21", "../app.js?v=21", "../settings.js?v=21",
+  "../fonts/fredoka-600.woff2", "../fonts/manrope.woff2",
+  "../i18n/en-es.js?v=21",
   "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png",
 ];
 

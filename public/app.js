@@ -417,7 +417,7 @@ function renderToday(){
       <div class="accents" id="accents"></div>
 
       <div class="btnrow mainrow">
-        <button class="btn soft" id="skipBtn" style="flex:.5">${t("Passer")}</button>
+        <button class="btn soft" id="skipBtn">${t("Passer")}</button>
         <button class="btn primary" id="checkBtn">${t("Vérifier")}</button>
       </div>
 
@@ -500,13 +500,13 @@ function renderResult(res, s){
     if(near)  parts.push(tn(near,"{n} mot mal écrit (surligné)","{n} mots mal écrits (surlignés)"));
     if(extra) parts.push(tn(extra,"{n} mot en trop","{n} mots en trop"));
     if(miss)  parts.push(tn(miss,"{n} mot manquant","{n} mots manquants"));
-    msg = `<div class="hint-msg miss-msg">${parts.join(" · ")}. ${t("Corrige ta réponse puis revérifie, ou regarde la correction.")}</div>` + typoHTML(res);
+    msg = `<div class="hint-msg miss-msg">${parts.join(" · ")}</div>` + typoHTML(res);
   }
   const lastOne = nextPending(currentDayData(), exIndex)===-1;
 
   box.innerHTML = `
     ${verdict}
-    <div class="yourline">${yourHtml || '<span class="hint-msg">${t("(vide)")}</span>'}</div>
+    <div class="yourline">${yourHtml || `<span class="hint-msg">${t("(vide)")}</span>`}</div>
     ${msg}
     ${(!res.perfect) ? `
       <div class="reveal" id="reveal">
@@ -586,7 +586,7 @@ function celebrateHTML(day, rec){
     </div>
     <div class="card celebrate">
       <h3>${t("Jour {n} terminé !",{n:day.day})}</h3>
-      <p>${t("{a}/{b} phrases justes dès le premier essai.",{a:perfectCount,b:day.sentences.length})} ${hasNext?t("Le jour suivant est débloqué."):t("Tu as fini le parcours actuel.")+" "+L.praise.end}</p>
+      <p>${t("{a}/{b} phrases justes dès le premier essai.",{a:perfectCount,b:day.sentences.length})} ${hasNext?"":t("Tu as fini le parcours actuel.")+" "+L.praise.end}</p>
       <div class="btnrow" style="max-width:340px;margin:0 auto">
         <button class="btn ghost" id="reviewBtn">${t("Refaire ce jour")}</button>
         ${hasNext?`<button class="btn primary" id="continueBtn">${t("Continuer")} →</button>`:""}
@@ -646,7 +646,6 @@ function renderReview(){
     exitTyping();
     el.innerHTML=`<div class="card celebrate">
       <h3>${t("Aucune erreur à revoir !")}</h3>
-      <p>${t("Tout est corrigé. Ce journal se remplira automatiquement quand tu feras de nouvelles fautes, et chaque faute reviendra ici jusqu'à ce qu'elle soit juste.")}</p>
       <div class="btnrow" style="max-width:320px;margin:0 auto"><button class="btn primary" id="revExit">${t("Revenir au jour")} →</button></div></div>`;
     document.getElementById("revExit").onclick=exitReview; return;
   }
@@ -676,7 +675,7 @@ function renderReview(){
     </div>
     <div class="card">${card}
       <div class="accents" id="revAccents"></div>
-      <div class="btnrow mainrow"><button class="btn soft" id="revSkip" style="flex:.5">${t("Passer")}</button><button class="btn primary" id="revCheck">${t("Vérifier")}</button></div>
+      <div class="btnrow mainrow"><button class="btn soft" id="revSkip">${t("Passer")}</button><button class="btn primary" id="revCheck">${t("Vérifier")}</button></div>
       <div class="result hidden" id="revResult"></div>
     </div>`;
   buildAccentBar("revAccents","revAnswer");
@@ -722,8 +721,8 @@ function doReviewCheck(){
       const near=res.nearPairs.length, extra=res.userMark.filter(x=>!x).length-near, miss=res.missing.length;
       let parts=[]; if(near)parts.push(tn(near,"{n} faute d'orthographe","{n} fautes d'orthographe")); if(extra)parts.push(tn(extra,"{n} mot en trop","{n} mots en trop")); if(miss)parts.push(tn(miss,"{n} mot manquant","{n} mots manquants"));
       box.innerHTML=`<div class="verdict"><span class="badge" style="background:var(--amber)">!</span> ${t("Pas encore")} · ${res.good}/${res.total}</div>
-        <div class="yourline">${yourHtml||'<span class="hint-msg">${t("(vide)")}</span>'}</div>
-        <div class="hint-msg miss-msg">${parts.join(" · ")}. ${t("Elle restera dans le journal et reviendra.")}</div>
+        <div class="yourline">${yourHtml||`<span class="hint-msg">${t("(vide)")}</span>`}</div>
+        <div class="hint-msg miss-msg">${parts.join(" · ")}</div>
         <div class="reveal" id="revReveal"><div class="lbl">${t("Correction")}</div><div class="es">${escapeHtml(it.es[res.refIndex||0])}</div>${it.tip?`<div class="tip">${escapeHtml(it.tip)}</div>`:""}</div>
         <div class="btnrow"><button class="btn ghost" id="revRevealBtn">${t("Voir la correction")}</button><button class="btn primary" id="revNext">${t("Suivant")} →</button></div>`;
       const rv=document.getElementById("revRevealBtn"); if(rv) rv.onclick=()=>{ document.getElementById("revReveal").classList.add("show"); rv.remove(); };
@@ -755,30 +754,18 @@ function doReviewCheck(){
    ============================================================ */
 function renderDays(){
   const el = document.getElementById("view-days");
-  const cur = profile().day;
-  const doneTotal = CURRICULUM.filter(d=>dayCompleted(d.day)).length;
-  const rowHTML = d=>{
-    const done = dayCompleted(d.day);
-    const isCur = d.day===cur;
-    const rec = profile().done[d.day];
-    const correct = dayScore(d.day);
-    const started = rec && Object.keys(rec.answered||{}).length>0;
-    const stat = done? `<span class="stat" style="color:var(--green)">✓ ${correct}/${d.sentences.length}</span>`
-               : started? `<span class="stat" style="color:var(--muted)">${correct}/${d.sentences.length}</span>`
-               : ``;
-    return `<button class="dayrow" data-day="${d.day}">
-      <span class="num"${isCur?' style="color:var(--brand)"':""}>${d.day}</span>
-      <span class="meta"><b>${d.theme}${isCur?` <span class="chip brand" style="vertical-align:middle">${t("ici")}</span>`:""}</b><small>${t("Niveau {n}",{n:d.level})} · ${d.tense}</small></span>
-      ${stat}
-    </button>`;
-  };
-  const rows = CURRICULUM.map(rowHTML).join("");
+  const steps = CURRICULUM.map(d=>{
+    const rec = profile().done[d.day], started = rec && Object.keys(rec.answered||{}).length>0;
+    return { day:d.day, theme:d.theme, tense:d.tense, level:d.level, done:dayCompleted(d.day), score: started ? dayScore(d.day)+"/"+d.sentences.length : "" };
+  });
+  const doneTotal = steps.filter(s=>s.done).length;
   el.innerHTML = `
-    <div class="pagehead"><h2>${t("Ton parcours")}</h2><p>${t("{a}/{b} jours terminés · navigue librement, saute ou reviens quand tu veux.",{a:doneTotal,b:CURRICULUM.length})}</p></div>
-    ${offlineCardHTML()}
-    <div class="daylist">${rows}</div>`;
+    <div class="pagehead"><h2>${t("Ton parcours")}</h2><span>${doneTotal}/${steps.length}</span></div>
+    <div class="progresswrap"><div class="bar"><i style="width:${Math.round(doneTotal/steps.length*100)}%"></i></div></div>
+    ${courseMap(steps, profile().day, current)}
+    ${offlineCardHTML()}`;
   bindOfflineCard();
-  el.querySelectorAll(".dayrow").forEach(b=>{
+  el.querySelectorAll(".mstep").forEach(b=>{
     b.onclick=()=>{ profile().day=parseInt(b.dataset.day); save(); exIndex=0; switchTab("today"); };
   });
 }
@@ -811,7 +798,6 @@ function renderVocab(){
     </div>
     ${vocabSegHTML()}
     <div class="words">${cards}</div>
-    <div class="empty" style="padding-top:26px;font-size:14px">${t("Un mot passe en « acquis » après {n} bonnes réponses.",{n:ACQUIRE_AT})}</div>
   `;
   bindVocabSeg(el);
 }
@@ -896,12 +882,12 @@ function renderLexique(){
       <textarea class="answer" id="lexAnswer" placeholder="${t("ex :")} ${lexSet==="num"?L.exNum:L.exWord}" autocomplete="off" autocapitalize="off" spellcheck="false" rows="1" autocorrect="off" enterkeyhint="send"></textarea>
       <div class="accents" id="lexAccents"></div>
       <div class="btnrow mainrow">
-        <button class="btn soft" id="lexSkip" style="flex:.5">${t("Passer")}</button>
+        <button class="btn soft" id="lexSkip">${t("Passer")}</button>
         <button class="btn primary" id="lexCheckBtn">${t("Vérifier")}</button>
       </div>
       <div class="result hidden" id="lexResult"></div>
     </div>
-    <div class="empty" style="padding-top:22px;font-size:14px">${t(L.articleNote)} ${t("Les mots ratés reviennent plus souvent.")}</div>`;
+    <div class="empty" style="padding-top:22px;font-size:14px">${t(L.articleNote)}</div>`;
   bindVocabSeg(el);
   buildAccentBar("lexAccents","lexAnswer");
   document.getElementById("lexSel").onchange = e=>{ lexSet=e.target.value; lexCurrent=null; renderLexique(); };
@@ -947,8 +933,7 @@ let swReady = false;
 function offlineCardHTML(){
   const pending = Object.keys(readDirty()).length;
   const supported = "serviceWorker" in navigator;
-  const status = !supported ? t("Ce navigateur ne gère pas le hors-ligne.")
-    : swReady ? t("Tout est téléchargé : parcours, verbes et lexique marchent sans réseau.")
+  const status = swReady ? "" : !supported ? t("Ce navigateur ne gère pas le hors-ligne.")
     : t("Téléchargement des exercices en cours…");
   const sync = API===false ? t("Progression gardée sur cet appareil.")
     : isGuest() ? t("Invité : progression locale uniquement.")
@@ -1043,7 +1028,7 @@ function verbTableHTML(){
       <div class="daytitle"><b>${escapeHtml(v.inf)}</b><small>${escapeHtml(v.fr)} · ${tableVerbIdx+1}/${CONJ.LIST.length}</small></div>
       <div class="nav"><button class="iconbtn" onclick="verbNav(1)">${chev("right")}</button></div>
     </div>
-    <div class="thint">${v.irr?t("Verbe irrégulier")+" · ":""}${t("Fais défiler les tableaux horizontalement")} →</div>
+    ${v.irr?`<div class="thint">${t("Verbe irrégulier")}</div>`:""}
     <div class="tscroll">${cols}</div>
   `;
 }
@@ -1053,7 +1038,7 @@ function irregularHTML(){
     const past = f.preterito[0], pp = f.perfecto[0].replace(/^have /,"");
     return `<tr><td class="fm">${escapeHtml(v.inf)}</td><td>${escapeHtml(past)}</td><td>${escapeHtml(pp)}</td><td class="frr2">${escapeHtml(v.fr)}</td></tr>`;
   }).join("");
-  return `<div class="thint">${t("Base · prétérit · participe passé. Touche « Tableaux » pour voir un verbe en entier.")}</div>
+  return `
     <div class="card" style="padding:0;overflow-x:auto"><table class="irrt"><thead><tr><th>${t("Base")}</th><th>${t("Prétérit")}</th><th>${t("Participe")}</th><th>${t("Sens")}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 // Fonctions globales appelées par onclick inline (robuste, indépendant de querySelectorAll)
@@ -1105,7 +1090,7 @@ function renderVerbs(reroll){
       <div class="accents" id="conjAccents"></div>
 
       <div class="btnrow mainrow">
-        <button class="btn soft" id="conjSkip" style="flex:.5">${t("Passer")}</button>
+        <button class="btn soft" id="conjSkip">${t("Passer")}</button>
         <button class="btn primary" id="conjCheck">${t("Vérifier")}</button>
       </div>
       <div class="result hidden" id="conjResult"></div>
@@ -1184,6 +1169,8 @@ function switchTab(tab){
   if(tab==="verbs") renderVerbs(false);
   if(tab==="vocab") renderVocab();
   window.scrollTo({top:0});
+  const here = tab==="days" && document.querySelector(".mstep.cur");
+  if(here && here.getBoundingClientRect().top > innerHeight*.6) here.scrollIntoView({block:"center"});   // on arrive sur l'étape en cours
 }
 document.querySelectorAll(".tab").forEach(t=> t.onclick=()=>switchTab(t.dataset.tab));
 
@@ -1334,9 +1321,10 @@ function renderPicker(){
   const wrap=document.getElementById("profileCards");
   wrap.innerHTML=Object.entries(PROFILES).filter(([id])=>id!=="guest").map(([id,p])=>`
     <button class="pcard" data-id="${esc(id)}" title="${esc(p.fullName||p.name)}">
-      <b>${esc(p.name)}</b><span>${esc(p.sub)}</span>
+      <i class="tile">${faceSvg(id)}</i><b>${esc(p.name)}</b><span>${esc(p.sub)}</span>
     </button>`).join("") + `
     <button class="pcard new" id="newProfileBtn" type="button">
+      <i class="tile"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M13 4v18M4 13h18"/></svg></i>
       <b>${t("Nouveau")}</b><span>${t("créer un profil")}</span>
     </button>`;
   wrap.querySelectorAll(".pcard[data-id]").forEach(b=> b.onclick=()=>selectProfile(b.dataset.id));
@@ -1422,6 +1410,7 @@ async function selectProfile(id){
   document.getElementById("tabs").classList.remove("hidden");
   const p=PROFILES[id];
   document.getElementById("whoName").textContent=p.name;
+  document.getElementById("whoFace").innerHTML=faceSvg(id);
   exIndex=0; switchTab("today");
 }
 function openPicker(){

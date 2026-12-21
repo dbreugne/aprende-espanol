@@ -58,9 +58,8 @@ function openSettings(){
     <h3 id="setLang">${t("J'apprends")}</h3>
     <div role="radiogroup" aria-labelledby="setLang">${learnable().map(l =>
       `<button class="srow" type="button" role="radio" aria-checked="${l === LANG}" data-l="${l}"><span class="radio"></span><b>${LANG_NAMES[BASE][l]}</b><small></small></button>`).join("")}</div>
-    <p class="foot">${t("Chaque combinaison garde sa propre progression.")}</p>
     <h3>${t("Profil")}</h3>
-    <button class="srow" type="button" id="setProfile"><b>${escapeHtml(PROFILES[current].name)}</b><small>${t("Changer de profil")}</small></button>
+    <button class="srow" type="button" id="setProfile">${faceSvg(current)}<b>${escapeHtml(PROFILES[current].name)}</b><small>${t("Changer de profil")}</small></button>
   </div>`;
   document.body.appendChild(d);
   d.onclick = e => { if(e.target === d) closeSettings(); };

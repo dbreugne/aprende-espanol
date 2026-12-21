@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Aprende">
-<link rel="stylesheet" href="app.css?v=20">
+<link rel="stylesheet" href="app.css?v=21">
 </head>
 <body>
 
@@ -19,7 +19,6 @@
 <div class="overlay" id="picker">
   <div class="langsw" id="pairPick"></div>
   <h1>¡Hola!</h1>
-  <p data-t="Qui apprend {la} aujourd'hui ? Chaque profil garde sa propre progression."></p>
   <div class="card hidden" id="moveCard" style="max-width:360px;margin:0 auto 22px;text-align:left">
     <b style="font-size:16px">L'app a déménagé</b>
     <div style="color:var(--muted);font-size:13px;margin:4px 0 12px">Nouvelle version avec plus d'exercices, un lexique et le mode avion, et ta progression sauvegardée sur un serveur. Transfère ta progression de cet appareil en un clic.</div>
@@ -48,7 +47,7 @@
     <div class="wordmark">Aprende<span>Español</span></div>
     <button class="who" id="whoBtn" data-t-label="Paramètres">
       <small id="whoName"></small>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg>
+      <span id="whoFace"></span>
     </button>
   </div>
 
@@ -87,13 +86,15 @@
 <div class="toast" id="toast"></div>
 
 <script>const LANG = "es";</script>
-<script src="ui.js?v=20"></script>
-<script src="verbs.js?v=20"></script>
-<script src="curriculum.js?v=20"></script>
-<script src="cours.js?v=20"></script>
+<script src="ui.js?v=21"></script>
+<script src="faces.js?v=21"></script>
+<script src="map.js?v=21"></script>
+<script src="verbs.js?v=21"></script>
+<script src="curriculum.js?v=21"></script>
+<script src="cours.js?v=21"></script>
 <script>packScript();</script>
-<script src="lang-es.js?v=20"></script>
-<script src="app.js?v=20"></script>
-<script src="settings.js?v=20"></script>
+<script src="lang-es.js?v=21"></script>
+<script src="app.js?v=21"></script>
+<script src="settings.js?v=21"></script>
 </body>
 </html>
