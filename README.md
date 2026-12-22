@@ -2,7 +2,7 @@
 
 App perso pour apprendre une langue. Dans les Paramètres on choisit la **langue de base** (« Je parle ») et la
 **langue apprise** (« J'apprends ») : français, espagnol et anglais dans tous les sens, plus le chinois depuis le français
-et le portugais (du Brésil, formes du Portugal acceptées) depuis l'anglais.
+et le portugais (du Portugal, formes du Brésil acceptées) depuis l'anglais.
 Chaque combinaison garde sa propre progression ; choisir comme base la langue qu'on apprenait inverse les deux.
 
 | Langue apprise | Dossier | Adresse |

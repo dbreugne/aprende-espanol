@@ -172,7 +172,7 @@ function ptCourse() {
     else {
       const m = l.match(/^([a-z ]+) \| (.*?)\s\| (?!.*\)\s*\|)([^|]+?)(?: \| ([^|]+))?$/); if (!m) throw new Error('ligne : ' + l);
       const set = new Set();
-      for (const alt of m[2].split(';;')) for (const v of expand(alt.trim())) { set.add(v);
+      for (const alt of m[2].split(';;')) for (const v of expand(alt.trim().replace(/^BR /, ''))) { set.add(v);
         for (const w of [v.replace(/(^|[ ,])(eu|nós) /gi, '$1'), v.replace(/^Você /, '')]) if (w !== v) set.add(cap(w)); }
       const en = (m[4] || ref[d.day - 1].s[d.sentences.length].en).replace(' (formal)', '');
       d.sentences.push({ fr: en, es: [...set], tense: must(PT_TAG[m[1]], 'temps ' + l), tip: m[3] });
@@ -184,7 +184,7 @@ function ptCourse() {
   const word = (en, pt) => { const [es, ...alt] = pt.split('/'); return { es, fr: en, alt }; };
   const L = src.map(l => { const p = must(PT_LEX[l.id], 'thème ' + l.id).split(';'); if (p.length !== l.words.length) throw new Error(`${l.id} : ${p.length} mots, ${l.words.length} attendus`);
     return { id: l.id, label: l.label, words: l.words.map((w, i) => word(PT_ASK[l.id + ':' + w.fr] || w.fr, p[i])) }; });
-  L.unshift({ id: 'brazil', label: PT_LABEL.brazil, words: PT_LEX.brazil.map(([en, pt]) => word(en, pt)) });
+  L.unshift({ id: 'basics', label: PT_LABEL.basics, words: PT_LEX.basics.map(([en, pt]) => word(en, pt)) });
   const by = {}; L.forEach(l => l.words.forEach(w => (by[w.fr.toLowerCase()] ??= []).push(w)));
   Object.values(by).forEach(ws => ws.length > 1 && ws.forEach(w => ws.forEach(o => { if (o !== w) w.alt = [...new Set(w.alt.concat(o.es, o.alt))].filter(x => x !== w.es); })));
   // verbes
@@ -196,7 +196,7 @@ function ptCourse() {
     for (const [k] of PT_T) { if (!F[inf][k]) continue;
       f[k] = k === 'proximo' ? GO.map(b => `${b} going to ${ev === 'can' ? 'be able to' : ev}`) : five(e[k]);
       const m = PT_MARK[kind][k]; if (!m || PT_SKIP[inf]?.includes(k)) continue;
-      X[inf][k] = `${m[0]} eu ${F[inf][k][0]} ${cp}.`; x[k] = noBefore(`${f[k][0]} ${c} ${m[1]}.`); }
+      X[inf][k] = cap(`${F[inf][k][0]} ${cp} ${m[0]}.`); x[k] = noBefore(`${f[k][0]} ${c} ${m[1]}.`); }
     V[inf] = { g, f, x };
   }
   out('pt/verbs.js', `/* ============================================================

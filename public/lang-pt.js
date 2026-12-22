@@ -1,6 +1,6 @@
-/* Portugais (Brésil) appris depuis l'anglais : nombres, contractions, formes du Portugal acceptées. */
+/* Portugais (Portugal) appris depuis l'anglais : nombres, contractions, formes du Brésil acceptées. */
 const L = (function(){
-  const U = ["zero","um","dois","três","quatro","cinco","seis","sete","oito","nove","dez","onze","doze","treze","quatorze","quinze","dezesseis","dezessete","dezoito","dezenove"];
+  const U = ["zero","um","dois","três","quatro","cinco","seis","sete","oito","nove","dez","onze","doze","treze","catorze","quinze","dezasseis","dezassete","dezoito","dezanove"];
   const T = {2:"vinte",3:"trinta",4:"quarenta",5:"cinquenta",6:"sessenta",7:"setenta",8:"oitenta",9:"noventa"};
   const H = ["","cento","duzentos","trezentos","quatrocentos","quinhentos","seiscentos","setecentos","oitocentos","novecentos"];
   function num(n){
@@ -13,8 +13,8 @@ const L = (function(){
   }
   const PRON = /^(eu|tu|você|voce|ele|ela|nós|nos|vocês|voces|eles|elas) (?=\S)/;
   return {
-    hello:"Olá!", taglines:{ dylan:"Vamos lá!", rebecca:"Você consegue!" }, wordmark:["Aprenda","Português"],
-    praise:{ perfect:"Perfeito!", correct:"Correto!", sentence:"Muito bem!", word:"Ótimo!", verb:"Mandou bem!", end:"Incrível!" },
+    hello:"Olá!", taglines:{ dylan:"Vamos lá!", rebecca:"Tu consegues!" }, wordmark:["Aprenda","Português"],
+    praise:{ perfect:"Perfeito!", correct:"Correto!", sentence:"Muito bem!", word:"Ótimo!", verb:"Boa!", end:"Incrível!" },
     chars:["ã","õ","á","é","í","ó","ú","â","ê","ô","à","ç"], exNum:"trinta e dois", exWord:"o cachecol",
     articleNote:"L'article (o, a, um…) est facultatif.", irregularTab:false,
     // chiffres en lettres, « num » = « em um », « pra » = « para », « tá » = « está »
@@ -27,14 +27,21 @@ const L = (function(){
     optPron: new Set(["eu","tu","você","voce","ele","ela","nós","vocês","voces","eles","elas"]),
     movable: new Set(["ontem","hoje","amanhã","agora","normalmente","geralmente","felizmente","finalmente","depois","sempre","também"]),
     movableGroups:["na semana passada","no ano passado","no ano que vem","no fim de semana passado","hoje à noite","de manhã","todos os dias","todo dia","toda semana","no outono","em março","em agosto","na minha opinião","no primeiro dia","outro dia","de repente","no fim"],
-    num, numAlt: main => [main.replace(/quatorze/g,"catorze").replace(/dezesseis/g,"dezasseis").replace(/dezessete/g,"dezassete").replace(/dezenove/g,"dezanove"),
-      main.replace("quatorze","catorze"), main.replace(/^((?:\S+ )*?)mil (?!e )/,"$1mil e "), "um "+main].filter(x => x!==main && !(x==="um "+main && !main.startsWith("mil"))),
+    num, numAlt: main => [main.replace(/catorze/g,"quatorze").replace(/dezasseis/g,"dezesseis").replace(/dezassete/g,"dezessete").replace(/dezanove/g,"dezenove"), main.replace(/^((?:\S+ )*?)mil (?!e )/,"$1mil e "), "um "+main].filter(x => x!==main && !(x==="um "+main && !main.startsWith("mil"))),
     dropArticle: s => s.replace(/^(o|a|os|as|um|uma|uns|umas) /,""),
-    // pronom facultatif ; « levanto-me » = « me levanto » ; « falámos » (Portugal) = « falamos »
+    // pronom sujet facultatif ; « me levanto » = « levanto-me », « me levantarei » = « levantar-me-ei », « estou falando » = « estou a falar », « falamos » = « falámos »
     conjOk(val, expected, map = x => x){
-      const n = s => s.toLowerCase().replace(/\s+/g," ").trim().replace(PRON,(m,p) => p==="nos" ? m : "").replace(/^(\S+)-(me|te|se|nos)\b/,"$2 $1").replace(/([^v])ámos$/,"$1amos");
-      const v = n(val), e = map(expected.toLowerCase());
-      return v === e || (e.startsWith("nos ") && v.replace(/^nos nos /,"nos ") === e);
+      const n = (s, bare) => {
+        s = s.toLowerCase().replace(/\s+/g," ").trim().replace(PRON,(m,p) => p==="nos" ? m : "");
+        let cl = "";
+        s = s.replace(/(\S+r)[- ](me|te|se|nos)[- ](ei|ás|as|á|a|emos|ão|ao|ia|ias|íamos|iamos|iam)$/, (m,v,c,e) => (cl=c, v+e));
+        if(!cl) s = s.split(/[ -]/).filter((w,i) => !cl && /^(me|te|se|nos)$/.test(w) ? (cl=w, false) : true).join(" ");
+        if(cl === "nos") s = s.replace(/mo( |$)/,"mos$1");
+        s = s.replace(/^(est\S+) (?:(me|te|se|nos) )?(\S+)ndo( |$)/, (m,h,c,v,z) => (cl=c||cl, h+" a "+(v==="po"?"pôr":v+"r")+z)).replace(/([^v])ámos( |$)/,"$1amos$2");
+        return [map(s), cl];
+      };
+      const [v, vc] = n(val), [e, ec] = n(expected);
+      return v === e && (vc === ec || (!ec && vc === "nos"));   // « nos falamos » : accent oublié sur nós
     },
   };
 })();

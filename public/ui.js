@@ -261,7 +261,7 @@ function translatePage(){
    PACK DE TRADUCTION d'un cours (fichiers i18n/<appris>-<base>.js, générés par tools/i18n/build.mjs)
    Même ordre que le cours : seuls les textes changent, jamais les index de progression.
    ============================================================ */
-function packScript(){ if(BASE !== "fr") document.write('<script src="' + ROOT + 'i18n/' + LANG + '-' + BASE + '.js?v=22"><\/script>'); }
+function packScript(){ if(BASE !== "fr") document.write('<script src="' + ROOT + 'i18n/' + LANG + '-' + BASE + '.js?v=23"><\/script>'); }
 function applyPack(p){
   (p.days || []).forEach((d, i) => {
     const c = CURRICULUM[i];
