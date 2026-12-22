@@ -44,7 +44,7 @@ const qUpsert = db.prepare(`
 
 // Progression par couple de langues. Depuis le français : espagnol = id du profil, chinois = "zh:" + id, anglais = "en:" + id
 // (clés d'origine). Sinon "<apprise>-<base>:" + id, ex. "es-en:" = espagnol appris depuis l'anglais.
-const PAIRS = ["zh", "en", "es-en", "en-es", "fr-en", "fr-es"];
+const PAIRS = ["zh", "en", "es-en", "en-es", "fr-en", "fr-es", "pt-en"];
 const statePaths = ["/api/state/:profile"].concat(PAIRS.map(p => `/api/${p}/state/:profile`));
 function stateKey(req){
   const m = req.path.match(/^\/api\/([a-z]{2}(?:-[a-z]{2})?)\/state\//);

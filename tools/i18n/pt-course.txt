@@ -1,0 +1,513 @@
+# Cours de portugais (Brésil) depuis l'anglais. Les phrases anglaises viennent de fr-course.json, dans le même ordre (12 par jour).
+# Une ligne = temps | réponses | astuce | anglais (seulement s'il diffère de fr-course).
+# (a|b) = choix, le premier est la réponse affichée ; ;; sépare deux phrases entières. « eu », « nós » et « você » en tête sont facultatifs.
+## Introducing yourself | present
+- SER (to be) is for who you are: eu sou, você é, ele/ela é, nós somos, eles são.
+- Age uses TER (to have): eu tenho trinta anos = literally "I have thirty years".
+- VOCÊ is the everyday "you" in Brazil and takes the he/she form: você fala. TU is common in Portugal and in parts of Brazil: tu falas. Both are accepted here.
+- ÃO sounds like a nasal "ow": não, pão. NH = ny in canyon, LH = lli in million.
+present | (Oi|Olá|Bom dia), (eu me chamo|me chamo|chamo-me|meu nome é|o meu nome é) Dylan. | Meu nome é and eu me chamo are both natural.
+present | (Qual é o seu nome|Qual o seu nome|Qual é seu nome|Como você se chama|Como se chama|Qual é o teu nome|Como te chamas|Como é o seu nome)? | Literally "which is your name?": use qual, not que.
+present | Eu não sou (francês|francesa). | Não goes right before the verb. Nationalities take no capital letter.
+present | Eu tenho (trinta anos|trinta). | You HAVE years in Portuguese: tenho, never sou.
+phrase | (Prazer|Muito prazer|Prazer em conhecê-lo|Prazer em conhecê-la|Prazer em conhecer você|Prazer em te conhecer). | Just prazer (pleasure) is enough.
+present | Eu (moro|vivo) em Ibiza. | Morar = to live somewhere, to reside.
+present | (Você fala|Tu falas|Vocês falam|O senhor fala) português? | No "do" in Portuguese: only your voice makes it a question. | Do you speak Portuguese?
+present | Eu não falo português (bem|muito bem). ;; Eu não falo bem português. ;; Eu não falo bem o português. | Languages take no capital letter. | I do not speak Portuguese well.
+present | (De onde você é|De onde é|De onde tu és|De onde és|Você é de onde|De onde vocês são)? | De onde = from where. The preposition goes first.
+phrase | (Esta|Essa) é (a minha|minha) namorada, Rebecca. | Esta is feminine because namorada is feminine.
+present | (O que você faz|O que você faz da vida|O que faz da vida|Com o que você trabalha|Você trabalha com o quê|O que fazes na vida|O que fazes|Em que você trabalha|O que você faz na vida)? | Literally "what do you do?".
+present | Ela tem (cabelo comprido|cabelos compridos|o cabelo comprido|os cabelos compridos|cabelo longo|cabelos longos|o cabelo longo|os cabelos longos) e (olhos verdes|os olhos verdes). | Adjectives come after the noun and agree with it: olhos verdes.
+## At the café | phrase
+- Queria or gostaria de = I would like, much softer than eu quero (I want).
+- Men say OBRIGADO, women say OBRIGADA.
+- UM is masculine, UMA is feminine: um café, uma água.
+- Tudo bem? is both "how are you?" and the answer "fine".
+conditional | Eu (queria|gostaria de|quero|gostava de) (um café|tomar um café), por favor. | Queria is literally "I wanted": it sounds polite.
+present | (Quanto é|Quanto custa|Quanto fica|Quanto está|Quanto que é)? | Quanto é? is enough to ask any price.
+present | (Você tem|Vocês têm|Tem|Têm|Tens) leite de aveia? | In a café, tem...? alone is very natural.
+phrase | Sem açúcar, (obrigado|obrigada). | Sem = without. Obrigado for a man, obrigada for a woman.
+phrase | A conta, por favor. | Conta also means a bank account.
+phrase | Muito (obrigado|obrigada), até (logo|breve|mais). | Até = until. Até logo, até amanhã, até mais.
+phrase | (Eu também|Também). | Eu também = I too.
+phrase | (Para viagem|Para levar). | Literally "for the trip". Para levar also works.
+near future | Eu (vou querer|vou tomar|vou beber|quero|vou pedir) um chá com leite. | Vou querer is the usual way to order.
+present | (Esta mesa|Essa mesa|A mesa) está (livre|disponível|vaga)? ;; Está livre (esta|essa) mesa? | ESTAR = how something is right now.
+phrase | (Para comer aqui ou para viagem|Para comer aqui ou para levar|É para comer aqui ou para viagem|É para comer aqui ou para levar|É para viagem ou para comer aqui)? | Often shortened to pra viagem?
+phrase | (Alguma coisa para beber|Algo para beber|Alguma coisa para tomar|Quer beber alguma coisa|Algo para tomar)? | Alguma coisa = something.
+## Food shopping | present
+- TER (to have): tenho, tem, temos, têm. In Brazil TEM also means "there is, there are".
+- PRECISAR takes DE: preciso de pão = I need bread.
+- Contractions are compulsory: de + o = do, em + a = na, a + a = à.
+- Plurals: add -s; -ão usually becomes -ões: limão, limões.
+present | Eu preciso de (pão e leite|pão e de leite). | Precisar is always followed by de.
+present | Onde (estão as frutas|ficam as frutas|está a fruta|fica a fruta|é que estão as frutas)? | ESTAR is for location.
+present | (Você tem|Vocês têm|Tem|Têm|Tens) ovos? | No word for "any".
+present | Não (tem|há) mais arroz. ;; (Acabou o arroz|O arroz acabou). ;; Já não há arroz. | Não ... mais = no more, any more.
+present | É (muito caro|caro demais|demasiado caro). ;; Está (muito caro|caro demais). | Demais goes after the adjective. Muito caro is what people usually say.
+present | Ela compra duas garrafas de água. | Two has a feminine: dois livros, duas garrafas.
+present | Eu (pago|vou pagar) (com cartão|no cartão|com o cartão). | No cartão or com cartão.
+present | Quantas maçãs (você quer|vocês querem|quer|queres|o senhor quer)? | Quantas agrees with maçãs, which is feminine.
+present | Eu (estou procurando|procuro|estou buscando) (o leite|leite). ;; Eu estou à procura (do|de) leite. | ESTAR + -ndo is the "-ing" form: estou procurando.
+present | (Aceita|Aceitam|Vocês aceitam|Você aceita) (cartão|cartões)? | Aceitar = to accept.
+present | Não (tem|há|resta|sobrou) (muito|mais muito) pão. ;; (Tem|Há|Resta) pouco pão. | Pouco = little, not much.
+present | (Pode me dar|Você pode me dar|Posso ter|Me dá|Pode dar-me|Eu posso ter|Você me dá|Posso pegar) (uma sacola|um saco), por favor? ;; (Pode me dar|Você pode me dar|Posso ter|Me dá|Pode dar-me|Eu posso ter|Você me dá|Posso pegar) (uma sacola|um saco)? ;; (Me vê|Tem) uma sacola? | Sacola is the shopping bag in Brazil, saco in Portugal.
+## Asking for directions | present
+- Com licença gets you past people; desculpe or por favor starts a question to a stranger.
+- FICAR = to be located, for places that do not move: onde fica o banco?
+- à direita = on the right, à esquerda = on the left, em frente = straight on.
+- Commands use the subjunctive form in polite speech: vire, siga, pegue.
+present | (Com licença|Desculpe|Por favor|Me desculpe|Desculpa), onde (fica|é|está) a estação? | Onde fica is the best way to ask where a place is.
+present | (É|Fica|Está) longe daqui? | De + aqui = daqui.
+imperative | (Vire|Vira|Dobre|Dobra|Virem) à direita. | From virar, to turn.
+imperative | (Siga em frente|Vá em frente|Siga reto|Vá reto|Segue em frente|Vai reto|Continue em frente|Segue reto|Vai em frente|Continue reto). | In Brazil people also say siga reto.
+present | (Tem|Há|Existe) (uma farmácia|alguma farmácia) (perto daqui|aqui perto|por aqui)? | Tem = is there, in Brazil. Há in Portugal and in writing.
+present | Eu (estou perdido|estou perdida|me perdi). | Perdido for a man, perdida for a woman.
+present | (São|Leva|Demora|Dá|Fica a) dez minutos (a pé|andando|caminhando). | A pé = on foot.
+present | (Obrigado|Obrigada), (você é|o senhor é|a senhora é|é|tu és|és) muito (gentil|simpático|simpática|amável). | Gentil = kind.
+imperative | (Pegue|Pega|Tome) a segunda (à esquerda|rua à esquerda). ;; (Vire|Vira|Entre) na segunda (à esquerda|rua à esquerda). | Rua (street) is understood.
+present | (É|Fica|Está) (em frente ao banco|em frente do banco|de frente para o banco). | Em frente a = opposite.
+present | (É|Fica|Está) na esquina. | Esquina = street corner. Canto = corner of a room.
+present | Como (eu chego|chego|se chega|faço para chegar|eu faço para chegar|eu vou|vou) (à praia|na praia|até a praia|até à praia|para a praia|pra praia)? | Chegar = to arrive, to get to.
+## Talking about yesterday | past
+- The preterite is for finished actions: eu falei, você falou, nós falamos, eles falaram.
+- -ER verbs: eu comi, você comeu, nós comemos, eles comeram.
+- Irregulars to learn first: eu fui (went), fiz (did), tive (had), vi (saw).
+- There is no perfect to worry about: eu comi = I ate and I have eaten.
+past | Ontem eu (comi|almocei|jantei) (em um restaurante|no restaurante). | Em + um can be written num: comi num restaurante.
+past | Eu (acordei|me levantei|levantei-me|levantei) cedo. | Acordar = to wake up, levantar = to get up. People often say acordei cedo.
+past | Nós (vimos|assistimos|assistimos a) um (bom filme|filme bom). ;; A gente (viu|assistiu|assistiu a) um (bom filme|filme bom). | Vimos is from ver, to see.
+past | Ela chegou (tarde|atrasada). | Atrasada = late for something. Tarde = late in the day.
+past | Eu trabalhei (muito|bastante). | Muito goes after the verb.
+past | Eu não fui (trabalhar|para o trabalho|ao trabalho|pro trabalho). | Fui is the past of both ir (to go) and ser (to be).
+past | O que (você fez|vocês fizeram|fez|fizeste|tu fizeste|é que fizeste) ontem? ;; Ontem, o que você fez? | Fez is from fazer: eu fiz, você fez.
+past | (Houve|Teve) (muitos problemas|um monte de problemas). ;; Tinha muitos problemas. | Houve is the past of há. Teve is what Brazilians say.
+past | Eu (cheguei em casa|cheguei a casa|voltei para casa) às (seis|seis horas|seis da tarde). | Às = a + as, for clock times.
+past | Eu jantei com (a Rebecca|Rebecca). | Jantar = to have dinner. The article before a name is optional.
+past | Eu (fui dormir|me deitei|deitei-me|fui para a cama|deitei|fui pra cama) tarde. | Fui dormir = I went to sleep.
+past | (Você dormiu|Dormiu|Vocês dormiram|Dormiste|Tu dormiste) bem? | A very common morning question.
+## Last weekend | past
+- Passado = last, after the noun: a semana passada, o mês passado.
+- Reflexive pronouns usually go before the verb in Brazil: eu me machuquei. In Portugal: magoei-me.
+- Há dois dias = two days ago. In Brazil you also hear faz dois dias.
+- No sábado = on Saturday, aos sábados = on Saturdays.
+past | (No fim de semana passado|No último fim de semana|Fim de semana passado) eu fui (à praia|para a praia|na praia|pra praia). ;; Eu fui (à praia|para a praia|na praia|pra praia) (no fim de semana passado|no último fim de semana). | Fim de semana = weekend.
+past | Nós (fomos velejar|velejamos|fomos navegar). ;; A gente foi velejar. | Velejar = to sail.
+past | Eu joguei (futebol|bola) com (alguns amigos|uns amigos|amigos|os meus amigos|meus amigos). | Jogar for sports and games. Tocar for music.
+past | Eu (machuquei a perna|machuquei minha perna|me machuquei na perna|magoei a perna|feri a perna). | Use a (the), not my, for parts of the body.
+past | (Meus amigos|Os meus amigos|Minhas amigas|As minhas amigas) vieram (me ver|me visitar|ver-me|visitar-me). | Vieram is from vir: eu vim, ele veio, eles vieram.
+past | Nós (nos divertimos muito|nos divertimos bastante|curtimos muito|divertimo-nos muito). ;; A gente (se divertiu muito|se divertiu bastante|curtiu muito). ;; Foi (ótimo|muito divertido). | A gente = we, very common, with the he/she form.
+past | Eu nadei (por uma hora|durante uma hora|uma hora). | Por or durante = for a length of time.
+past | (Foi|Isso foi) (há dois dias|dois dias atrás|faz dois dias|há dois dias atrás). ;; Faz dois dias. | Há or faz + time = ago.
+past | Nós ficamos em casa (no domingo|domingo). ;; A gente ficou em casa (no domingo|domingo). ;; (No domingo|Domingo) nós ficamos em casa. | Em casa = at home, with no article.
+past | Eu (ganhei|venci) o torneio de (padel|pádel). | Ganhar = to win, and to receive a present.
+past | (Você teve|Teve|Vocês tiveram|Tiveste|Você passou|Passou|Passaste) um bom fim de semana? ;; Como foi o fim de semana? | Teve is from ter.
+past | Nós vimos um (lindo pôr do sol|belo pôr do sol|pôr do sol lindo|pôr do sol bonito|pôr do sol maravilhoso|bonito pôr do sol). ;; A gente viu um (lindo pôr do sol|pôr do sol lindo). | Pôr do sol = sunset.
+## Childhood memories | imperfect
+- The imperfect is for habits and descriptions in the past: eu jogava, eu comia, eu morava.
+- Only four verbs are irregular: ser > era, ter > tinha, vir > vinha, pôr > punha.
+- Estava + -ndo = was doing: estava chovendo, it was raining.
+- Medo, fome, sede, sono are things you HAVE: tenho medo, tenho fome.
+imperfect | Quando eu era (pequeno|pequena|criança), eu jogava (futebol|bola). ;; Eu jogava (futebol|bola) quando eu era (pequeno|pequena|criança). | The imperfect alone means "used to".
+imperfect | Nós (morávamos|vivíamos) (perto do mar|perto da praia). ;; A gente morava perto do mar. | Perto de + o = perto do.
+imperfect | (Minha avó|A minha avó) cozinhava muito bem. | Avó = grandmother, avô = grandfather: only the accent changes.
+imperfect | (Todo verão|Todos os verões|Cada verão|Todo o verão) nós (íamos|viajávamos) (para a Espanha|à Espanha|para Espanha|a Espanha|pra Espanha). ;; (Todo verão|Todos os verões) a gente ia (para a Espanha|pra Espanha|à Espanha). ;; Nós íamos (para a Espanha|à Espanha) (todo verão|todos os verões). | Todo verão = every summer.
+imperfect | Eu não tinha medo (do escuro|da escuridão). | Ter medo de = to be afraid of.
+imperfect | Estava chovendo quando eu saí. ;; Chovia quando eu saí. ;; Quando eu saí, (estava chovendo|chovia). ;; Estava a chover quando eu saí. | The background is in the imperfect, the event in the preterite.
+imperfect | Eu estava (vendo|assistindo|assistindo a) (TV|televisão|à TV|à televisão|tevê) quando você (ligou|me ligou|telefonou). ;; Eu via (TV|televisão) quando você (ligou|me ligou). ;; Eu estava a ver (TV|televisão) quando (ligaste|me ligaste). | Ligar = to call, and to switch on.
+past | Eu aprendi espanhol (na escola|no colégio). | Na = em + a. | I learnt Spanish at school.
+past | Eu cresci na França. ;; Eu cresci em França. | Most countries take an article: a França, o Brasil.
+imperfect | (Meu avô|O meu avô) (nos contava|contava-nos|contava) (histórias|estórias). ;; (Meu avô|O meu avô) contava (histórias|estórias) (para nós|para a gente). | Contar = to tell, and to count.
+imperfect | Eu tinha (um cachorro|um cão|uma cachorra) quando eu era (criança|pequeno|pequena). ;; Quando eu era (criança|pequeno|pequena), eu tinha (um cachorro|um cão). | Cachorro in Brazil, cão in Portugal.
+imperfect | Nós (brincávamos|jogávamos) (lá fora|fora|na rua|do lado de fora) até (de noite|a noite|à noite|anoitecer|escurecer). ;; A gente brincava (lá fora|fora|na rua) até (de noite|a noite|à noite|anoitecer|escurecer). | Brincar = to play, for children. Jogar is for games with rules.
+## My plans | future
+- The everyday future is IR + infinitive: eu vou trabalhar = I am going to work.
+- The formal future adds -ei, -á, -emos, -ão to the infinitive: trabalharei. You mostly read it.
+- After QUANDO and SE, Portuguese uses the future subjunctive: quando eu chegar.
+- Semana que vem = next week, ano que vem = next year.
+near future | Amanhã eu (vou trabalhar|trabalho|trabalharei). | Vou + infinitive, with nothing in between.
+future | (No ano que vem|Ano que vem|No próximo ano|O ano que vem|Próximo ano) eu (vou aprender|aprenderei) (chinês|mandarim). ;; Eu (vou aprender|aprenderei) chinês (no ano que vem|ano que vem|no próximo ano). | Que vem = that is coming.
+future | Nós (vamos sair de férias|vamos tirar férias|sairemos de férias|vamos de férias|vamos viajar|iremos de férias|tiraremos férias|vamos entrar de férias) em agosto. ;; A gente vai (sair de férias|tirar férias|viajar|entrar de férias) em agosto. | Férias is always plural.
+future | Eu acho que vai (funcionar|dar certo). ;; Eu (penso|creio) que vai (funcionar|dar certo). ;; Eu acho que isso vai (funcionar|dar certo). | Dar certo = to work out well.
+future | Um dia eu (vou ser|serei) bilíngue. | Ser, because it is part of who you are.
+near future | Eu (vou me mudar|vou mudar de casa|vou mudar|vou mudar-me). | Mudar = to change, mudar-se = to move house.
+near future | Eu vou (fazer|criar|desenvolver) um (novo aplicativo|aplicativo novo|novo app|app novo). ;; Eu vou (fazer|criar) uma (nova aplicação|aplicação nova|nova app). | Aplicativo or app in Brazil.
+near future | Vai chover. | It takes no subject in Portuguese.
+future | O que (você vai fazer|vocês vão fazer|vai fazer|você fará|vais fazer|farás) (no Natal|no natal)? | No Natal = at Christmas.
+future | Eu (vou te ligar|te ligo|vou ligar para você|ligo para você|ligarei para você|te ligarei|vou ligar para ti|vou ligar-te|ligo-te|vou telefonar para você) quando eu (chegar|chegue). ;; Quando eu chegar, eu (te ligo|vou te ligar|ligo para você|vou ligar para você). | Chegar here is the future subjunctive: when I (will) arrive.
+future | Nós (vamos abrir|abriremos) um restaurante em março. ;; A gente vai abrir um restaurante em março. | Months take no capital letter.
+present | Eu não tenho nada (planejado|marcado|planeado|programado|previsto|combinado) (amanhã|para amanhã). ;; Amanhã eu não tenho nada (planejado|marcado|programado). ;; Eu não tenho (planos|nenhum plano) para amanhã. | Não ... nada: the double negative is correct.
+## Planning a trip | mixed
+- Reservar um quarto, um hotel, uma mesa = to book.
+- POR = per, through; PARA = to, for: cem euros por noite, um voo para Lisboa.
+- Ordinals agree: o primeiro dia, a primeira vez.
+- Comigo = with me, contigo = with you, com você, com a gente = with us.
+future | Eu (vou reservar|reservarei|reservo) um hotel (hoje à noite|esta noite|essa noite|hoje de noite). ;; (Hoje à noite|Esta noite) eu (vou reservar|reservarei) um hotel. | Hoje à noite = tonight.
+future | Nós (vamos pegar|vamos apanhar|pegaremos|vamos tomar|apanharemos|tomaremos) (o trem|o comboio) das (oito|oito horas). ;; A gente vai pegar o trem das (oito|oito horas). | Trem in Brazil, comboio in Portugal.
+future | (Você vem|Você vai vir|Você virá|Vem|Vens|Você vai|Tu vens|Vocês vêm|Virás) (comigo|com a gente comigo)? | Comigo is one word.
+future | Nós (vamos visitar|visitaremos) o museu amanhã. ;; A gente vai visitar o museu amanhã. | Visitar takes no preposition.
+present | Quanto (custa|é|fica|está) (o seu quarto|seu quarto|o quarto|a diária|o quarto de vocês|o teu quarto) por noite? | Quarto = bedroom or hotel room.
+present | (É|Esta é|Essa é) (a minha|minha) terceira (viagem a Londres|viagem para Londres|vez em Londres). | Viagem is feminine, like all words in -agem.
+present | No primeiro dia, eu quero (visitar|conhecer|ver) (o centro|o centro da cidade). ;; Eu quero (visitar|conhecer) (o centro|o centro da cidade) no primeiro dia. | Conhecer is the natural verb for visiting a place the first time.
+near future | (Vai ser|Será|Essa vai ser|Esta vai ser) uma (ótima viagem|viagem ótima|grande viagem|viagem incrível|bela viagem|viagem maravilhosa). | Ótimo = great, excellent.
+present | Eu prefiro (o assento na janela|o assento da janela|a janela|o lugar na janela|o lugar à janela|um assento na janela). | Prefiro: e becomes i in the eu form.
+present | Quanto tempo (dura|demora|leva) (a viagem|o trajeto|o percurso)? | Durar = to last, demorar = to take time.
+present | Nós (estamos procurando|procuramos|estamos buscando|estamos à procura de) um hotel perto da praia. ;; A gente está procurando um hotel perto da praia. | Perto da = perto de + a.
+past | Eu nunca (fui ao Japão|estive no Japão|fui para o Japão|fui pro Japão). | Nunca + preterite = have never.
+## At the restaurant | mixed
+- Eu queria... or para mim... to order. A conta to pay.
+- GOSTAR always takes DE: eu gosto de peixe.
+- Ser = what it is; estar = how it tastes today: a sopa está ótima.
+- Bem passado = well done, ao ponto = medium, mal passado = rare.
+phrase | (Uma mesa|Mesa) para (dois|duas pessoas|duas), por favor. | Dois for men or a mixed pair, duas for two women.
+present | O que (você recomenda|recomenda|vocês recomendam|me recomenda|você me recomenda|o senhor recomenda|recomendas|você sugere|você aconselha)? | O que = what.
+near future | Eu vou querer (o peixe|peixe). ;; Eu (quero|vou comer|vou pedir|fico com) (o peixe|peixe). ;; Para mim, o peixe. | Peixe is the fish both in the sea and on the plate.
+phrase | (Não muito|Pouco|Não tão) (apimentado|picante), por favor. ;; Sem muita pimenta, por favor. | From pimenta, chilli.
+past | (Estava|Foi|Era) (delicioso|uma delícia|muito gostoso|delicioso mesmo|muito bom|gostoso|deliciosa|muito gostosa). | Estava, because it is about this meal.
+past | Eu (provei|experimentei|comi) (os caracóis|os escargots|caracóis|escargot), mas (não gostei|não gostei deles|eu não gostei). | Não gostei is enough: "them" can be left out.
+conditional | (Pode nos trazer|Você pode nos trazer|Poderia nos trazer|A gente pode ter|Podemos ter|Poderíamos ter|Você poderia nos trazer|Pode trazer|Podia trazer-nos|A gente poderia ter|Poderia trazer) (água|um pouco de água|uma água)? ;; (Pode nos trazer|Poderia nos trazer|Pode trazer) (água|um pouco de água|uma água), por favor? | Poderia is more polite than pode.
+present | (Podemos|A gente pode|Dá para|Nós podemos) (pagar separado|pagar separadamente|dividir a conta|pagar separados)? | Dá para...? = is it possible to...?
+present | (O cheiro está bom|Está cheirando bem|Cheira bem|Que cheiro bom|O cheiro é bom|Tem um cheiro bom|Está com um cheiro bom|Que cheirinho bom|Isso cheira bem|Tem cheiro bom)! | Cheiro = smell.
+present | Eu (sou alérgico|sou alérgica|tenho alergia) a (nozes|castanhas|frutos secos|frutas secas|oleaginosas). ;; Eu (sou alérgico|sou alérgica) às nozes. | Alérgico a.
+past | Nós (reservamos|temos|fizemos reserva de) uma mesa (para as oito|para as oito horas|às oito|para às oito). ;; A gente reservou uma mesa (para as oito|para as oito horas). ;; Nós (temos uma reserva|reservamos) para as oito. | Para as oito = for eight o'clock.
+conditional | (Poderia|Você poderia|Pode|Você pode|Podia) (nos trazer|trazer|trazer-nos) a conta? ;; (Poderia|Você poderia|Pode|Você pode|Podia) (nos trazer|trazer|trazer-nos) a conta, por favor? | Nos = us, before the verb.
+## At the doctor's | present
+- Estou com + noun = I have, for passing states: estou com febre, estou com fome.
+- Doer = to hurt; the part of the body is the subject: meu joelho dói.
+- Machucar-se = to hurt yourself (magoar-se in Portugal).
+- Melhoras! = get well soon.
+present | Eu (estou com|tenho|estou tendo) dor de cabeça desde ontem. ;; (Minha cabeça dói|A cabeça me dói) desde ontem. | Present tense: it still hurts.
+past | Eu (fiquei doente|adoeci) (na semana passada|semana passada|a semana passada). ;; (Na semana passada|Semana passada) eu fiquei doente. | Ficar = to become.
+conditional | (Você deveria|Você devia|Devias|Deverias|Tu devias|Deveria|Você deve|O senhor deveria) (descansar|repousar). | Deveria or devia = should.
+present | Eu (estou com|tenho) febre. | Estou com is the natural choice in Brazil.
+past | Eu caí e (machuquei o joelho|me machuquei no joelho|machuquei meu joelho|magoei o joelho|machuquei o meu joelho). | Caí is from cair.
+imperative | (Tome|Toma) (este|esse|o) (remédio|medicamento) duas vezes (por dia|ao dia). | Remédio = medicine. Tomar for medicine and drinks.
+present | (Você está|Está|Estás|Tu estás|Você se sente|Sente-se|Você está se sentindo|Está se sentindo|Sentes-te) melhor? | Melhor = better, no "mais".
+present | Eu espero (melhorar logo|ficar bom logo|ficar boa logo|melhorar em breve|me recuperar logo|sarar logo|ficar melhor logo|recuperar-me logo). | Espero + infinitive when the subject is the same.
+present | (Minhas costas doem|As minhas costas doem|Estou com dor nas costas|Eu estou com dor nas costas|Eu tenho dor nas costas|Me doem as costas|Doem-me as costas|Minhas costas estão doendo|As minhas costas estão doendo). | Costas is always plural.
+past | Eu quebrei (o braço|meu braço|o meu braço). ;; Eu parti o braço. | Quebrar in Brazil, partir in Portugal.
+present | (Onde dói|Onde está doendo|Onde é que dói|Onde lhe dói|Onde te dói|Dói onde|Onde você sente dor)? | Dói is from doer.
+past | Ele (pegou um resfriado|se resfriou|ficou resfriado|pegou resfriado|pegou uma gripe|apanhou uma constipação|constipou-se|resfriou-se|se gripou). | Resfriado = a cold. In Portugal constipação.
+## On the phone and deliveries | present
+- Alô? = hello, on the phone (estou? in Portugal).
+- Ligar para = to call someone: vou ligar para você, or eu te ligo.
+- Já = already, ainda não = not yet.
+- ESTAR + -ndo = right now: estou dirigindo. In Portugal: estou a conduzir.
+present | Eu (estou ligando|ligo|telefono|estou telefonando) (sobre|por causa da|para falar da|a respeito da) (a consulta|consulta|o compromisso|a marcação|a reunião) de amanhã. ;; Eu estou ligando (por causa do|a respeito do) compromisso de amanhã. ;; Eu estou ligando para falar (da consulta|do compromisso|da reunião) de amanhã. | Consulta = medical appointment. Compromisso = any appointment.
+present | Eu estou (dirigindo|conduzindo|a conduzir). | Dirigir in Brazil, conduzir in Portugal.
+present | O (entregador|estafeta|motorista) está perdido. ;; O entregador se perdeu. | From entregar, to deliver.
+past | (O pacote|A encomenda) ainda não chegou. ;; Ainda não chegou (o pacote|a encomenda). | Ainda não = not yet.
+past | Eu escrevi (o endereço errado|errado o endereço|mal o endereço|a morada errada|o endereço incorretamente|o endereço incorreto). | Endereço in Brazil, morada in Portugal.
+present | Eu (estou te enviando|estou te mandando|te envio|te mando|estou enviando|vou te mandar|vou te enviar|estou mandando|envio-te|mando-te) (minha localização|a minha localização) (no|pelo|por) WhatsApp. | Mandar = to send, more casual than enviar.
+past | Eu já cheguei. | Já = already, before the verb.
+conditional | (Poderia|Você poderia|Pode|Você pode|Podia) falar mais (devagar|lentamente)? ;; (Poderia|Você poderia|Pode) falar mais devagar, por favor? | Devagar = slowly.
+present | (Quem fala|Quem está falando|Quem é|Quem está ligando|Quem é que fala|Quem fala, por favor|De onde fala)? | Literally "who is speaking?".
+future | Eu (te ligo de volta|ligo de volta|te ligo|vou te ligar de volta|retorno|ligo para você|ligo-te|retorno a ligação|te retorno|ligarei de volta) (em|daqui a|dentro de) dez minutos. ;; (Em|Daqui a) dez minutos eu te ligo. | Daqui a = from now.
+present | (Você pode|Pode|Poderia|Você poderia|Podes) deixar (o pacote|a encomenda) com (o vizinho|a vizinha|o meu vizinho|meu vizinho)? | Deixar = to leave something.
+present | Eu não (estou te ouvindo|consigo te ouvir|te ouço|estou ouvindo você|consigo ouvir você|te escuto|estou ouvindo|estou te escutando|consigo ouvi-lo) (muito bem|bem|direito). | Direito = properly.
+## Giving your opinion | present
+- ACHAR = to think, to have an opinion: eu acho que sim, eu acho que não.
+- TER RAZÃO = to be right, literally "to have reason".
+- ISSO is that thing or idea; ESTE and ESSE point at a noun.
+- Melhor = better, pior = worse, maior = bigger, menor = smaller.
+present | Eu (acho|penso|creio|acredito) que (você tem razão|você está certo|você está certa|tens razão|tem razão|tu tens razão|vocês têm razão). | Ter razão = to be right.
+present | (Na minha opinião|Em minha opinião|A meu ver|Para mim), é uma (boa ideia|ideia boa). ;; É uma boa ideia, na minha opinião. | Na = em + a.
+present | Eu não concordo (com você|contigo|com vocês). ;; Eu não estou de acordo (com você|contigo). ;; Eu discordo de você. | Concordar com = to agree with.
+present | (Depende|Isso depende) da situação. | Depender de.
+present | (Este|Esse) é melhor (do que|que) (aquele|esse). | Este = near me, aquele = over there. Do que = than.
+present | É um pouco caro. ;; (É|Está) (um pouco|meio|um pouquinho) (caro|cara). | Um pouco = a bit.
+present | Usar (o Claude|Claude) parece difícil, mas é (muito fácil|bem fácil|facílimo). | The infinitive works as a noun: usar = using.
+present | Eu prefiro (ficar em casa|estar em casa|ficar na minha casa). | Ficar = to stay.
+present | (Concordo|Eu concordo) (totalmente|plenamente|completamente|inteiramente). ;; Eu (estou totalmente de acordo|concordo com tudo|estou de acordo totalmente). ;; Eu totalmente concordo. | Or simply: concordo!
+present | (Tanto faz|Para mim tanto faz|Tanto faz para mim|Não me importo|Eu não me importo|Por mim, tanto faz|Para mim é igual|É-me igual). | Tanto faz = it makes no difference.
+present | (Do meu ponto de vista|No meu ponto de vista|A meu ver), é (arriscado demais|muito arriscado|demasiado arriscado). | Demais after the adjective = too.
+present | (Você que sabe|Você quem sabe|Você decide|É você quem decide|A decisão é sua|Tu é que sabes|É com você|Cabe a você|Depende de você|Você é que sabe|É você que sabe). | Literally "you are the one who knows".
+## Making plans together | mixed
+- Vamos + infinitive = let's: vamos comer, vamos sair.
+- Que tal...? = how about...? Que tal um café?
+- SE + future subjunctive for real possibilities: se eu tiver tempo.
+- Combinado! = it's a deal, agreed.
+future | Se eu (tiver tempo|tenho tempo), eu (vou te ver|vou te visitar|venho te ver|vou ver você|vou visitar você|irei te ver|vou ver-te|passo para te ver|virei te ver). ;; Eu vou te ver se eu tiver tempo. | Tiver is the future subjunctive of ter.
+conditional | (A gente poderia|Nós poderíamos|A gente podia|Nós podíamos|A gente pode) (se encontrar|se ver|nos encontrar|nos ver|encontrar-nos|sair) (neste fim de semana|este fim de semana|nesse fim de semana|no fim de semana|esse fim de semana). | Se encontrar = to meet up.
+present | Antes de jantar, eu nado no mar. ;; Eu nado no mar antes (de jantar|do jantar). ;; Antes do jantar, eu nado no mar. | Antes de + infinitive.
+imperative | (Depois do trabalho|Após o trabalho), vamos (beber alguma coisa|tomar alguma coisa|tomar um drinque|beber algo|sair para beber|tomar um drink|tomar algo|beber um copo|tomar uma). ;; Vamos (beber alguma coisa|tomar alguma coisa|beber algo) depois do trabalho. | Tomar alguma coisa = to have a drink.
+conditional | Eu (gostaria de|queria|adoraria|gostava de) aprender a cozinhar. | Aprender a + infinitive.
+present | (Faz|Há) (muito tempo|tempo|bastante tempo) que (a gente não se vê|nós não nos vemos|não nos vemos). ;; (A gente não se vê|Nós não nos vemos|Não nos vemos) (há|faz) (muito tempo|tempo|bastante tempo). ;; Quanto tempo que a gente não se vê. | Present tense. Friends just say: quanto tempo!
+present | Eu (estou ansioso|estou ansiosa) (para te ver de novo|para ver você de novo|por te ver de novo|para te rever|para te ver novamente|para ver-te de novo). ;; Eu não vejo a hora de (te ver|te rever|te ver de novo|ver você de novo). ;; Eu mal posso esperar para te ver de novo. | De novo = again.
+present | (Que tal|E se a gente|Que tal a gente) (ir à praia|ir para a praia|ir na praia|ir pra praia|uma praia|fosse à praia|irmos à praia|fosse para a praia)? ;; Vamos à praia? | Que tal + infinitive.
+present | (A que horas|Que horas) (a gente se encontra|nos encontramos|vamos nos encontrar|nós nos encontramos|a gente vai se encontrar)? | A que horas = at what time.
+present | (Sábado está bom|Sábado dá|Sábado é bom|No sábado está bom|Sábado funciona|Pode ser sábado|Pode ser no sábado|Sábado pode ser|Sábado fica bom|Sábado serve) (para você|para ti|pra você)? ;; (Sábado está bom|Pode ser sábado|Pode ser no sábado|Sábado dá|Sábado pode ser|Você pode sábado|Você pode no sábado)? | Pode ser = that could work.
+future | Eu (vou te buscar|te busco|passo para te buscar|vou buscar você|te pego|busco você|passo para te pegar|vou te pegar|vou buscar-te|pego você|passarei para te buscar) às sete. ;; Eu (vou te buscar|te pego|te busco|vou buscar você) às sete horas. | Buscar = to fetch. Te pego is casual.
+present | (Mal posso esperar|Não vejo a hora|Eu mal posso esperar|Eu não vejo a hora|Mal vejo a hora|Eu mal vejo a hora)! | Literally "I can hardly wait".
+## Dealing with the unexpected | past
+- PERDER = to lose, and to miss a train or a class.
+- Object pronouns: spoken Brazilian often drops them or uses ele/ela. Written: o, a.
+- Alguém = someone, ninguém = no one, algo = something, nada = nothing.
+- Que azar! = what bad luck. Ainda bem! = thank goodness.
+past | Eu perdi (o meu celular|meu celular|meu telefone|o meu telefone|o celular|o telefone|o telemóvel|o meu telemóvel) no (metrô|metro). | Celular in Brazil, telemóvel in Portugal.
+past | Alguém (o encontrou|encontrou|encontrou ele|achou|o achou|encontrou-o|achou ele)? ;; Alguém encontrou o (celular|telefone)? | In speech the "it" is often left out.
+present | Eu não sei o que fazer. | Sei is from saber.
+present | Eu (tenho que|tenho de|preciso|devo) comprar (um novo|outro|um outro). | Ter que + infinitive = to have to.
+past | Eu (encontrei|achei) (as minhas chaves|minhas chaves|as chaves)! | Achar = to find, and to think.
+present | (Felizmente|Por sorte|Ainda bem), (está tudo bem|tudo está bem|está tudo certo|tudo está certo) agora. ;; (Felizmente|Por sorte), agora (está tudo bem|tudo está bem|está tudo certo). ;; Ainda bem que está tudo bem agora. | Tudo = everything, takes the singular.
+present | O (wifi|Wi-Fi) não (está funcionando|funciona|está a funcionar|está pegando). | Funcionar = to work, for things. Trabalhar for people.
+phrase | (Sem problema|Sem problemas|Não tem problema|Não há problema|Tudo bem|Nenhum problema). | Also: imagina! = don't mention it.
+past | A polícia (me deu uma multa|me multou|deu-me uma multa|me aplicou uma multa|multou-me|me passou uma multa). | Multa = fine.
+past | Eu esqueci (minha carteira de motorista|a minha carteira de motorista|a carteira de motorista|minha habilitação|a carta de condução|minha carteira|a habilitação|a minha carta de condução|minha CNH). ;; Eu me esqueci da (minha carteira de motorista|carteira de motorista). | Carteira de motorista in Brazil, carta de condução in Portugal.
+past | (Meu carro|O meu carro) (quebrou|avariou|deu defeito|enguiçou|pifou|avariou-se). | Quebrar = to break, and to break down.
+present | (Você pode|Pode|Poderia|Podes|Você poderia|Vocês podem|O senhor pode) (me ajudar|ajudar-me)? | Me before the verb in Brazil.
+## At the market, haggling | present
+- Prices: três e cinquenta = 3.50.
+- Hundreds agree and join with E: duzentos e cinquenta, duzentas pessoas.
+- Dar um desconto = to give a discount.
+- Barato = cheap, caro = expensive.
+present | Quanto (custam|são|estão|é que custam) os tomates? ;; Quanto (é|está|custa) o tomate? | Custam, plural, because of os tomates.
+present | (É|Está) (muito caro|caro demais|demasiado caro) para mim. | Para mim, never para eu before a full stop.
+present | (Você pode|Pode|Poderia|Você poderia|Podes|Consegue) (me dar|me fazer|dar-me|dar|fazer|fazer-me) (um desconto|desconto)? ;; Tem desconto? | Friendly version: faz um desconto?
+near future | Eu vou (levar|querer|comprar|pegar) um quilo. ;; Eu (quero|levo) um quilo. ;; Eu vou levar um quilo (deles|disso). | Levar = to take away. | I will take a kilo.
+present | (São|Dá|Fica|Ficam|Deu|Isso dá|Fica em|É) oitenta e cinco euros. | Numbers join with e: oitenta e cinco.
+imperative | (Fique com o troco|Pode ficar com o troco|Fica com o troco|Guarde o troco|O troco é seu). | Troco = change.
+present | (Tem|Há|Existe|Vocês têm) (alguma promoção|uma promoção|promoção|alguma oferta|uma oferta especial|alguma oferta especial|uma oferta)? ;; Está em promoção? | Promoção = special offer.
+past | Eu já gastei duzentos e cinquenta euros. | Gastar = to spend money.
+present | (Custa os olhos da cara|Custa um olho da cara|Isso custa os olhos da cara|Custa uma fortuna|É os olhos da cara|Isso custa uma fortuna). | Literally "it costs the eyes of the face".
+present | (É|Isso é|Está) (uma pechincha|um bom negócio|um achado|uma pechincha mesmo). | Pechincha = bargain.
+present | (Eu posso|Posso) (experimentar|provar|experimentá-lo|prová-lo)? ;; Dá para experimentar? | Experimentar = to try on, to try out.
+present | (Você tem|Vocês têm|Tem|Têm) (em um tamanho maior|um tamanho maior|um maior|maior|um número maior|tamanho maior|esse em tamanho maior|isso em um tamanho maior)? | Maior = bigger.
+## Renting a flat | present
+- Alugar = to rent. Aluguel in Brazil, aluguer or renda in Portugal.
+- O primeiro andar = the first floor, o térreo = the ground floor.
+- Incluído agrees: as contas estão incluídas.
+- Se mudar = to move house: eu me mudei em maio.
+present | Eu (estou procurando|procuro|estou buscando|estou à procura de) um apartamento para (alugar|arrendar). | Para + infinitive = in order to.
+present | Quanto (é|custa|fica|está) (o aluguel|a renda|o aluguer) (por mês|ao mês|mensal)? | Aluguel is Brazilian.
+present | (As contas estão|As despesas estão|O condomínio está|As contas são|As contas já estão) (incluídas|inclusas|incluído|incluídos)? ;; (Está|Estão) (tudo incluído|incluídas as contas|incluídas as despesas)? | Conta = bill.
+conditional | Eu (gostaria de|queria) (vê-lo|ver|visitar|visitá-lo|ver ele) amanhã. ;; Eu (gostaria de|queria) (ver|visitar) o apartamento amanhã. | After an infinitive, o becomes -lo: ver + o = vê-lo.
+present | Quando (eu posso|posso|é que posso) (me mudar|entrar|mudar|mudar-me)? ;; (A partir de quando|Quando) eu posso me mudar? | Me goes between the two verbs.
+present | Eu (divido|compartilho|partilho) (um apartamento|apartamento|o apartamento|um apê). ;; Eu moro em (um apartamento compartilhado|república). | Dividir = to share, to split.
+present | Eu (moro|vivo) no primeiro andar. | No = em + o.
+past | Os (inquilinos anteriores|antigos inquilinos|inquilinos antigos) (não pagaram|ficaram sem pagar) (por dois anos|durante dois anos|dois anos|o aluguel por dois anos). ;; Os inquilinos anteriores não pagaram o aluguel durante dois anos. | Anterior = previous.
+present | O (ar-condicionado|ar condicionado) está (quebrado|com defeito|estragado|avariado). ;; O (ar-condicionado|ar condicionado) quebrou. | Estar for a condition.
+present | (Tem|Há|Existe) (um vazamento|uma fuga de água|uma infiltração|uma fuga|vazamento) no banheiro. ;; Há uma fuga (de água|) na casa de banho. ;; O banheiro está com vazamento. | Banheiro in Brazil, casa de banho in Portugal.
+present | O bairro é (tranquilo|calmo|sossegado|silencioso). | Bairro = neighbourhood.
+past | Eu (me mudei|mudei de casa|mudei|mudei-me) (há três meses|faz três meses|três meses atrás). ;; (Faz|Há) três meses que eu me mudei. | Há três meses = three months ago.
+## Expressing emotions | present
+- ESTAR for moods: estou feliz, estou triste. SER for character: ele é feliz.
+- FICAR = to become: fiquei triste, fiquei com medo.
+- SAUDADE is missing someone: estou com saudade de você.
+- Many feelings are nouns with estar com: medo, raiva, vergonha, saudade.
+present | Eu (estou|fico) (muito feliz|muito contente|bem feliz) (em te ver|de te ver|em ver você|por te ver|de ver você|em ver-te|por ver você). | Feliz em + infinitive.
+past | (Isso me deixou|Me deixou|Isso deixou-me|Aquilo me deixou|Deixou-me) triste. ;; (Eu fiquei|Fiquei) triste (com isso|). | Deixar + adjective = to make someone feel.
+present | Eu (tenho|estou com) medo de (errar|cometer um erro|me enganar|me equivocar|fazer um erro|cometer erros). | Errar = to make a mistake.
+present | Eu estou (cansado|cansada) hoje. ;; Hoje eu estou (cansado|cansada). | Casual: tô cansado.
+imperative | (Não se preocupe|Não te preocupes|Não se preocupa|Fique tranquilo|Fica tranquilo|Não se preocupem), (vai dar tudo certo|tudo vai ficar bem|vai ficar tudo bem|tudo vai dar certo|tudo ficará bem|vai correr tudo bem|tudo vai correr bem). | Vai dar tudo certo is what everyone says.
+present | Eu (estou entediado|estou entediada|estou com tédio|me aborreço|estou aborrecido|estou aborrecida). ;; Que tédio. | Tédio = boredom. Aborrecido also means annoyed.
+present | Ele está (de mau humor|mal-humorado|mal humorado|com mau humor). | Mau = bad (adjective), mal = badly.
+past | Eu (fiquei|estava|estive) com (muito medo|bastante medo). ;; Eu (tive|senti) (muito medo|bastante medo). ;; Eu fiquei (muito assustado|muito assustada|apavorado|apavorada). | Fiquei com medo = I got scared.
+present | Eu (estou com|sinto|tenho) (saudade|saudades) (de você|suas|tuas|de ti). ;; Eu sinto (a sua|sua|a tua|tua) falta. ;; Tenho saudades tuas. | Saudade is the famous untranslatable word.
+present | Eu estou (exausto|exausta|morto de cansaço|morta de cansaço|acabado|acabada|esgotado|esgotada|muito cansado|muito cansada). | Acabado = done in, casual.
+past | (Você me assustou|Você me deu um susto|Me assustaste|Assustaste-me|Que susto você me deu|Tu me assustaste|Me assustou)! | Susto = fright. Que susto!
+present | Eu (estou orgulhoso|estou orgulhosa|tenho orgulho|sinto orgulho|sou orgulhoso) (de você|de ti). | Ter orgulho de = to be proud of.
+## Telling a story | past
+- Imperfect for the scene, preterite for the event: eu andava na rua quando vi...
+- Aí = then, so, the glue of spoken stories in Brazil: aí ele falou...
+- De repente = suddenly, no começo = at first, no fim = in the end.
+- Rir (to laugh): eu ri, ele riu, nós rimos.
+past | (Outro dia|No outro dia), (aconteceu uma coisa engraçada comigo|me aconteceu uma coisa engraçada|aconteceu algo engraçado comigo|uma coisa engraçada me aconteceu|algo engraçado aconteceu comigo|me aconteceu algo engraçado|uma coisa engraçada aconteceu comigo|aconteceu-me uma coisa engraçada). | Acontecer com = to happen to.
+imperfect | Eu (estava andando|andava|estava caminhando|caminhava|ia andando|ia) (na rua|pela rua) quando (o vi|vi ele|eu vi ele|eu o vi|vi-o). | Written: o vi. Spoken: vi ele.
+past | (No começo|No início|A princípio|De início|Primeiro), eu não (entendi|compreendi|percebi). | Começo = beginning.
+past | (Depois|Aí|Então|Em seguida) (nós rimos muito|a gente riu muito|rimos muito|nós rimos bastante|a gente riu bastante). ;; (Nós rimos|A gente riu) muito depois. | Rir takes no reflexive.
+future | Eu nunca (vou esquecer|vou me esquecer disso|vou esquecer isso|esquecerei|vou esquecer disso|o esquecerei|mais vou esquecer). ;; Eu (não vou esquecer|jamais esquecerei|jamais vou esquecer) (nunca|isso|). | Nunca before the verb needs no não.
+imperfect | (Enquanto|Quando) eu (estava jogando|jogava|estava brincando|brincava|estava a jogar), eu caí. ;; Eu caí enquanto (jogava|eu jogava|estava jogando|eu estava jogando|brincava). | Enquanto = while.
+past | (Vieram muitos peixes|Muitos peixes vieram|Apareceram muitos peixes|Um monte de peixes veio|Vieram um monte de peixes|Veio um monte de peixe|Vários peixes vieram) e eu (fiquei com medo|me assustei|levei um susto|assustei-me|tive medo|fiquei assustado|fiquei assustada). | Levar um susto = to get a fright.
+past | (No fim|No final|Afinal), (deu tudo certo|tudo deu certo|tudo correu bem|correu tudo bem|foi tudo bem|tudo foi bem|tudo acabou bem). | Dar certo = to turn out well.
+imperfect | Eu estava (em um barco|no barco) e, de repente, (eu vi|vi) golfinhos. ;; Eu estava (em um barco|no barco) e (eu vi|vi) golfinhos de repente. | De repente = suddenly.
+near future | (Você não vai|Não vai|Não vais|Vocês não vão|Tu não vais) (acreditar|acreditar em mim|me acreditar). | Acreditar em = to believe.
+past | Ele (descobriu|soube|ficou sabendo) que (era falso|era mentira|isso era falso|aquilo era falso). | Descobrir = to find out, to discover.
+past | Nós (caímos na gargalhada|começamos a rir|caímos na risada|desatamos a rir|morremos de rir|rebentamos a rir). ;; A gente (caiu na gargalhada|começou a rir|caiu na risada|morreu de rir). | Literally "we fell into laughter".
+## Giving advice | mixed
+- Deveria or devia + infinitive = should.
+- No seu lugar = in your place, if I were you.
+- É melhor + infinitive = it is better to, you had better.
+- Negative commands: não beba, não se preocupe.
+conditional | (Você deveria|Você devia|Devias|Deveria|Você deve|Deverias|Tu devias) descansar um pouco. | Um pouco = a bit.
+conditional | (Se eu fosse você|No seu lugar|Se eu fosse tu|No teu lugar), eu (ligaria para ele|ligava para ele|o chamaria|telefonaria para ele|ligaria pra ele|ligava-lhe|chamaria ele). ;; Eu ligaria para ele se eu fosse você. | Fosse is the imperfect subjunctive of ser.
+present | É melhor (sair|ir embora|partir|ir) cedo. | Sair = to leave, to go out.
+conditional | (Você poderia|Você podia|Poderia|Podias|Você pode|Poderias) (tentar|experimentar) (outra coisa|algo diferente|uma outra coisa|alguma outra coisa). | Outro, outra: never um before it in careful writing.
+imperative | Não (beba|bebe|bebas|bebam) (demais|muito|demasiado). | Demais after a verb = too much.
+present | (Você tem que|Tem que|É preciso|É necessário|Tem de|Você precisa|Você deve|Precisa|Tens de|A gente tem que) beber muita água. | Tem que works for "you" in general.
+present | Eu (te aconselho|aconselho você|aconselho-te|aconselho) a (falar|conversar) com ela (sobre isso|a respeito disso|disso). | Aconselhar alguém a.
+imperative | (Se agasalhe|Se agasalha|Agasalhe-se|Agasalha-te|Se agasalhe bem|Se cubra|Agasalhe-se bem|Se agasalha bem|Agasalha-te bem|Se cubra bem), (está frio|está fazendo frio|faz frio). | Agasalho = warm clothes.
+conditional | É melhor (você ir embora|você ir|você sair|ir embora|ires embora|você partir|tu ires embora) agora. ;; É melhor agora você ir. | É melhor + you + infinitive.
+present | Por que (você não liga|não liga|você não telefona|não ligas) para ele? ;; (Por que você não liga pra ele|Porque não lhe ligas|Por que não o chama)? | Por que in two words for a question.
+present | (Você pode me dar|Pode me dar|Podes me dar|Podes dar-me|Me dá|Você me dá|Você poderia me dar|Pode dar-me) uma (mão|mãozinha|ajuda)? ;; Você pode me ajudar? | Same image as in English: uma mão.
+imperative | (Não tenha pressa|Leve o tempo que precisar|Sem pressa|Vá com calma|Não tenhas pressa|Fique à vontade|Tome o seu tempo|Leve o seu tempo|Demore o tempo que precisar|Vai com calma|Não tem pressa). | Literally "do not have haste".
+## At the airport | present
+- VOO = flight, portão = gate, bagagem = luggage, mala = suitcase.
+- Despachar a mala = to check in a bag; bagagem de mão = hand luggage.
+- Pegar or perder o voo = to catch or to miss the flight.
+- Fazer escala = to have a stopover.
+present | (A que horas|Que horas) (sai|parte|é) (o meu voo|meu voo)? ;; (A que horas|Que horas) (o meu voo|meu voo) (sai|parte)? | Sai is from sair.
+past | Eu perdi (a minha conexão|minha conexão|a conexão|a minha ligação|a ligação|o voo de conexão). | Perder = to miss.
+present | Onde (fica|é|está) (o portão de embarque|a porta de embarque|o portão)? | Portão in Brazil, porta in Portugal.
+past | (Minha mala|A minha mala) (não chegou|ainda não chegou). | Mala = suitcase.
+phrase | (Aqui está|Aqui estão|Eis|Está aqui|Aqui tem) (o meu passaporte|meu passaporte). | Aqui está = here is.
+present | Eu (preciso|tenho que|tenho de|quero) (despachar|registrar) (uma mala|uma bagagem|a mala|a bagagem|uma bolsa|minha mala). | Precisar + verb takes no de.
+present | O voo está (atrasado uma hora|uma hora atrasado|com uma hora de atraso|atrasado em uma hora|com atraso de uma hora). ;; O voo (tem|está com) uma hora de atraso. ;; O voo atrasou uma hora. | Atraso = delay.
+past | (O meu voo|Meu voo) foi cancelado. | Foi + participle = the passive.
+present | (O senhor tem|Você tem|Tem|A senhora tem|Tens) (algo a declarar|alguma coisa a declarar|algo para declarar|alguma coisa para declarar)? | O senhor, a senhora = formal you.
+present | Eu (só estou viajando|estou viajando só|estou viajando apenas|viajo só|viajo apenas|só viajo|estou viajando somente|estou só viajando|estou apenas viajando) com (bagagem de mão|mala de mão|a bagagem de mão). | Só = only.
+present | O embarque (começa|inicia|vai começar|se inicia) (em|daqui a|dentro de) vinte minutos. | Embarque = boarding.
+present | Onde (eu pego|pego|eu retiro|retiro|eu busco|recolho|levanto|eu recolho|posso pegar|eu posso pegar|busco) (a minha mala|minha mala|a mala)? | Pegar = to pick up, to get.
+## Sport and health | present
+- Fazer exercício, fazer esporte = to exercise. Desporto in Portugal.
+- Todo dia, todos os dias = every day. Três vezes por semana = three times a week.
+- Costumar + infinitive = usually: costumo correr.
+- Academia = gym in Brazil, ginásio in Portugal.
+present | Eu vou (à academia|para a academia|na academia|ao ginásio|pra academia) três vezes por semana. | A false friend: academia is the gym.
+present | Eu (faço|pratico) (esporte|exercício|exercícios|esportes|desporto) (todo dia|todos os dias|diariamente). ;; (Todo dia|Todos os dias) eu (faço|pratico) (esporte|exercício|exercícios). | Todo dia, with no article, = every day.
+present | Eu (me sinto|sinto-me|fico) (muito bem|ótimo|ótima|bem) quando eu (faço exercício|me exercito|faço exercícios|faço esporte|treino|pratico esporte|faço desporto). | Me sinto is from sentir-se.
+present | Eu quero (voltar à forma|entrar em forma|ficar em forma|voltar a ficar em forma|voltar a estar em forma|recuperar a forma|entrar em forma de novo|ficar em forma de novo). | Em forma = in shape.
+present | (Normalmente|Geralmente|Em geral|Costumo) (eu corro|corro) (de manhã|pela manhã). ;; Eu (costumo correr|corro normalmente|normalmente corro|geralmente corro|corro geralmente) (de manhã|pela manhã). | Costumar = to usually do.
+present | Eu (dou aulas|dou aula|ensino|sou professor|sou professora|ministro aulas) de Lagree. ;; Eu ensino Lagree. | Dar aula = to teach a class.
+past | Eu torci (o tornozelo|meu tornozelo|o meu tornozelo). | Torcer = to twist, and to support a team.
+past | Quem (ganhou|venceu) (o jogo|a partida)? | Jogo = match, game.
+imperative | (Contraia|Aperte|Contrai|Aperta|Contraiam) (o abdômen|os abdominais|o abdômen e os abdominais|a barriga|o abdome|o abdómen) e (respire|respira|respirem). | Abdômen in Brazil, abdómen in Portugal.
+imperative | (Mantenha|Segure|Segura|Mantém|Mantenham) (a posição|essa posição) (por dez segundos|durante dez segundos|dez segundos). | Segurar = to hold.
+present | (Minhas pernas|As minhas pernas) (estão tremendo|tremem|estão a tremer|estão bambas). | Tremer = to shake.
+present | Eu (estou dolorido|estou dolorida|estou com dor muscular|estou com dores musculares|estou todo dolorido|estou toda dolorida|tenho dores musculares|estou com o corpo dolorido). | From dor, pain.
+## Work and career | present
+- Trabalhar em = to work at. Trabalho = work, emprego = job.
+- Há dois anos + present = I have been doing it for two years.
+- Chefe = boss, colega = colleague, reunião = meeting.
+- Ser contratado = to be hired, ser demitido = to be fired.
+present | Eu (trabalho|estou trabalhando) em uma startup (há dois anos|faz dois anos). ;; (Faz|Há) dois anos que eu trabalho em uma startup. | Present tense, because you still work there.
+conditional | Eu (gostaria de|queria|gostava de) mudar de (emprego|trabalho). | Mudar de = to change, to switch.
+present | Nós temos uma reunião importante amanhã. ;; A gente tem uma reunião importante amanhã. | The adjective follows the noun.
+past | (Meu chefe|O meu chefe|Minha chefe|A minha chefe) (me parabenizou|me deu os parabéns|me felicitou|deu-me os parabéns|me elogiou|me deu parabéns). | Parabéns = congratulations.
+present | Eu (faço|crio|desenvolvo) um (aplicativo|app) (por semana|toda semana|a cada semana|todas as semanas|cada semana). ;; Eu faço uma aplicação (por semana|todas as semanas). ;; Toda semana eu (faço|crio) um (aplicativo|app). | Toda semana = every week.
+present | (Meus colegas|Os meus colegas|Minhas colegas|As minhas colegas) são muito (legais|simpáticos|gentis|simpáticas|bacanas|fixes). | Legal = nice, cool, in Brazil. Fixe in Portugal.
+present | Eu estou (em uma reunião|em reunião), (te ligo depois|eu te ligo depois|te ligo de volta|já te ligo|ligo depois|eu te ligo de volta|eu te ligo|te ligo mais tarde|te ligo|ligo-te depois|vou te ligar de volta|retorno depois). | Depois = later, afterwards.
+present | Nós (usamos|utilizamos) (IA|a IA|inteligência artificial) no trabalho. ;; A gente (usa|utiliza) (IA|a IA|inteligência artificial) no trabalho. | IA = inteligência artificial.
+present | Eu tenho (a minha própria|minha própria|a própria) empresa. | Empresa = company.
+present | (Nós temos que|Nós precisamos|Nós temos de|Nós devemos|A gente tem que|A gente precisa) (terminar|acabar|finalizar|terminar isso) antes (de sexta|de sexta-feira|da sexta). | Sexta is short for sexta-feira, literally "sixth day".
+past | Ela foi contratada (na semana passada|semana passada|a semana passada). ;; (Na semana passada|Semana passada) ela foi contratada. ;; Contrataram ela na semana passada. | Contratada agrees with ela.
+present | Eu trabalho (de casa|em casa|a partir de casa|remotamente|em home office|de casa mesmo). | Brazilians also say home office.
+## Everyday technology | present
+- Celular = mobile, carregador = charger, senha = password, tela = screen.
+- Baixar = to download, enviar = to send, apagar = to delete.
+- Ligar and desligar = to turn on and off.
+- Conseguir + infinitive = to manage to: não consigo entrar.
+present | (Meu celular|O meu celular|Meu telefone|O meu telefone|O meu telemóvel) (não funciona mais|não está mais funcionando|parou de funcionar|já não funciona|deixou de funcionar|não está funcionando mais). | Não ... mais = not any more.
+present | Eu (preciso|tenho que|tenho de) carregar a bateria. | Carregar = to charge, and to carry.
+present | (Tem|Há|Existe) (wifi|Wi-Fi) aqui? ;; Aqui tem (wifi|Wi-Fi)? | Then ask: qual é a senha?
+past | Eu esqueci (a minha senha|minha senha|a senha|da minha senha|a minha palavra-passe|a palavra-passe). ;; Eu me esqueci da (minha senha|senha|minha palavra-passe). | Senha in Brazil, palavra-passe in Portugal.
+imperative | (Me manda|Me mande|Me envie|Me envia|Manda-me|Envia-me|Mande-me|Envie-me|Manda) o link. ;; (Me manda|Me mande|Me envie) o link, por favor. | Me first in Brazil, manda-me in Portugal.
+present | Eu (estou baixando|baixo|estou descarregando) (o aplicativo|o app|a aplicação). ;; Eu estou fazendo o download do aplicativo. | Baixar = to download, to lower.
+present | (Este|Esse) (aplicativo|app) é muito (útil|prático). ;; Esta aplicação é muito (útil|prática). | Útil = useful.
+past | Eu (te mandei|te enviei|mandei|enviei-te|mandei-te|enviei|lhe enviei) uma mensagem. ;; Eu (mandei|enviei) uma mensagem para você. | Mensagem is feminine.
+imperative | (Desligue|Desliga|Desligues) (o celular|o seu celular|seu celular|o telefone|seu telefone|o seu telefone|o telemóvel|o teu telefone), por favor. ;; Por favor, desligue o (celular|telefone). | Des- undoes: ligar, desligar.
+present | Eu não (consigo entrar|consigo me conectar|consigo fazer login|consigo fazer o login|consigo acessar|consigo logar|consigo iniciar sessão|estou conseguindo entrar|consigo conectar-me). | Conseguir = to manage to.
+present | (A tela|O ecrã) (está quebrada|está rachada|está partido|quebrou|está trincada|está quebrado). | Tela in Brazil, ecrã in Portugal.
+present | (Você pode|Pode|Podes|Poderia|Você poderia|Consegue) (compartilhar|partilhar) (a sua tela|sua tela|a tela|o seu ecrã|o teu ecrã|o ecrã)? | Compartilhar in Brazil, partilhar in Portugal.
+## Going out | present
+- Estar a fim de = to feel like: você está a fim de sair?
+- Já in a question = ever: você já viu? Nunca = never.
+- Começar às nove = to start at nine.
+- Legal, demais, incrível = cool, amazing.
+conditional | (A gente poderia|A gente podia|Nós poderíamos|Nós podíamos|Podíamos) ir (ao cinema|no cinema|para o cinema|pro cinema) (hoje à noite|esta noite|essa noite|hoje de noite). ;; (Hoje à noite|Esta noite) (a gente poderia|nós poderíamos) ir ao cinema. | Ao = a + o.
+past | (Você já viu|Já viu|Você já assistiu|Você já assistiu a|Já viste|Vocês já viram|Tu já viste) (esta|essa) série? ;; Você já assistiu (a essa|a esta|essa) série? | Já = ever, already.
+present | O (concerto|show|espetáculo) (começa|inicia) às (nove|nove horas|nove da noite). | Show = pop concert. Concerto = classical music.
+present | (Você está|Está|Estás|Vocês estão|Tu estás) (livre|disponível) (no sábado|sábado)? ;; Você tem algum compromisso no sábado? | Livre = free, with time. Grátis = free, no cost.
+present | (Você quer|Quer|Queres|Você está a fim de|Está a fim de|Vocês querem|Tem vontade de|Você tem vontade de|Apetece-te|Tá a fim de) sair (com a gente|conosco|connosco)? | Com a gente or conosco = with us.
+past | Eu nunca (experimentei|provei|fui a) (esse|este) restaurante. ;; Eu nunca (fui nesse|fui neste|comi nesse|comi neste|fui a esse|fui a este) restaurante. | Experimentar = to try something new.
+present | Os (ingressos|bilhetes) (estão esgotados|esgotaram|acabaram|se esgotaram|já esgotaram). | Ingresso = ticket for a show.
+past | Foi (ótimo|incrível|demais|muito legal|maravilhoso|muito bom|excelente|fantástico|o máximo|muito bacana). ;; Estava ótimo. | Demais! alone = awesome!
+present | (Sobre o que é|Do que se trata|Do que fala|Sobre o que fala|De que trata|De que se trata) o filme? ;; O filme (é|fala) sobre o quê? ;; Qual é a história do filme? | Sobre = about.
+past | Nós fomos (ver|visitar|assistir) uma (exposição de arte|mostra de arte). ;; A gente foi (ver|visitar) uma exposição de arte. | Exposição = exhibition.
+present | Eu (escuto|ouço) música (toda manhã|todas as manhãs|todos os dias de manhã|toda manhã cedo|todo dia de manhã). ;; (Toda manhã|Todas as manhãs) eu (escuto|ouço) música. | Escutar = to listen, ouvir = to hear. Both work.
+present | Eu não (estou a fim|estou com vontade|tenho vontade) (hoje à noite|esta noite|hoje). ;; (Hoje à noite|Esta noite|Hoje) eu não (estou a fim|estou com vontade|tenho vontade). ;; Não me apetece (hoje à noite|esta noite|hoje). | Estar a fim = to feel like it.
+## Complaining politely | present
+- Desculpe, mas... softens any complaint.
+- Tem um erro na conta = there is a mistake on the bill.
+- Estou esperando há uma hora: present + há.
+- Reembolso = refund, reclamação = complaint.
+present | (Desculpe|Com licença|Me desculpe|Desculpa|Por favor), (tem|há) um (erro|engano) na conta. | Tem or há = there is.
+past | (Isso não é|Isto não é|Não é|Não foi isso|Isso não foi) (o que|que) eu (pedi|tinha pedido|havia pedido|pedira). | Pedir = to order, to ask for. The simple past is enough here.
+present | O quarto (não está limpo|não está arrumado|está sujo). | Estar for a condition.
+conditional | Eu (gostaria de|queria|quero) falar com (o gerente|a gerente|o responsável|a responsável). | Gerente = manager.
+present | Eu (estou esperando|espero|estou à espera) (há uma hora|faz uma hora|já faz uma hora|já há uma hora|tem uma hora). ;; (Faz|Há) uma hora que (eu estou esperando|eu espero|estou à espera). | Present tense with há.
+present | (Receio que|Temo que|Eu receio que|Tenho medo que) (isso possa ser um problema|possa ser um problema|seja um problema|isso seja um problema). ;; (Eu acho que|Infelizmente|Lamento, mas) (isso pode ser um problema|pode ser um problema). | Receio que takes the subjunctive: possa.
+present | (Você poderia|Poderia|Pode|Você pode|O senhor poderia|Podia) (mudar o meu quarto|me mudar de quarto|trocar o meu quarto|trocar meu quarto|mudar meu quarto|me trocar de quarto|trocar-me de quarto|trocar de quarto)? ;; Eu poderia (mudar|trocar) de quarto? | Trocar = to swap.
+present | (Não tem importância|Não importa|Não faz mal|Não tem problema|Isso não importa|Não se preocupe|Tudo bem|Deixa pra lá|Não há problema|Deixa para lá). | Não faz mal = no harm done.
+conditional | Eu (gostaria de|queria|quero) (um reembolso|ser reembolsado|ser reembolsada|o reembolso|meu dinheiro de volta|o meu dinheiro de volta|receber um reembolso|pedir um reembolso). | Reembolso = refund.
+present | (Tem|Há|Está com) (barulho demais|muito barulho|demasiado barulho|ruído demais|muito ruído|barulho de mais). ;; Está (muito barulhento|barulhento demais). | Demais after the noun = too much.
+past | (Eu fui enganado|Eu fui enganada|Fui roubado|Me enganaram|Fui roubada|Eu fui roubado|Me roubaram|Enganaram-me|Me passaram a perna|Eu fui passado para trás|Caí em um golpe|Eu caí em um golpe). | Me enganaram: "they" with no subject = someone.
+phrase | (Desculpe incomodar|Desculpe o incômodo|Desculpe por incomodar|Desculpa incomodar|Desculpe incomodá-lo|Desculpe incomodá-la|Perdão por incomodar|Me desculpe por incomodar|Sinto muito por incomodar|Desculpe pelo incômodo|Desculpe o incómodo|Desculpa o incômodo). | Incomodar = to bother.
+## Imagining what if | conditional
+- SE + imperfect subjunctive, then the conditional: se eu tivesse dinheiro, eu viajaria.
+- Imperfect subjunctive: take the eles preterite, change -ram to -sse: tiveram > tivesse, foram > fosse.
+- In speech, the imperfect often replaces the conditional: eu viajava, eu ia.
+- For the past: se eu tivesse sabido, eu não teria vindo.
+conditional | Se eu tivesse dinheiro, eu (viajaria|viajava|iria viajar|ia viajar) (por toda parte|para todo lugar|por todo lado|para todos os lugares|pelo mundo todo|pelo mundo inteiro|para toda parte|por todo o lado|a todo lugar|por todos os lugares|o mundo todo|por toda a parte). ;; Eu viajaria por toda parte se eu tivesse dinheiro. | Tivesse is from ter.
+conditional | (Se eu fosse você|No seu lugar|Se eu fosse tu|No teu lugar), eu não (faria isso|fazia isso|faria aquilo|faria isto). ;; Eu não faria isso se eu fosse você. | Fosse is from ser. Faria is irregular.
+conditional | O que (você faria|você fazia|faria|farias|tu farias|vocês fariam) (se você fosse eu|no meu lugar|se fosse eu|se estivesse no meu lugar|se você estivesse no meu lugar|se fosses eu)? ;; Se você fosse eu, o que você faria? | No meu lugar = in my place.
+conditional | Se (nós tivéssemos|a gente tivesse) mais tempo, (nós ficaríamos|a gente ficaria|nós ficávamos|a gente ficava|ficaríamos). ;; Se (tivéssemos|a gente tivesse) mais tempo, (nós ficaríamos|a gente ficaria|ficaríamos|a gente ficava). | Tivéssemos: the accent marks the stress.
+conditional | Se eu (soubesse|tivesse sabido), eu não (teria vindo|tinha vindo|viria|vinha). | Soubesse alone is what people say.
+future | Se chover, (nós não vamos sair|a gente não vai sair|nós não sairemos|a gente não sai|nós não saímos|não vamos sair). ;; (Nós não vamos sair|A gente não vai sair) se chover. | Chover is the future subjunctive, same form as the infinitive.
+future | (Mesmo que esteja frio|Mesmo se estiver frio|Mesmo que faça frio|Mesmo com frio|Ainda que esteja frio|Mesmo se fizer frio|Mesmo que estiver frio), eu (vou nadar|irei nadar|vou ir nadar|nadarei). ;; Eu vou nadar (mesmo que esteja frio|mesmo se estiver frio|mesmo que faça frio). | Mesmo que + subjunctive = even if.
+future | Eu não (vou|venho|irei|vou vir|virei|vou ir) (a menos que você me convide|a não ser que você me convide|se você não me convidar|a menos que me convides|a não ser que me convides|a menos que vocês me convidem). ;; Eu só vou se você me convidar. | A menos que + subjunctive.
+conditional | Eu (deveria ter|devia ter) (ligado para você|te ligado|telefonado para você|te telefonado|te chamado). ;; Eu devia (ter-te ligado|ter te ligado). | Deveria ter + participle = should have.
+imperfect | (E se a gente comprasse|E se nós comprássemos|E se comprássemos|Que tal comprar|Que tal a gente comprar|E se a gente comprar) uma casa? | E se + imperfect subjunctive.
+conditional | O que (você faria|faria|farias|você fazia|vocês fariam|tu farias) com um milhão de euros? | Um milhão DE euros.
+conditional | (Poderia ser|Podia ser|Isso poderia ser|Poderia estar|Podia estar) pior. | Pior = worse.
+## Wishes | mixed
+- QUERER QUE and ESPERAR QUE take the subjunctive: quero que você venha.
+- Present subjunctive: swap the vowel: falar > fale, comer > coma, vir > venha, estar > esteja.
+- Tomara que and oxalá = let's hope that.
+- Bom / boa + noun makes a wish: boa viagem, boa sorte, bom dia.
+subjunctive | Eu espero que (você esteja bem|estejas bem|você esteja|esteja bem|tu estejas bem|vocês estejam bem|esteja tudo bem|esteja tudo bem com você). | Esteja is the subjunctive of estar.
+subjunctive | Eu quero que (você venha|venhas|tu venhas|você vá|vocês venham) comigo. | Literally "I want that you come".
+subjunctive | (Tomara que|Vamos torcer para que|Espero que|Oxalá|Vamos esperar que|Eu espero que|Esperemos que) (o tempo esteja bom|faça bom tempo|faça tempo bom|faça sol|esteja bom tempo|o tempo fique bom|esteja um tempo bom) amanhã. ;; Tomara que amanhã (faça sol|o tempo esteja bom|faça bom tempo). | Tomara que + subjunctive.
+conditional | Eu (gostaria de|queria|adoraria|gostava de) falar português (fluentemente|com fluência|fluente). | Fluentemente = fluently. | I would like to speak Portuguese fluently.
+phrase | (Boa viagem|Tenha uma boa viagem|Faça uma boa viagem)! | Viagem is feminine: boa.
+phrase | (Feliz aniversário|Parabéns)! | Parabéns is what people sing and say.
+present | Eu (tenho que|preciso|tenho de) (ir agora|ir|ir embora agora|ir embora|sair agora|ir já). ;; Agora eu (tenho que|preciso) ir. | Tenho que ir = I have to go.
+phrase | (Bom apetite|Bom proveito)! | Bom apetite.
+phrase | Feliz Natal e (feliz Ano Novo|um feliz Ano Novo|um próspero Ano Novo|próspero Ano Novo|bom Ano Novo|boas festas)! ;; Feliz Natal e um bom ano! | Feliz works for both.
+phrase | Boa sorte (na|com a|na sua|com a sua|para a|na tua) entrevista! | Sorte = luck.
+phrase | (Parabéns|Meus parabéns)! | One word for birthdays, exams and weddings.
+subjunctive | (Eu queria que|Queria que|Eu gostaria que|Quem me dera que|Eu adoraria que) (você estivesse|estivesses|vocês estivessem|tu estivesses) aqui. | Queria que + imperfect subjunctive.
+## Probability and weather | present
+- Weather with ESTAR or FAZER: está frio, faz frio, está chovendo.
+- Deve + infinitive = must, probably: ele deve estar em casa.
+- Talvez + subjunctive: talvez chova.
+- Cada vez mais = more and more.
+present | Ele deve estar em casa (agora|neste momento|agora mesmo|nesse momento). | Deve estar = he probably is.
+future | (Pode chover|Talvez chova|Pode ser que chova|É possível que chova|Talvez vá chover|Pode ser que vá chover) amanhã. ;; Amanhã (pode chover|talvez chova|pode ser que chova). | Talvez + subjunctive: chova.
+present | (Está chovendo canivetes|Está chovendo muito|Está chovendo a cântaros|Chove a cântaros|Está caindo um toró|Está chovendo pra caramba|Está a chover a cântaros|Está chovendo canivete|Está chovendo baldes). | Literally "it is raining penknives".
+present | (Está muito frio e ventando|Está fazendo muito frio e ventando|Está muito frio e está ventando|Está muito frio e com vento|Faz muito frio e venta|Está muito frio e tem muito vento|Está muito frio e tem vento|Está muito frio e há vento|Faz muito frio e está ventando|Está muito frio e venta|Está muito frio e está vento). | Ventar = to be windy.
+present | Eu ainda não sei o que (vou fazer|eu vou fazer|farei|eu farei). ;; Eu não sei ainda o que (vou fazer|farei). | Ainda não = not yet.
+future | (Vai depender|Dependerá|Isso vai depender|Depende) do (tempo|clima). | Tempo = weather, and time.
+present | No outono, as folhas caem. ;; As folhas caem no outono. ;; No outono caem as folhas. | Caem is from cair.
+present | (Não pode ser verdade|Isso não pode ser verdade|Não pode ser|Isso não pode ser|Não é possível). | Verdade = truth.
+near future | (Provavelmente vai nevar|Vai nevar provavelmente|Provavelmente nevará|É provável que neve|Deve nevar|Vai provavelmente nevar). | Nevar = to snow.
+past | (Talvez ela tenha esquecido|Ela pode ter esquecido|Pode ser que ela tenha esquecido|Talvez ela tenha se esquecido|Ela talvez tenha esquecido|Ela deve ter esquecido|Ela pode ter se esquecido). | Pode ter + participle = may have.
+present | Como está o (tempo|clima)? ;; (Que tempo faz|Como é que está o tempo|Como o tempo está)? | Como está = how is, right now.
+present | Está ficando (cada vez mais|mais) frio. ;; Está fazendo cada vez mais frio. ;; Está a ficar cada vez mais frio. ;; Faz cada vez mais frio. | Cada vez mais = more and more.
+## Free conversation | mixed
+- Tinha + participle = had done: a gente tinha falado.
+- Tudo o que = everything that.
+- Quanto mais..., mais... = the more..., the more...
+- Aliás, a propósito = by the way; na verdade = actually.
+imperfect | (Fazia|Havia) (muito tempo|tempo|bastante tempo) que (a gente não se falava|nós não nos falávamos|a gente não conversava|não nos falávamos|não conversávamos|nós não conversávamos|a gente não falava). ;; (A gente não se falava|Nós não nos falávamos|Não nos falávamos|A gente não conversava) (há|havia|fazia) muito tempo. | Fazia + imperfect = had not for a long time.
+imperative | (Me conta|Me conte|Conta-me|Conte-me|Me diga|Me fala|Me diz|Conta) tudo (o que|que) aconteceu. | Contar = to tell.
+present | Eu (estou orgulhoso|estou orgulhosa|tenho orgulho|sinto orgulho) de tudo (o que|que) (eu aprendi|aprendi). | Tudo o que = everything that.
+present | Agora eu (consigo falar|posso falar|sei falar) sem (problema|nenhum problema|problemas|problema nenhum|qualquer problema). | Conseguir = to manage, posso = I am allowed or able.
+present | Quanto mais eu aprendo, mais interessante (é|fica|isso fica|se torna). ;; Quanto mais eu aprendo, mais é interessante. | Fica = it becomes.
+present | (O Juan|Juan) está (comendo|a comer) (um sanduíche|uma sanduíche|uma sandes|um sanduba). | Sanduíche in Brazil, sandes in Portugal.
+present | (Meu português|O meu português) (está melhorando cada vez mais|está cada vez melhor|está ficando cada vez melhor|está melhor a cada dia|melhora cada vez mais|está melhorando|fica cada vez melhor). | Cada vez melhor = better and better. | My Portuguese is getting better and better.
+phrase | (Obrigado|Obrigada) por (me ajudar a|ter me ajudado a|ajudar-me a|me ter ajudado a) (melhorar|progredir). | Obrigado por + infinitive.
+present | (A propósito|Aliás|Por falar nisso|Falando nisso|Por sinal), como (está|vai|estão|vão|anda) (a sua família|sua família|a família|a tua família|tua família)? | Como vai = how is ... doing.
+imperfect | (Na verdade|Na realidade|De fato), eu não (sabia|sabia disso|sabia disto). | A false friend: atualmente = currently, not actually.
+present | Eu (estudo|estou aprendendo|aprendo|estou estudando) português (há três anos|faz três anos). ;; (Faz|Há) três anos que eu (estudo|estou aprendendo|aprendo|estou estudando) português. | Present tense with há. | I have been learning Portuguese for three years.
+present | Eu não (faço ideia|tenho ideia|faço a mínima ideia|tenho a menor ideia|tenho nem ideia|faço a menor ideia|tenho nenhuma ideia) (do que|o que) ele (disse|falou). | Não faço ideia = I have no idea.

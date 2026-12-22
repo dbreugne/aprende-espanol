@@ -1,7 +1,7 @@
 // Vérifie tous les couples de langues :  node tools/i18n/test.mjs   (ou un seul couple : … test.mjs fr-en)
 // Charge chaque page comme le navigateur (mêmes fichiers, même ordre) puis corrige toutes les réponses prévues.
 import fs from 'node:fs'; import vm from 'node:vm'; import { ROOT } from './load.mjs';
-const P = ROOT + '/public/', DIR = { es: '', en: 'en/', fr: 'fr/' };
+const P = ROOT + '/public/', DIR = { es: '', en: 'en/', fr: 'fr/', pt: 'pt/' };
 const app = ['app.js', 'settings.js'].map(f => fs.readFileSync(P + f, 'utf8')).join('\n');
 let ko = 0; const err = (...a) => { ko++; if (ko < 80) console.log('  KO', ...a); };
 
@@ -28,9 +28,9 @@ for (const m of app.matchAll(/\btn\([^,]+,\s*"((?:[^"\\]|\\.)*)",\s*"((?:[^"\\]|
 for (const d of Object.values(DIR)) { const h = fs.readFileSync(P + d + 'index.html', 'utf8');
   for (const m of h.matchAll(/data-t(?:-label)?="([^"]+)"/g)) keys.add(m[1]);
   for (const m of h.matchAll(/data-t>([^<]+)</g)) keys.add(m[1].trim()); }
-for (const l of ['es', 'en', 'fr']) keys.add(fs.readFileSync(P + `lang-${l}.js`, 'utf8').match(/articleNote:"([^"]+)"/)[1]);
+for (const l of ['es', 'en', 'fr', 'pt']) keys.add(fs.readFileSync(P + `lang-${l}.js`, 'utf8').match(/articleNote:"([^"]+)"/)[1]);
 
-for (const [learn, base] of [['es', 'fr'], ['en', 'fr'], ['es', 'en'], ['en', 'es'], ['fr', 'en'], ['fr', 'es']]) {
+for (const [learn, base] of [['es', 'fr'], ['en', 'fr'], ['es', 'en'], ['en', 'es'], ['fr', 'en'], ['fr', 'es'], ['pt', 'en']]) {
   const id = learn + '-' + base; if (process.argv[2] && process.argv[2] !== id) continue; const p = page(learn, base); let n = 0, w = 0, f = 0;
   if (p.BASE !== base) err(id, 'base', p.BASE);
   if (p.C.length !== 30) err(id, p.C.length + ' jours');

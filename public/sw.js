@@ -1,12 +1,12 @@
 /* Aprende Español — service worker (mode avion)
    Toute l'app est mise en cache : elle marche sans réseau.
    /api/* n'est jamais mis en cache (la progression est gérée par l'app). */
-const CACHE = "aprende-v21";
+const CACHE = "aprende-v22";
 const ASSETS = [
-  "./", "index.html", "verbs.js?v=21", "curriculum.js?v=21", "cours.js?v=21",
-  "app.css?v=21", "ui.js?v=21", "faces.js?v=21", "map.js?v=21", "lang-es.js?v=21", "app.js?v=21", "settings.js?v=21",
+  "./", "index.html", "verbs.js?v=22", "curriculum.js?v=22", "cours.js?v=22",
+  "app.css?v=22", "ui.js?v=22", "faces.js?v=22", "map.js?v=22", "lang-es.js?v=22", "app.js?v=22", "settings.js?v=22",
   "fonts/fredoka-600.woff2", "fonts/manrope.woff2",
-  "i18n/es-en.js?v=21",
+  "i18n/es-en.js?v=22",
   "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png",
 ];
 

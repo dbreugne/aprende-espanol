@@ -45,7 +45,7 @@ function settingsKeys(e){
   const f = [...document.querySelectorAll("#settings button")], i = f.indexOf(document.activeElement);
   e.preventDefault(); f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
 }
-const learnable = () => ["fr","es","en","zh"].filter(l => canLearn(l, BASE));
+const learnable = () => ["fr","es","en","pt","zh"].filter(l => canLearn(l, BASE));
 function openSettings(){
   const d = document.createElement("div");
   d.id = "settings"; d.className = "sheetback";

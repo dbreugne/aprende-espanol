@@ -1,10 +1,10 @@
 /* Xué Zhōngwén — service worker (mode avion)
    Toute l'app est mise en cache : elle marche sans réseau.
    /api/* n'est jamais mis en cache (la progression est gérée par l'app). */
-const CACHE = "xue-v5";
+const CACHE = "xue-v6";
 const ASSETS = [
   "./", "index.html",
-  "../app.css?v=21", "../ui.js?v=21", "../faces.js?v=21", "../map.js?v=21", "pinyin-pro.js?v=1", "zh.js?v=1", "curriculum.js?v=1", "lexique.js?v=1", "grammaire.js?v=1", "../settings.js?v=21",
+  "../app.css?v=22", "../ui.js?v=22", "../faces.js?v=22", "../map.js?v=22", "pinyin-pro.js?v=1", "zh.js?v=1", "curriculum.js?v=1", "lexique.js?v=1", "grammaire.js?v=1", "../settings.js?v=22",
   "../fonts/fredoka-600.woff2", "../fonts/manrope.woff2",
   "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png",
 ];

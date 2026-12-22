@@ -1,6 +1,7 @@
-// Génère public/i18n/<appris>-<base>.js et public/fr/verbs.js. Relancer après toute modification d'un cours :
+// Génère public/i18n/<appris>-<base>.js, public/fr/verbs.js et public/pt/verbs.js. Relancer après toute modification d'un cours :
 //   node tools/i18n/build.mjs
 import fs from 'node:fs'; import { ROOT, es, en } from './load.mjs';
+import { PT_LEX, PT_LABEL, PT_ASK, PT_V, PT_T, PT_MARK, PT_SKIP, ptForms, ptIrr } from './pt-words.mjs';
 import { ES_EN, EN_ES, MARK_EN, MARK_ES, ES_IRR, FR_SKIP, FR_OWN, FR_LEX } from './verbs.mjs';
 const J = n => JSON.parse(fs.readFileSync(`${ROOT}/tools/i18n/${n}.json`, 'utf8'));
 const out = (f, s) => { fs.mkdirSync(`${ROOT}/public/i18n`, { recursive: true }); fs.writeFileSync(`${ROOT}/public/${f}`, s); console.log(f, Math.round(s.length / 1024) + ' Ko'); };
@@ -152,3 +153,67 @@ function frCourse(base) {
   out(`i18n/fr-${base}.js`, HEAD + `const CURRICULUM = ${js(C)};\nconst LEXIQUE = ${js(L)};\nCONJ.TENSES.forEach(x => { x.label = ${js(labels)}[x.key]; });\napplyPack({ verbs: ${js(V)} });\n`);
 }
 frCourse('en'); frCourse('es');
+
+/* ============================================================ PORTUGAIS APPRIS (depuis l'anglais) */
+// (a|b) = choix, ;; = phrases séparées ; pronom sujet en tête facultatif
+export function expand(p) {
+  let out = [''];
+  for (const part of p.split(/(\([^)]*\))/)) { const o = part[0] === '(' ? part.slice(1, -1).split('|') : [part]; out = out.flatMap(x => o.map(y => x + y)); }
+  return out.map(x => x.replace(/\s+/g, ' ').replace(/ ([.,?!])/g, '$1').trim());
+}
+const PT_TAG = { present: 'present', past: 'past', imperfect: 'imperfect', future: 'future', 'near future': 'near future', imperative: 'imperative', conditional: 'conditional', subjunctive: 'subjunctive', phrase: 'phrase', mixed: 'mixed' };
+function ptCourse() {
+  const ref = J('fr-course').days, days = [];
+  for (const l of fs.readFileSync(`${ROOT}/tools/i18n/pt-course.txt`, 'utf8').split('\n')) {
+    if (!l.trim() || /^# /.test(l)) continue;
+    const d = days.at(-1);
+    if (l.startsWith('## ')) { const [theme, tense] = l.slice(3).split(' | '); days.push({ day: days.length + 1, level: EN.C[days.length].level, theme, tense: cap(must(PT_TAG[tense], 'temps ' + l)), notes: [], sentences: [] }); }
+    else if (l.startsWith('- ')) d.notes.push(l.slice(2));
+    else {
+      const m = l.match(/^([a-z ]+) \| (.*?)\s\| (?!.*\)\s*\|)([^|]+?)(?: \| ([^|]+))?$/); if (!m) throw new Error('ligne : ' + l);
+      const set = new Set();
+      for (const alt of m[2].split(';;')) for (const v of expand(alt.trim())) { set.add(v);
+        for (const w of [v.replace(/(^|[ ,])(eu|nós) /gi, '$1'), v.replace(/^Você /, '')]) if (w !== v) set.add(cap(w)); }
+      const en = (m[4] || ref[d.day - 1].s[d.sentences.length].en).replace(' (formal)', '');
+      d.sentences.push({ fr: en, es: [...set], tense: must(PT_TAG[m[1]], 'temps ' + l), tip: m[3] });
+    }
+  }
+  if (days.length !== 30 || days.some((d, i) => d.sentences.length !== ref[i].s.length)) throw new Error('portugais : nombre de phrases');
+  // mots : mêmes questions que le cours de français
+  const src = new Function(fs.readFileSync(`${ROOT}/public/i18n/fr-en.js`, 'utf8').split('\n').find(l => l.startsWith('const LEXIQUE')) + ';return LEXIQUE')();
+  const word = (en, pt) => { const [es, ...alt] = pt.split('/'); return { es, fr: en, alt }; };
+  const L = src.map(l => { const p = must(PT_LEX[l.id], 'thème ' + l.id).split(';'); if (p.length !== l.words.length) throw new Error(`${l.id} : ${p.length} mots, ${l.words.length} attendus`);
+    return { id: l.id, label: l.label, words: l.words.map((w, i) => word(PT_ASK[l.id + ':' + w.fr] || w.fr, p[i])) }; });
+  L.unshift({ id: 'brazil', label: PT_LABEL.brazil, words: PT_LEX.brazil.map(([en, pt]) => word(en, pt)) });
+  const by = {}; L.forEach(l => l.words.forEach(w => (by[w.fr.toLowerCase()] ??= []).push(w)));
+  Object.values(by).forEach(ws => ws.length > 1 && ws.forEach(w => ws.forEach(o => { if (o !== w) w.alt = [...new Set(w.alt.concat(o.es, o.alt))].filter(x => x !== w.es); })));
+  // verbes
+  ['arrive', 'use', 'wait'].forEach(inf => EN.V.LIST.push({ inf, fr: '' })); EN.V.LIST.push({ inf: 'like', fr: '', state: true });
+  const five = a => [0, 1, 2, 3, 5].map(i => a[i]), GO = ['I am', 'you are', 'he/she is', 'we are', 'they are'];
+  const F = {}, X = {}, V = {};
+  for (const [inf, [ev, g, c, cp, kind]] of Object.entries(PT_V)) {
+    F[inf] = ptForms(inf); X[inf] = {}; const e = enForms(ev), f = {}, x = {};
+    for (const [k] of PT_T) { if (!F[inf][k]) continue;
+      f[k] = k === 'proximo' ? GO.map(b => `${b} going to ${ev === 'can' ? 'be able to' : ev}`) : five(e[k]);
+      const m = PT_MARK[kind][k]; if (!m || PT_SKIP[inf]?.includes(k)) continue;
+      X[inf][k] = `${m[0]} eu ${F[inf][k][0]} ${cp}.`; x[k] = noBefore(`${f[k][0]} ${c} ${m[1]}.`); }
+    V[inf] = { g, f, x };
+  }
+  out('pt/verbs.js', `/* ============================================================
+   LEARN PORTUGUESE — tableaux de conjugaison
+   Généré par tools/i18n/build.mjs depuis tools/i18n/pt-words.mjs : ne pas modifier à la main.
+   ============================================================ */
+const CONJ = (function(){
+  const PRONOUNS = ["eu", "tu", "você / ele / ela", "nós", "vocês / eles / elas"];
+  const TENSES = ${js(PT_T.map(([key, label]) => ({ key, label })))};
+  const LIST = ${js(Object.keys(PT_V).map(inf => ({ inf, fr: '', irr: ptIrr(inf) })))};
+  const FORMS = ${js(F)};
+  const EX = ${js(X)};
+  const forms = inf => FORMS[inf];
+  const example = (inf, key) => EX[inf][key] ? { es: EX[inf][key], fr: "" } : null;
+  return { PRONOUNS, TENSES, LIST, forms, frForms: () => null, example };
+})();
+`);
+  out('i18n/pt-en.js', HEAD + `const CURRICULUM = ${js(days)};\nconst LEXIQUE = ${js(L)};\napplyPack({ verbs: ${js(V)} });\n`);
+}
+ptCourse();

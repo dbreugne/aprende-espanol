@@ -1,18 +1,18 @@
 /* ============================================================
    LANGUES — langue de base (celle qu'on parle) et langue apprise.
-   LANG est défini par la page (es à la racine, en/, fr/, zh/) ; BASE est choisi
-   dans les paramètres et gardé sur l'appareil. Le chinois n'existe que depuis le français.
+   LANG est défini par la page (es à la racine, en/, fr/, pt/, zh/) ; BASE est choisi
+   dans les paramètres et gardé sur l'appareil. Le chinois n'existe que depuis le français, le portugais que depuis l'anglais.
    t("texte français") rend le texte dans la langue de base (dictionnaire I18N ci-dessous).
    ============================================================ */
 const LANG_KEY = "aprende_lang", BASE_KEY = "aprende_base";
-const LANG_DIR = { es:"", en:"en/", fr:"fr/", zh:"zh/" };
+const LANG_DIR = { es:"", en:"en/", fr:"fr/", pt:"pt/", zh:"zh/" };
 const ROOT = LANG === "es" ? "" : "../";
 const LANG_NAMES = {
   fr: { fr:"Français", es:"Espagnol", en:"Anglais", zh:"Chinois" },
   es: { fr:"Francés", es:"Español", en:"Inglés" },
-  en: { fr:"French", es:"Spanish", en:"English" },
+  en: { fr:"French", es:"Spanish", en:"English", pt:"Portuguese" },
 };
-const LANG_OBJ = { fr: { es:"l'espagnol", en:"l'anglais", zh:"le chinois" }, es: { fr:"francés", en:"inglés" }, en: { fr:"French", es:"Spanish" } };
+const LANG_OBJ = { fr: { es:"l'espagnol", en:"l'anglais", zh:"le chinois" }, es: { fr:"francés", en:"inglés" }, en: { fr:"French", es:"Spanish", pt:"Portuguese" } };
 const canLearn = (learn, base) => learn !== base && !!LANG_NAMES[base] && !!LANG_NAMES[base][learn];
 
 (function(){   // l'icône de l'app ouvre l'espagnol : on repart sur la dernière langue apprise
@@ -20,7 +20,7 @@ const canLearn = (learn, base) => learn !== base && !!LANG_NAMES[base] && !!LANG
 })();
 const BASE = (function(){
   let b = null; try{ b = localStorage.getItem(BASE_KEY); }catch(e){}
-  return b && canLearn(LANG, b) ? b : LANG === "fr" ? "en" : "fr";
+  return b && canLearn(LANG, b) ? b : LANG === "fr" || LANG === "pt" ? "en" : "fr";
 })();
 try{ localStorage.setItem(LANG_KEY, LANG); localStorage.setItem(BASE_KEY, BASE); }catch(e){}
 
@@ -129,6 +129,7 @@ const I18N = {
   "L'article (el, la…) est facultatif.": ["El artículo (el, la…) es opcional.", "The article (el, la…) is optional."],
   "L'article (the, a) et le « to » des verbes sont facultatifs.": ["El artículo (the, a) y el «to» de los verbos son opcionales.", "The article (the, a) and the \"to\" of verbs are optional."],
   "L'article (le, la, un…) est facultatif.": ["El artículo (le, la, un…) es opcional.", "The article (le, la, un…) is optional."],
+  "L'article (o, a, um…) est facultatif.": ["El artículo (o, a, um…) es opcional.", "The article (o, a, um…) is optional."],
   "Aussi :": ["También:", "Also:"],
   "Mot suivant": ["Palabra siguiente", "Next word"],
   "Écris ta réponse d'abord": ["Escribe primero tu respuesta", "Write your answer first"],
@@ -260,7 +261,7 @@ function translatePage(){
    PACK DE TRADUCTION d'un cours (fichiers i18n/<appris>-<base>.js, générés par tools/i18n/build.mjs)
    Même ordre que le cours : seuls les textes changent, jamais les index de progression.
    ============================================================ */
-function packScript(){ if(BASE !== "fr") document.write('<script src="' + ROOT + 'i18n/' + LANG + '-' + BASE + '.js?v=21"><\/script>'); }
+function packScript(){ if(BASE !== "fr") document.write('<script src="' + ROOT + 'i18n/' + LANG + '-' + BASE + '.js?v=22"><\/script>'); }
 function applyPack(p){
   (p.days || []).forEach((d, i) => {
     const c = CURRICULUM[i];

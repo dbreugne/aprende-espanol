@@ -1014,7 +1014,7 @@ function verbTableHTML(){
   const forms = CONJ.forms(v.inf);
   const fr = CONJ.frForms(v.inf) || {};
   const cols = CONJ.TENSES.map(ts=>{
-    if(!forms[ts.key]) return `<div class="tcol"><span class="th ${tenseThClass(ts.label)}">${ts.label}</span><div class="tex"><div class="tex-fr">${t("Verbe d'état : pas de forme en -ing (on dit « I {a} », pas « I am {b}ing »).",{a:escapeHtml(forms.presente[0]),b:escapeHtml(v.inf)})}</div></div></div>`;
+    if(!forms[ts.key]) return LANG!=="en" ? "" : `<div class="tcol"><span class="th ${tenseThClass(ts.label)}">${ts.label}</span><div class="tex"><div class="tex-fr">${t("Verbe d'état : pas de forme en -ing (on dit « I {a} », pas « I am {b}ing »).",{a:escapeHtml(forms.presente[0]),b:escapeHtml(v.inf)})}</div></div></div>`;
     const rows = CONJ.PRONOUNS.map((p,i)=>
       `<tr><td class="pr">${escapeHtml(p)}</td><td class="fm">${escapeHtml(forms[ts.key][i])}<span class="frr">${escapeHtml((fr[ts.key]||[])[i]||"")}</span></td></tr>`
     ).join("");
