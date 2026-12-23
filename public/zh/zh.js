@@ -119,17 +119,18 @@ const ZH = (function(){
   const SUBJ = ["我们","你们","他们","她们","我","你","他","她"];
   const TIMEW = ["昨天","今天","明天","后天","现在","每天","晚上","早上","上午","下午","中午","周末","去年","今年","明年","刚才","以前","以后","小时候","上个周末","这个周末","下个周末","上个星期","今晚","最近"];
   function variants(refs){
-    const out = refs.slice();
-    refs.forEach(r=>{
+    const seen = new Map(refs.map((r,src)=>[r,src]));   // variante -> réponse d'origine, celle qu'on affiche
+    refs.forEach((r,src)=>{
+      const add = v => { if(!seen.has(v)) seen.set(v,src); };
       for(const s of SUBJ){
         for(const t of TIMEW){
-          if(r.startsWith(s+t)) out.push(t+s+r.slice((s+t).length));
-          if(r.startsWith(t+s)) out.push(s+t+r.slice((t+s).length));
-          if(r.startsWith(t+"，"+s)) out.push(s+t+r.slice((t+"，"+s).length));
+          if(r.startsWith(s+t)) add(t+s+r.slice((s+t).length));
+          if(r.startsWith(t+s)) add(s+t+r.slice((t+s).length));
+          if(r.startsWith(t+"，"+s)) add(s+t+r.slice((t+"，"+s).length));
         }
       }
     });
-    return [...new Set(out)];
+    return [...seen];
   }
 
   /* ---- correction ---- */
@@ -137,7 +138,7 @@ const ZH = (function(){
     const accepted = variants(accepted0);
     const han = hasHan(userText);
     let best = null;
-    accepted.forEach((ref, idx)=>{
+    accepted.forEach(([ref, src])=>{
       const refToks = tokensOf(ref);
       const userToks = han
         ? tokensOf(userText).map(t=>({ s:t.s, t:t.t, h:t.h, disp:t.h, lat:t.lat }))
@@ -166,11 +167,12 @@ const ZH = (function(){
         else if(dp[i+1][j] >= dp[i][j+1]) i++;
         else j++;
       }
-      refToks.forEach((r,k)=>{ if(r.er && !refMatched[k]) refMatched[k] = true; });
+      let skipped = 0;   // 儿 facultatif : toléré, mais une réponse sans 儿 en trop reste préférée
+      refToks.forEach((r,k)=>{ if(r.er && !refMatched[k]){ refMatched[k] = true; skipped++; } });
       const good = refMatched.filter(Boolean).length;
       const extra = userMark.filter(x=>!x).length;
-      const score = good - extra*0.5 - (m-good)*0.25 - userTypo.filter(x=>x>=0).length*0.1;
-      if(!best || score>best.score) best = { score, userToks, refToks, userMark, userTypo, refMatched, good, total:m, refIndex: idx<accepted0.length?idx:0, ref, han };
+      const score = good - skipped*1.1 - extra*0.5 - (m-good)*0.25 - userTypo.filter(x=>x>=0).length*0.1;
+      if(!best || score>best.score) best = { score, userToks, refToks, userMark, userTypo, refMatched, good, total:m, refIndex: src, ref, han };
     });
     const b = best;
     const refDisp = t => t.lat ? t.h : `${t.h}（${t.py}）`;

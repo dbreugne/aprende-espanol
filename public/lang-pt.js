@@ -19,6 +19,8 @@ const L = (function(){
     articleNote:"L'article (o, a, um…) est facultatif.", irregularTab:false,
     // chiffres en lettres, « num » = « em um », « pra » = « para », « tá » = « está »
     prep: s => s.toLowerCase().replace(/[’‘`]/g,"'").replace(/-/g," ")
+      // « 2 garrafas » = « duas garrafas », « 200 pessoas » = « duzentas pessoas »
+      .replace(/\b(\d{1,4})(?= (?:horas|vezes|noites|mulheres|[a-zà-ÿ]+as)(?![a-zà-ÿ]))(?! (?:dias|mapas|pijamas|[a-zà-ÿ]*[eé]mas|programas)(?![a-zà-ÿ]))/g, d => num(+d).replace(/dois$/,"duas").replace(/entos/g,"entas"))
       .replace(/\b\d{1,4}\b/g, d => num(+d))
       .replace(/(^|[^a-zà-ÿ])(numa|num|pra|pro|tá|tô|tou)(?![a-zà-ÿ])/g, (m,a,w) => a + { num:"em um", numa:"em uma", pra:"para", pro:"para o", "tá":"está", "tô":"estou", tou:"estou" }[w]),
     // ss/ç/s/z et x/ch se prononcent souvent pareil, h muet au début

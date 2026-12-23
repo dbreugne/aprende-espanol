@@ -224,7 +224,7 @@ const CURRICULUM = [
       { fr: "Le livreur est perdu.", en: ["The delivery driver is lost.", "The delivery man is lost.", "The courier is lost."], tense: "présent", tip: "Delivery driver = livreur." },
       { fr: "Le colis n'est pas encore arrivé.", en: ["The parcel has not arrived yet.", "The package hasn't arrived yet."], tense: "present perfect", tip: "YET en fin de phrase négative = pas encore. Parcel (GB) = package (US)." },
       { fr: "J'ai mal écrit l'adresse.", en: ["I wrote the address wrong.", "I wrote down the wrong address.", "I spelled the address wrong."], tense: "prétérit", tip: "Address s'écrit avec deux D et deux S." },
-      { fr: "Je t'envoie ma position sur WhatsApp.", en: ["I am sending you my location on WhatsApp.", "I'll send you my location on WhatsApp.", "I'm sending you my location on WhatsApp."], tense: "présent continu", tip: "Send SOMEONE something : pas de « to » après send." },
+      { fr: "Je t'envoie ma localisation sur WhatsApp.", en: ["I am sending you my location on WhatsApp.", "I'll send you my location on WhatsApp.", "I'm sending you my location on WhatsApp."], tense: "présent continu", tip: "Send SOMEONE something : pas de « to » après send." },
       { fr: "Je suis déjà arrivé.", en: ["I have already arrived.", "I'm already here.", "I've already arrived."], tense: "present perfect", tip: "ALREADY entre have et le participe." },
       { fr: "Pourriez-vous parler plus lentement ?", en: ["Could you speak more slowly?", "Could you speak more slowly, please?", "Can you speak more slowly?"], tense: "présent", tip: "Slowly = lentement (adverbe en -LY)." },
     ],
@@ -403,7 +403,7 @@ const CURRICULUM = [
       "Adverbes de fréquence avant le verbe : I usually train in the morning.",
     ],
     sentences: [
-      { fr: "Je vais à la salle trois fois par semaine.", en: ["I go to the gym three times a week.", "I go to the gym three times per week."], tense: "présent", tip: "Three times A week." },
+      { fr: "Je vais à la salle de sport trois fois par semaine.", en: ["I go to the gym three times a week.", "I go to the gym three times per week."], tense: "présent", tip: "Three times A week." },
       { fr: "Je fais du sport tous les jours.", en: ["I do sport every day.", "I exercise every day.", "I work out every day."], tense: "présent", tip: "Every day (2 mots) = tous les jours ; everyday = quotidien." },
       { fr: "Je me sens très bien quand je fais du sport.", en: ["I feel really good when I exercise.", "I feel very good when I do sport.", "I feel great when I work out."], tense: "présent", tip: "Feel GOOD (pas « well » quand on parle d'humeur)." },
       { fr: "Je veux me remettre en forme.", en: ["I want to get back in shape.", "I want to get fit again.", "I want to get in shape."], tense: "présent", tip: "Get in shape = se mettre en forme." },

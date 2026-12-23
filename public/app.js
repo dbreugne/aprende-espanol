@@ -236,16 +236,16 @@ const MOVABLE = L.movable;
 // Groupes de temps qui peuvent aller en tête ou en fin de phrase
 const MOVABLE_GROUPS = L.movableGroups.map(tokenize);
 function withMovedAdverbs(accepted){
-  const out = accepted.slice();
-  accepted.forEach(ref=>{
-    const t = tokenize(ref);
+  const out = accepted.map((ref,src)=>({ ref, src }));   // src = réponse d'origine, celle qu'on affiche
+  accepted.forEach((ref,src)=>{
+    const t = tokenize(ref), add = a => out.push({ ref:a.join(" "), src });
     if(t.length<3) return;
-    if(MOVABLE.has(t[0])) out.push(t.slice(1).concat(t[0]).join(" "));
-    if(MOVABLE.has(t[t.length-1])) out.push([t[t.length-1]].concat(t.slice(0,-1)).join(" "));
+    if(MOVABLE.has(t[0])) add(t.slice(1).concat(t[0]));
+    if(MOVABLE.has(t[t.length-1])) add([t[t.length-1]].concat(t.slice(0,-1)));
     MOVABLE_GROUPS.forEach(g=>{
       const n = g.length;
-      if(t.length>n+1 && g.every((w,i)=>t[i]===w)) out.push(t.slice(n).concat(g).join(" "));
-      if(t.length>n+1 && g.every((w,i)=>t[t.length-n+i]===w)) out.push(g.concat(t.slice(0,-n)).join(" "));
+      if(t.length>n+1 && g.every((w,i)=>t[i]===w)) add(t.slice(n).concat(g));
+      if(t.length>n+1 && g.every((w,i)=>t[t.length-n+i]===w)) add(g.concat(t.slice(0,-n)));
     });
   });
   return out;
@@ -254,7 +254,7 @@ function evaluate(userText, accepted0){
   const userTok = tokenize(userText);
   const accepted = withMovedAdverbs(accepted0);
   let best=null;
-  accepted.forEach((ref, idx)=>{
+  accepted.forEach(({ref, src})=>{
     const refTok = tokenize(ref);
     const {userMark, userTypo, refMatched} = align(userTok, refTok);
     // pronom sujet en plus (yo, ella…) = accepté
@@ -265,7 +265,7 @@ function evaluate(userText, accepted0){
     const typos = userTypo.filter(x=>x>=0).length;
     const score = good - extra*0.5 - (total-good)*0.25 - typos*0.1;   // à égalité, la variante complète gagne
     if(!best || score>best.score)
-      best = { score, userTok, userMark, userTypo, refTok, refMatched, good, total, refIndex: idx<accepted0.length ? idx : 0 };
+      best = { score, userTok, userMark, userTypo, refTok, refMatched, good, total, refIndex: src };
   });
   best.perfect = best.refMatched.every(Boolean) && best.userMark.every(Boolean);
   best.typos = best.userTypo.map((r,u)=> r>=0 ? {u:best.userTok[u], r:best.refTok[r]} : null).filter(Boolean);
@@ -284,7 +284,7 @@ function evaluate(userText, accepted0){
     });
     if(bestR>=0){
       const maxLen = Math.max(best.refTok[bestR].length, best.userTok[ui].length);
-      if(bestD <= Math.max(2, Math.floor(maxLen*0.4))){
+      if(bestD <= Math.max(1, Math.floor(maxLen*0.4))){
         usedR.add(bestR);
         best.userNear[ui]=true;
         best.nearPairs.push({u:ui, r:bestR});
@@ -472,12 +472,33 @@ function typoHTML(res){
   if(!res.typos || !res.typos.length) return "";
   return `<div class="hint-msg">${t("Petite faute de frappe (en orange), pas à refaire :")} ${res.typos.map(t=>`<b style="color:var(--typo)">${escapeHtml(t.u)}</b> → <b>${escapeHtml(t.r)}</b>`).join(", ")}</div>`;
 }
+// Mots oubliés, si la phrase est assez proche pour les montrer à leur place
+function forgotten(res){
+  const near = new Set(res.nearPairs.map(p=>p.r)); let n=0;
+  const l = res.refMatched.map((ok,r)=>ok||near.has(r) ? null : { r, txt:res.missing[n++] }).filter(Boolean);
+  return l.length && l.length<=3 && res.good*2>=res.total ? l : [];
+}
 function userLineHTML(res){
-  return res.userTok.map((w,i)=>
-    `<span class="w ${res.userTypo[i]>=0?"typo":res.userMark[i]?"ok":"bad"}">${escapeHtml(w)}</span>`
-  ).join(" ");
+  const slot = {};   // position dans la phrase tapée -> mots oubliés à cet endroit
+  const hits = res.userMark.map((m,u)=>m===true ? u : -1).filter(u=>u>=0);
+  forgotten(res).forEach(({r,txt})=>{
+    const before = res.refMatched.slice(0,r).filter(Boolean).length, at = before ? hits[Math.min(before,hits.length)-1]+1 : 0;
+    (slot[at] ??= []).push(`<span class="w miss">${escapeHtml(txt)}</span>`);
+  });
+  const out = res.userTok.map((w,i)=>
+    `<span class="w ${res.userTypo[i]>=0?"typo":res.userMark[i]?"ok":"bad"}">${escapeHtml(w)}</span>`);
+  return [...out, ""].flatMap((h,i)=>[...(slot[i]||[]), h]).join(" ").trim();
 }
 
+// Dit vraiment ce qui cloche : « 4/4 mots justes » ne veut rien dire quand il y a des mots en trop
+function whyWrong(res){
+  const bag = a=>a.map(norm).sort().join(" "), extra = res.userMark.filter(x=>!x).length;
+  if(bag(res.userTok)===bag(res.refTok)) return { txt:t("Bons mots, mauvais ordre"), full:true };
+  if(res.good===res.total) return { txt:tn(extra,"{n} mot en trop","{n} mots en trop"), full:true };
+  const lost = forgotten(res), wrong = extra - res.nearPairs.length;
+  if(lost.length && !res.nearPairs.length) return { txt:t("Il manque : {m}",{m:`<b class="lost">${lost.map(x=>escapeHtml(x.txt)).join(", ")}</b>`}) + (wrong ? " · "+tn(wrong,"{n} mot en trop","{n} mots en trop") : ""), full:true, long:!!wrong };
+  return { txt:t("{a}/{b} mots justes",{a:res.good,b:res.total}), full:false };
+}
 function renderResult(res, s){
   const box = document.getElementById("result");
   box.classList.remove("hidden");
@@ -489,17 +510,19 @@ function renderResult(res, s){
     verdict = `<div class="verdict"><span class="badge" style="background:var(--green)">✓</span> ${L.praise.perfect} ${t("Phrase validée.")}</div>`;
     msg = typoHTML(res);
   } else if(res.perfect){
-    verdict = `<div class="verdict"><span class="badge" style="background:var(--blue)">✓</span> ${t("Juste ! Elle reviendra plus tard : à valider du premier coup.")}</div>`;
+    verdict = `<div class="verdict"><span class="badge" style="background:var(--blue)">✓</span> ${t("Juste ! La phrase reviendra plus tard : à valider du premier coup.")}</div>`;
     msg = typoHTML(res);
   } else {
     const near = res.nearPairs.length;
     const extra = res.userMark.filter(x=>!x).length - near;
     const miss = res.missing.length;
-    verdict = `<div class="verdict"><span class="badge" style="background:var(--amber)">!</span> ${t("{a}/{b} mots justes",{a:res.good,b:res.total})} · ${first?t("elle reviendra plus tard"):t("pas encore")}</div>`;
+    const why = whyWrong(res);
+    verdict = `<div class="verdict"><span class="badge" style="background:var(--amber)">!</span> <span>${why.txt}${why.long?"":" · "+(first?t("à refaire plus tard"):t("pas encore"))}</span></div>`;
     let parts=[];
     if(near)  parts.push(tn(near,"{n} mot mal écrit (surligné)","{n} mots mal écrits (surlignés)"));
     if(extra) parts.push(tn(extra,"{n} mot en trop","{n} mots en trop"));
-    if(miss)  parts.push(tn(miss,"{n} mot manquant","{n} mots manquants"));
+    if(why.full) parts=[];
+    if(miss && !why.full)  parts.push(tn(miss,"{n} mot manquant","{n} mots manquants"));
     msg = `<div class="hint-msg miss-msg">${parts.join(" · ")}</div>` + typoHTML(res);
   }
   const lastOne = nextPending(currentDayData(), exIndex)===-1;
@@ -509,7 +532,7 @@ function renderResult(res, s){
     <div class="yourline">${yourHtml || `<span class="hint-msg">${t("(vide)")}</span>`}</div>
     ${msg}
     ${(!res.perfect) ? `
-      <div class="reveal" id="reveal">
+      <div class="reveal show">
         <div class="lbl">${t("Correction")}</div>
         <div class="es">${escapeHtml(s.es[res.refIndex||0])}</div>
         ${s.tip?`<div class="tip">${escapeHtml(s.tip)}</div>`:""}
@@ -519,15 +542,12 @@ function renderResult(res, s){
         ${s.tip?`<div class="tip" style="color:var(--green)">${escapeHtml(s.tip)}</div>`:""}
       </div>`}
     <div class="btnrow">
-      ${!res.perfect?`<button class="btn ghost" id="revealBtn">${t("Voir la correction")}</button>`:""}
       ${!res.perfect?`<button class="btn soft" id="retryBtn">${t("Réessayer")}</button>`:""}
     </div>
     <div class="btnrow">
       <button class="btn primary" id="nextBtn">${lastOne?t("Terminer le jour"):t("Phrase suivante")} →</button>
     </div>
   `;
-  const rev = document.getElementById("revealBtn");
-  if(rev) rev.onclick = ()=>{ document.getElementById("reveal").classList.add("show"); rev.remove(); };
   const retry = document.getElementById("retryBtn");
   if(retry) retry.onclick = ()=>{ box.classList.add("hidden"); document.getElementById("answer").focus(); };
   document.getElementById("nextBtn").onclick = ()=>nextEx();
@@ -621,6 +641,13 @@ function logMistake(m){
   if(e){ e.errors=(e.errors||1)+1; if(m.last) e.last=m.last; } else { m.errors=1; l.push(m); }
   save();
 }
+// Une erreur déjà notée suit les corrections du cours (question reformulée, réponses ajoutées)
+function freshMistake(m){
+  const p=m.k.split("|");
+  if(m.type==="t"){ const d=CURRICULUM.find(x=>x.day===Number(p[1])), s=d && d.sentences[Number(p[2])]; if(s) Object.assign(m,{ fr:s.fr, es:s.es, tip:s.tip, tense:s.tense }); }
+  if(m.type==="v" && p[1]!=="num"){ const l=LEXIQUE.find(x=>x.id===p[1]), w=l && l.words.find(x=>x.es===p[2]); if(w) Object.assign(m,{ fr:w.fr, es:[w.es].concat(w.alt||[]) }); }
+  return m;
+}
 function resolveMistake(k){
   const p=k.split("|");
   if(p[0]==="t"){ const d=CURRICULUM.find(x=>x.day===Number(p[1])); if(d){ const r=dayRec(d.day,true); r.cleared[Number(p[2])]=true; } }
@@ -650,7 +677,7 @@ function renderReview(){
     document.getElementById("revExit").onclick=exitReview; return;
   }
 
-  const it=reviewCurrent, remaining=list.length;
+  const it=freshMistake(reviewCurrent), remaining=list.length;
   let card;
   if(it.type==="v"){
     card=`<div class="ex-count"><span>${t("Révision · {n} en attente",{n:remaining})}</span><span class="chip blue">${escapeHtml(t(it.tense||"lexique"))}</span></div>
@@ -720,12 +747,12 @@ function doReviewCheck(){
       bumpMistake(it.k); moveToEnd(it.k); it.last=val; save();
       const near=res.nearPairs.length, extra=res.userMark.filter(x=>!x).length-near, miss=res.missing.length;
       let parts=[]; if(near)parts.push(tn(near,"{n} faute d'orthographe","{n} fautes d'orthographe")); if(extra)parts.push(tn(extra,"{n} mot en trop","{n} mots en trop")); if(miss)parts.push(tn(miss,"{n} mot manquant","{n} mots manquants"));
-      box.innerHTML=`<div class="verdict"><span class="badge" style="background:var(--amber)">!</span> ${t("Pas encore")} · ${res.good}/${res.total}</div>
+      const why=whyWrong(res); if(why.full) parts=[];
+      box.innerHTML=`<div class="verdict"><span class="badge" style="background:var(--amber)">!</span> <span>${t("Pas encore")} · ${why.txt}</span></div>
         <div class="yourline">${yourHtml||`<span class="hint-msg">${t("(vide)")}</span>`}</div>
         <div class="hint-msg miss-msg">${parts.join(" · ")}</div>
-        <div class="reveal" id="revReveal"><div class="lbl">${t("Correction")}</div><div class="es">${escapeHtml(it.es[res.refIndex||0])}</div>${it.tip?`<div class="tip">${escapeHtml(it.tip)}</div>`:""}</div>
-        <div class="btnrow"><button class="btn ghost" id="revRevealBtn">${t("Voir la correction")}</button><button class="btn primary" id="revNext">${t("Suivant")} →</button></div>`;
-      const rv=document.getElementById("revRevealBtn"); if(rv) rv.onclick=()=>{ document.getElementById("revReveal").classList.add("show"); rv.remove(); };
+        <div class="reveal show"><div class="lbl">${t("Correction")}</div><div class="es">${escapeHtml(it.es[res.refIndex||0])}</div>${it.tip?`<div class="tip">${escapeHtml(it.tip)}</div>`:""}</div>
+        <div class="btnrow"><button class="btn primary" id="revNext">${t("Suivant")} →</button></div>`;
     }
   } else {
     const expected=conjExpected({inf:it.inf,tenseKey:it.tenseKey,person:it.person});
@@ -1136,18 +1163,15 @@ function doConjCheck(){
     body = `<div class="reveal show" style="background:var(--amber-soft)"><div class="lbl" style="color:var(--amber-ink)">${t("La bonne forme")}</div><div class="es" style="color:var(--amber-ink)">${escapeHtml(expected)}</div><div class="tip" style="color:var(--amber-ink)">${t("Tu as écrit « {a} », pense à l'accent.",{a:escapeHtml(val)})}</div></div>`;
   } else {
     verdict = `<div class="verdict"><span class="badge" style="background:var(--amber)">!</span> ${t("Pas tout à fait.")}</div>`;
-    body = `<div class="reveal" id="conjReveal"><div class="lbl">${t("La bonne forme")}</div><div class="es">${escapeHtml(expected)}</div><div class="tip">${escapeHtml(c.inf)} · ${escapeHtml(CONJ.PRONOUNS[c.person])} · ${escapeHtml(c.tenseLabel.toLowerCase())}</div></div>`;
+    body = `<div class="reveal show"><div class="lbl">${t("La bonne forme")}</div><div class="es">${escapeHtml(expected)}</div><div class="tip">${escapeHtml(c.inf)} · ${escapeHtml(CONJ.PRONOUNS[c.person])} · ${escapeHtml(c.tenseLabel.toLowerCase())}</div></div>`;
   }
   box.innerHTML = `
     ${verdict}
     ${!exact ? `<div class="yourline"><span class="w bad">${escapeHtml(val)}</span></div>`:""}
     ${body}
     <div class="btnrow">
-      ${(!exact && !accentOnly)?`<button class="btn ghost" id="conjRevealBtn">${t("Voir la réponse")}</button>`:""}
       <button class="btn primary" id="conjNext">${t("Verbe suivant")} →</button>
     </div>`;
-  const rb=document.getElementById("conjRevealBtn");
-  if(rb) rb.onclick=()=>{ document.getElementById("conjReveal").classList.add("show"); rb.remove(); };
   document.getElementById("conjNext").onclick=()=>{ renderVerbs(true); if(!document.body.classList.contains("typing")) window.scrollTo({top:0,behavior:"smooth"}); };
   mirrorResult(box);
   if(exact) toast(L.praise.verb);
@@ -1241,26 +1265,25 @@ function mirrorResult(box){
   const orig = { lt:l.textContent, lf:l.onclick, rt:r.textContent, rf:r.onclick };
   const btns = [...box.querySelectorAll(".btnrow button")];
   const next = btns.find(b=>b.classList.contains("primary"));
-  const reveal = btns.find(b=>/reveal/i.test(b.id));
   const retry = btns.find(b=>b.id==="retryBtn");
+  // la correction prend la place du champ ; il garde le focus (invisible), donc le clavier ne bouge pas
+  const inp = card.querySelector("textarea.answer, input.answer"), val = inp.value;
+  const lock = ()=>{ inp.value = val; };
+  inp.addEventListener("input", lock);
+  card.classList.add("checked");
+  box.scrollTop = 0;
   if(next){ r.textContent = next.textContent; r.onclick = ()=>next.click(); }
-  if(reveal){
-    l.textContent = t("Correction"); l.style.visibility = "";
+  l.style.display = retry ? "" : "none";   // seul, « suivant » prend toute la largeur
+  l.onclick = null;
+  if(retry){
+    l.textContent = t("Réessayer");
     l.onclick = ()=>{
-      reveal.click(); l.style.visibility = "hidden";
-      const rv = box.querySelector(".reveal.show");
-      if(rv) box.scrollTop += rv.getBoundingClientRect().top - box.getBoundingClientRect().top - 6;
-    };
-  } else { l.style.visibility = "hidden"; l.onclick = null; }
-  const inp = card.querySelector("textarea.answer, input.answer");
-  if(retry && inp){
-    // on corrige sa réponse = nouvel essai : la rangée redevient « Vérifier »
-    inp.addEventListener("input", function h(){
-      inp.removeEventListener("input", h);
-      box.classList.add("hidden");
-      l.textContent = orig.lt; l.onclick = orig.lf; l.style.visibility = "";
+      inp.removeEventListener("input", lock);
+      card.classList.remove("checked");
+      l.textContent = orig.lt; l.onclick = orig.lf;
       r.textContent = orig.rt; r.onclick = orig.rf;
-    });
+      retry.click();
+    };
   }
 }
 function fitTyping(){

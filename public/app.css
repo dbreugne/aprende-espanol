@@ -140,6 +140,20 @@ select.answer{padding:13px 40px 13px 15px;font-size:15.5px;-webkit-appearance:no
 .result .btnrow{display:none}   /* les actions du résultat passent dans la rangée principale (qui ne bouge pas) */
 
 /* ---------- CORRECTION ---------- */
+/* vérifié : le résultat remplace le champ, qui garde le focus (clavier toujours ouvert) */
+.card.checked .answer{position:absolute;left:0;top:0;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;pointer-events:none}
+.card.checked .accents{display:none}
+.card.checked{position:relative;display:flex;flex-direction:column}
+.card.checked .mainrow{order:4}
+.card.checked .result{margin-top:0}
+/* réponse fausse : la correction vient avant ce qu'on a écrit */
+.result:not(.hidden):has(.reveal .lbl){display:flex;flex-direction:column}
+.result:has(.reveal .lbl) > *{flex:none;order:3}
+.result:has(.reveal .lbl) > .verdict{order:0}
+.result:has(.reveal .lbl) > .reveal{order:1;margin:0 0 10px}
+.result:has(.reveal .lbl) > .yourline{order:2}
+.result:has(.w.miss) > .yourline{order:1;margin-bottom:10px}   /* mot oublié : la phrase complétée d'abord */
+.result:has(.w.miss) > .reveal{order:2}
 .result{margin-top:18px;padding-top:18px;border-top:2px solid var(--line)}
 .verdict{display:flex;align-items:center;gap:9px;font-weight:700;font-size:17px;margin-bottom:12px}
 .verdict .badge{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;flex:none}
@@ -148,6 +162,8 @@ select.answer{padding:13px 40px 13px 15px;font-size:15.5px;-webkit-appearance:no
 .w.ok{color:var(--green)}
 .w.typo{color:var(--typo);text-decoration:underline;text-underline-offset:4px}
 .w.bad{background:var(--amber-soft);color:var(--amber-ink);text-decoration:underline wavy var(--amber);text-underline-offset:3px}
+.w.miss{border:2px dashed var(--green);background:var(--green-soft);color:var(--green);padding:0 7px}   /* mot oublié, à sa place */
+.verdict .lost{color:var(--green)}
 .hint-msg{font-size:14px;color:var(--muted);margin-top:4px}
 .reveal{margin-top:14px;padding:15px 16px;border-radius:14px;background:var(--green-soft);display:none}
 .reveal.show{display:block}
@@ -162,6 +178,8 @@ select.answer{padding:13px 40px 13px 15px;font-size:15.5px;-webkit-appearance:no
 .toast.show{opacity:1;transform:translateX(-50%)}
 .celebrate{text-align:center;padding:44px 22px}
 .celebrate h3{font-family:var(--title);font-weight:600;font-size:30px;line-height:1.15;margin-bottom:10px}
+.celebrate .btnrow{flex-direction:column-reverse}   /* boutons l'un sous l'autre : les textes longs ne débordent jamais */
+.celebrate .btnrow .btn{width:100%}
 .celebrate p{color:var(--muted);margin:0 auto 22px;max-width:380px}
 
 /* ---------- PARCOURS ---------- */
@@ -263,12 +281,14 @@ body.typing .active-card .prompt{font-size:21px;margin-bottom:8px}
 body.typing .active-card .answer{order:1;flex:1 1 auto;min-height:52px;height:auto}
 body.typing .active-card .prompt-label{display:none}
 body.typing .active-card .accents{order:2;padding-top:8px;margin-top:0}
-body.typing .active-card .result{order:3;margin-top:8px;padding-top:8px;overflow-y:auto;flex:0 1 auto;min-height:0;max-height:62%}
+body.typing .active-card .result{order:3;margin-top:0;padding-top:8px;overflow-y:auto;flex:1 1 auto;min-height:0}
 body.typing.kbclosed .tabs{display:flex!important}
 body.typing .active-card .result .verdict{font-size:14.5px;margin-bottom:6px}
-body.typing .active-card .result .yourline{font-size:16px;margin-bottom:2px}
-body.typing .active-card .result .reveal{margin-top:8px;padding:10px 12px}
-body.typing .active-card .result .reveal .es{font-size:18px}
+body.typing .active-card .result .yourline{font-size:16px;margin-bottom:8px}
+body.typing .active-card .result .reveal{margin:0 0 8px;padding:9px 12px}
+body.typing .active-card .result .reveal .es{font-size:20px}
+body.typing .active-card .result .reveal .lbl{display:none}
+body.typing .active-card .result .verdict .badge{width:24px;height:24px}
 body.typing .active-card .result:has(.reveal.show) .miss-msg{display:none}
 body.typing .active-card .mainrow{order:4;margin-top:8px}
 body.typing .active-card .btn{padding:11px 6px;font-size:14.5px;letter-spacing:.02em}
@@ -310,4 +330,4 @@ body.typing .active-card .prompt.zhbig{font-size:52px}
 .hz.ok{border-color:#b9cdb4;background:var(--green-soft)} .hz.ko{border-color:#dcc48f}
 .word b.zhw{font-size:22px}
 
-@media(max-width:400px){ .app{padding-left:16px;padding-right:16px} .card{padding:18px} .prompt{font-size:23px} .daytitle b{font-size:20px} .overlay h1{font-size:38px} }
+@media(max-width:400px){ .btn{font-size:14.5px;letter-spacing:.02em} .app{padding-left:16px;padding-right:16px} .card{padding:18px} .prompt{font-size:23px} .daytitle b{font-size:20px} .overlay h1{font-size:38px} }

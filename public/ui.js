@@ -52,9 +52,11 @@ const I18N = {
   "Écris une réponse d'abord": ["Escribe primero una respuesta", "Write an answer first"],
   "Petite faute de frappe (en orange), pas à refaire :": ["Pequeña errata (en naranja), no hace falta repetir:", "Small typo (in orange), no need to redo:"],
   "Phrase validée.": ["Frase superada.", "Sentence done."],
-  "Juste ! Elle reviendra plus tard : à valider du premier coup.": ["¡Bien! Volverá más tarde: hay que acertarla a la primera.", "Correct! It will come back later, to get right first time."],
+  "Juste ! La phrase reviendra plus tard : à valider du premier coup.": ["¡Bien! La frase volverá más tarde: hay que acertarla a la primera.", "Correct! The sentence will come back later, to get right first time."],
   "{a}/{b} mots justes": ["{a}/{b} palabras correctas", "{a}/{b} words correct"],
-  "elle reviendra plus tard": ["volverá más tarde", "it will come back later"],
+  "à refaire plus tard": ["para repetir más tarde", "to redo later"],
+  "Il manque : {m}": ["Falta: {m}", "Missing: {m}"],
+  "Bons mots, mauvais ordre": ["Palabras correctas, orden incorrecto", "Right words, wrong order"],
   "pas encore": ["todavía no", "not yet"],
   "{n} mot mal écrit (surligné)": ["{n} palabra mal escrita (resaltada)", "{n} misspelt word (highlighted)"],
   "{n} mots mal écrits (surlignés)": ["{n} palabras mal escritas (resaltadas)", "{n} misspelt words (highlighted)"],
@@ -261,7 +263,7 @@ function translatePage(){
    PACK DE TRADUCTION d'un cours (fichiers i18n/<appris>-<base>.js, générés par tools/i18n/build.mjs)
    Même ordre que le cours : seuls les textes changent, jamais les index de progression.
    ============================================================ */
-function packScript(){ if(BASE !== "fr") document.write('<script src="' + ROOT + 'i18n/' + LANG + '-' + BASE + '.js?v=23"><\/script>'); }
+function packScript(){ if(BASE !== "fr") document.write('<script src="' + ROOT + 'i18n/' + LANG + '-' + BASE + '.js?v=24"><\/script>'); }
 function applyPack(p){
   (p.days || []).forEach((d, i) => {
     const c = CURRICULUM[i];

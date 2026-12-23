@@ -35,6 +35,7 @@ node tools/i18n/dump.mjs             # liste à traduire dans tools/i18n/src/
 node tools/i18n/check.mjs es-from-en # puis en-from-es, fr-course
 node tools/i18n/build.mjs            # régénère public/i18n et public/fr/verbs.js
 node tools/i18n/test.mjs             # corrige toutes les réponses des 7 couples
+node tools/i18n/essai.mjs en-fr rep.tsv  # essaie des réponses d'élève (J1.10<TAB>réponse) et liste les refus
 ```
 
 Puis augmenter `?v=` dans les pages, `ui.js` (packScript) et les `sw.js`, et le nom `CACHE` de chaque `sw.js`.

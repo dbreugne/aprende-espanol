@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="学中文">
-<link rel="stylesheet" href="../app.css?v=23">
+<link rel="stylesheet" href="../app.css?v=24">
 <style>:root{--brand:#9a2f2a;--brand-soft:#f7e9e6;--brand-dark:#701e1a}</style>
 </head>
 <body>
@@ -81,9 +81,9 @@
 <div class="toast" id="toast"></div>
 
 <script>const LANG = "zh";</script>
-<script src="../ui.js?v=23"></script>
-<script src="../faces.js?v=23"></script>
-<script src="../map.js?v=23"></script>
+<script src="../ui.js?v=24"></script>
+<script src="../faces.js?v=24"></script>
+<script src="../map.js?v=24"></script>
 <script src="pinyin-pro.js?v=1"></script>
 <script src="zh.js?v=1"></script>
 <script src="curriculum.js?v=1"></script>
@@ -422,12 +422,32 @@ function typoHTML(res){
   if(!res.typos || !res.typos.length) return "";
   return `<div class="hint-msg"> Petite faute (ton ou caractère homophone, en orange), pas à refaire : ${res.typos.map(t=>`<b style="color:var(--typo)">${escapeHtml(t.u)}</b> → <b>${escapeHtml(t.r)}</b>`).join(", ")}</div>`;
 }
+// Mots oubliés, si la phrase est assez proche pour les montrer à leur place
+function forgotten(res){
+  const near = new Set(res.nearPairs.map(p=>p.r)); let n=0;
+  const l = res.refMatched.map((ok,r)=>ok||near.has(r) ? null : { r, txt:res.missing[n++] }).filter(Boolean);
+  return l.length && l.length<=3 && res.good*2>=res.total ? l : [];
+}
 function userLineHTML(res){
-  return res.userTok.map((w,i)=>
-    `<span class="w ${res.userTypo[i]>=0?"typo":res.userMark[i]?"ok":"bad"}">${escapeHtml(w)}</span>`
-  ).join(" ");
+  const slot = {};   // position dans la phrase tapée -> mots oubliés à cet endroit
+  const hits = res.userMark.map((m,u)=>m===true ? u : -1).filter(u=>u>=0);
+  forgotten(res).forEach(({r,txt})=>{
+    const before = res.refMatched.slice(0,r).filter(Boolean).length, at = before ? hits[Math.min(before,hits.length)-1]+1 : 0;
+    (slot[at] ??= []).push(`<span class="w miss">${escapeHtml(txt)}</span>`);
+  });
+  const out = res.userTok.map((w,i)=>
+    `<span class="w ${res.userTypo[i]>=0?"typo":res.userMark[i]?"ok":"bad"}">${escapeHtml(w)}</span>`);
+  return [...out, ""].flatMap((h,i)=>[...(slot[i]||[]), h]).join(" ").trim();
 }
 
+// Dit vraiment ce qui cloche : « 2/2 justes » ne veut rien dire quand il y a des mots en trop
+function whyWrong(res){
+  const extra = res.userMark.filter(x=>!x).length;
+  if(res.good===res.total) return { txt:`${extra} mot${extra>1?"s":""} en trop`, full:true };
+  const lost = forgotten(res);
+  if(lost.length) return { txt:`Il manque : <b class="lost">${lost.map(x=>escapeHtml(x.txt)).join(", ")}</b>` + (extra ? ` · ${extra} mot${extra>1?"s":""} en trop` : ""), full:true, long:!!extra };
+  return { txt:`${res.good}/${res.total} caractères justes`, full:false };
+}
 function renderResult(res, s){
   const box = document.getElementById("result");
   box.classList.remove("hidden");
@@ -439,16 +459,18 @@ function renderResult(res, s){
     verdict = `<div class="verdict"><span class="badge" style="background:var(--green)">✓</span> 太棒了 ! Phrase validée.</div>`;
     msg = typoHTML(res);
   } else if(res.perfect){
-    verdict = `<div class="verdict"><span class="badge" style="background:var(--blue)">✓</span> Juste ! Elle reviendra plus tard : à valider du premier coup.</div>`;
+    verdict = `<div class="verdict"><span class="badge" style="background:var(--blue)">✓</span> Juste ! La phrase reviendra plus tard : à valider du premier coup.</div>`;
     msg = typoHTML(res);
   } else {
     const near = res.nearPairs.length;
     const extra = res.userMark.filter(x=>!x).length - near;
     const miss = res.missing.length;
-    verdict = `<div class="verdict"><span class="badge" style="background:var(--amber)">!</span> ${res.good}/${res.total} justes · ${first?"elle reviendra plus tard":"pas encore"}</div>`;
+    const why = whyWrong(res);
+    verdict = `<div class="verdict"><span class="badge" style="background:var(--amber)">!</span> <span>${why.txt}${why.long?"":" · "+(first?"à refaire plus tard":"pas encore")}</span></div>`;
     let parts=[];
     if(extra) parts.push(`${extra} mot${extra>1?"s":""} en trop`);
     if(miss)  parts.push(`${miss} caractère${miss>1?"s":""} manquant${miss>1?"s":""}`);
+    if(why.full) parts=[];
     msg = `<div class="hint-msg miss-msg">${parts.join(" · ")}</div>` + typoHTML(res);
   }
   const lastOne = nextPending(currentDayData(), exIndex)===-1;
@@ -458,7 +480,7 @@ function renderResult(res, s){
     <div class="yourline">${yourHtml || '<span class="hint-msg">(vide)</span>'}</div>
     ${msg}
     ${(!res.perfect) ? `
-      <div class="reveal" id="reveal">
+      <div class="reveal show">
         <div class="lbl">Correction</div>
         <div class="es zh">${ZH.ruby(s.zh[res.refIndex||0])} ${speakBtn(s.zh[res.refIndex||0])}</div>
         ${s.tip?`<div class="tip">${escapeHtml(s.tip)}</div>`:""}
@@ -468,15 +490,12 @@ function renderResult(res, s){
         ${s.tip?`<div class="tip" style="color:var(--green)">${escapeHtml(s.tip)}</div>`:""}
       </div>`}
     <div class="btnrow">
-      ${!res.perfect?`<button class="btn ghost" id="revealBtn">Voir la correction</button>`:""}
       ${!res.perfect?`<button class="btn soft" id="retryBtn">Réessayer</button>`:""}
     </div>
     <div class="btnrow">
       <button class="btn primary" id="nextBtn">${lastOne?"Terminer le jour":"Phrase suivante"} →</button>
     </div>
   `;
-  const rev = document.getElementById("revealBtn");
-  if(rev) rev.onclick = ()=>{ document.getElementById("reveal").classList.add("show"); rev.remove(); };
   const retry = document.getElementById("retryBtn");
   if(retry) retry.onclick = ()=>{ box.classList.add("hidden"); document.getElementById("answer").focus(); };
   document.getElementById("nextBtn").onclick = ()=>nextEx();
@@ -570,6 +589,13 @@ function logMistake(m){
   if(e){ e.errors=(e.errors||1)+1; if(m.last) e.last=m.last; } else { m.errors=1; l.push(m); }
   save();
 }
+// Une erreur déjà notée suit les corrections du cours (question reformulée, réponses ajoutées)
+function freshMistake(m){
+  const p=m.k.split("|");
+  if(m.type==="t"){ const d=CURRICULUM.find(x=>x.day===Number(p[1])), s=d && d.sentences[Number(p[2])]; if(s) Object.assign(m,{ fr:s.fr, es:s.zh, tip:s.tip, tense:s.tag }); }
+  if(m.type==="v" && p[1]!=="num"){ const l=LEXIQUE.find(x=>x.id===p[1]), w=l && l.words.find(x=>x.zh===p[2]); if(w) Object.assign(m,{ fr:w.fr, es:[w.zh].concat(w.alt||[]) }); }
+  return m;
+}
 function resolveMistake(k){
   const p=k.split("|");
   if(p[0]==="t"){ const d=CURRICULUM.find(x=>x.day===Number(p[1])); if(d){ const r=dayRec(d.day,true); r.cleared[Number(p[2])]=true; } }
@@ -599,7 +625,7 @@ function renderReview(){
     document.getElementById("revExit").onclick=exitReview; return;
   }
 
-  const it=reviewCurrent, remaining=list.length;
+  const it=freshMistake(reviewCurrent), remaining=list.length;
   let card;
   if(it.type==="v"){
     card=`<div class="ex-count"><span>Révision · ${remaining} en attente</span><span class="chip blue">${escapeHtml(it.tense||"lexique")}</span></div>
@@ -670,12 +696,12 @@ function doReviewCheck(){
       bumpMistake(it.k); moveToEnd(it.k); it.last=val; save();
       const extra=res.userMark.filter(x=>!x).length, miss=res.missing.length;
       let parts=[]; if(extra)parts.push(`${extra} mot${extra>1?"s":""} en trop`); if(miss)parts.push(`${miss} caractère${miss>1?"s":""} manquant${miss>1?"s":""}`);
-      box.innerHTML=`<div class="verdict"><span class="badge" style="background:var(--amber)">!</span> Pas encore · ${res.good}/${res.total}</div>
+      const why=whyWrong(res); if(why.full) parts=[];
+      box.innerHTML=`<div class="verdict"><span class="badge" style="background:var(--amber)">!</span> <span>Pas encore · ${why.txt}</span></div>
         <div class="yourline">${yourHtml||'<span class="hint-msg">(vide)</span>'}</div>
         <div class="hint-msg miss-msg">${parts.join(" · ")}</div>${typoHTML(res)}
-        <div class="reveal" id="revReveal"><div class="lbl">Correction</div><div class="es zh">${ZH.ruby(ref)} ${speakBtn(ref)}</div>${it.tip?`<div class="tip">${escapeHtml(it.tip)}</div>`:""}</div>
-        <div class="btnrow"><button class="btn ghost" id="revRevealBtn">Voir la correction</button><button class="btn primary" id="revNext">Suivant →</button></div>`;
-      const rv=document.getElementById("revRevealBtn"); if(rv) rv.onclick=()=>{ document.getElementById("revReveal").classList.add("show"); rv.remove(); };
+        <div class="reveal show"><div class="lbl">Correction</div><div class="es zh">${ZH.ruby(ref)} ${speakBtn(ref)}</div>${it.tip?`<div class="tip">${escapeHtml(it.tip)}</div>`:""}</div>
+        <div class="btnrow"><button class="btn primary" id="revNext">Suivant →</button></div>`;
     }
   }
   document.getElementById("revNext").onclick=()=>{ reviewCurrent=null; renderReview(); if(!document.body.classList.contains("typing")) window.scrollTo({top:0,behavior:"smooth"}); };
@@ -1194,26 +1220,25 @@ function mirrorResult(box){
   const orig = { lt:l.textContent, lf:l.onclick, rt:r.textContent, rf:r.onclick };
   const btns = [...box.querySelectorAll(".btnrow button")];
   const next = btns.find(b=>b.classList.contains("primary"));
-  const reveal = btns.find(b=>/correction|réponse/i.test(b.textContent));
-  const retry = btns.find(b=>/essayer/i.test(b.textContent));
+  const retry = btns.find(b=>b.id==="retryBtn");
+  // la correction prend la place du champ ; il garde le focus (invisible), donc le clavier ne bouge pas
+  const inp = card.querySelector("textarea.answer, input.answer"), val = inp.value;
+  const lock = ()=>{ inp.value = val; };
+  inp.addEventListener("input", lock);
+  card.classList.add("checked");
+  box.scrollTop = 0;
   if(next){ r.textContent = next.textContent; r.onclick = ()=>next.click(); }
-  if(reveal){
-    l.textContent = "Correction"; l.style.visibility = "";
+  l.style.display = retry ? "" : "none";   // seul, « suivant » prend toute la largeur
+  l.onclick = null;
+  if(retry){
+    l.textContent = "Réessayer";
     l.onclick = ()=>{
-      reveal.click(); l.style.visibility = "hidden";
-      const rv = box.querySelector(".reveal.show");
-      if(rv) box.scrollTop += rv.getBoundingClientRect().top - box.getBoundingClientRect().top - 6;
-    };
-  } else { l.style.visibility = "hidden"; l.onclick = null; }
-  const inp = card.querySelector("textarea.answer, input.answer");
-  if(retry && inp){
-    // on corrige sa réponse = nouvel essai : la rangée redevient « Vérifier »
-    inp.addEventListener("input", function h(){
-      inp.removeEventListener("input", h);
-      box.classList.add("hidden");
-      l.textContent = orig.lt; l.onclick = orig.lf; l.style.visibility = "";
+      inp.removeEventListener("input", lock);
+      card.classList.remove("checked");
+      l.textContent = orig.lt; l.onclick = orig.lf;
       r.textContent = orig.rt; r.onclick = orig.rf;
-    });
+      retry.click();
+    };
   }
 }
 function fitTyping(){
@@ -1394,6 +1419,6 @@ try{ current = localStorage.getItem(CUR_KEY); }catch(e){ current = null; }
   }
 })();
 </script>
-<script src="../settings.js?v=23"></script>
+<script src="../settings.js?v=24"></script>
 </body>
 </html>

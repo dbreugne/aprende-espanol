@@ -11,8 +11,8 @@ const GRAMMAR = [
     rule: "了 après le verbe = l'action est terminée. 了 en fin de phrase = nouvelle situation (« maintenant, c'est comme ça »). Pas de 了 avec 没 (négation du passé).",
     examples: [["我吃了饭。", "J'ai mangé."], ["下雨了。", "Il s'est mis à pleuvoir."], ["我没去。", "Je n'y suis pas allé."]],
     quiz: [
-      { q: "我昨天买＿一本书。", fr: "Hier, j'ai acheté un livre.", options: ["了", "过", "在"], answer: "了", why: "Action accomplie à un moment précis → 了." },
-      { q: "我昨天没去＿。", fr: "Hier, je n'y suis pas allé.", options: ["（rien）", "了", "过"], answer: "（rien）", why: "Avec 没, jamais de 了." },
+      { q: "我昨天买＿一本书。", fr: "Hier, j'ai acheté un livre.", options: ["了", "着", "在"], answer: "了", why: "Action accomplie à un moment précis → 了." },
+      { q: "我昨天没去＿。", fr: "Hier, je n'y suis pas allé.", options: ["（rien）", "了", "着"], answer: "（rien）", why: "Avec 没, jamais de 了." },
       { q: "我不累＿。", fr: "Je ne suis plus fatigué.", options: ["了", "过", "的"], answer: "了", why: "了 final = changement de situation (« plus »)." },
     ],
   },
@@ -21,7 +21,7 @@ const GRAMMAR = [
     rule: "Verbe + 过 = avoir déjà fait (au moins une fois dans sa vie). Négation : 没 + verbe + 过 = n'avoir jamais fait.",
     examples: [["我去过中国。", "Je suis déjà allé en Chine."], ["你吃过饺子吗？", "Tu as déjà mangé des raviolis ?"], ["我没见过他。", "Je ne l'ai jamais vu."]],
     quiz: [
-      { q: "你去＿北京吗？", fr: "Tu es déjà allé à Pékin ?", options: ["过", "了", "在"], answer: "过", why: "Expérience → 过." },
+      { q: "你去＿北京吗？", fr: "Tu es déjà allé à Pékin (une fois dans ta vie) ?", options: ["过", "了", "在"], answer: "过", why: "Expérience → 过." },
       { q: "我从来没吃＿烤鸭。", fr: "Je n'ai jamais mangé de canard laqué.", options: ["过", "了", "着"], answer: "过", why: "没…过 = jamais." },
       { q: "我看＿这部电影，很好看。", fr: "J'ai déjà vu ce film, il est très bien.", options: ["过", "在", "会"], answer: "过", why: "Expérience passée → 过." },
     ],
@@ -52,7 +52,7 @@ const GRAMMAR = [
     examples: [["我想喝咖啡。", "J'ai envie d'un café."], ["我要一杯茶。", "Je prends un thé."], ["我明天要上班。", "Demain, je vais travailler."]],
     quiz: [
       { q: "我＿一杯咖啡。", fr: "Je prends un café (je commande).", options: ["要", "会", "在"], answer: "要", why: "Commander → 要 + nom." },
-      { q: "我不＿去。", fr: "Je n'ai pas envie d'y aller.", options: ["想", "要", "会"], answer: "想", why: "不想 = ne pas avoir envie. 不要去 = n'y va pas !" },
+      { q: "我不＿去。", fr: "Je n'ai pas envie d'y aller.", options: ["想", "能", "会"], answer: "想", why: "不想 = ne pas avoir envie. 不要去 = n'y va pas !" },
       { q: "快＿下雨了。", fr: "Il va bientôt pleuvoir.", options: ["要", "想", "过"], answer: "要", why: "(快)要…了 = ça va arriver bientôt." },
     ],
   },

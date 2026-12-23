@@ -52,7 +52,7 @@
     ],
     [
      "¿A qué te dedicas?",
-     "What do you do? = ¿en qué trabajas?"
+     "What do you do? = ¿a qué te dedicas? Literalmente «¿qué haces?», pero se habla del trabajo."
     ],
     [
      "Ella tiene el pelo largo y los ojos verdes.",
@@ -104,7 +104,7 @@
     ],
     [
      "Tomaré un té con leche.",
-     "I'll have… = tomaré (en un bar o restaurante); no se usa «take»."
+     "I'll have… = tomaré (en un bar o restaurante)."
     ],
     [
      "¿Está libre esta mesa?",
@@ -156,7 +156,7 @@
     ],
     [
      "Pago con tarjeta.",
-     "BY card, BY phone: BY para el medio, no «with»."
+     "BY card, BY phone: BY + medio, sin artículo."
     ],
     [
      "¿Cuántas manzanas quiere?",
@@ -416,7 +416,7 @@
      "Have, had, had. Con una profesión o condición hace falta A: a child."
     ],
     [
-     "Jugábamos fuera hasta la noche.",
+     "Jugábamos fuera hasta que se hacía de noche.",
      "UNTIL = hasta (tiempo) · as far as = hasta (lugar)."
     ]
    ]
@@ -807,7 +807,7 @@
      "BEFORE + -ING o + nombre, sin «of»."
     ],
     [
-     "Después del trabajo, vamos a tomar algo.",
+     "Después del trabajo, vamos a tomar algo (propuesta).",
      "Let's = vamos a… (sugerencia). Tomar algo = go for a drink."
     ],
     [
@@ -828,7 +828,7 @@
     ],
     [
      "¿A qué hora quedamos?",
-     "Shall we…? para proponer (GB). Sin AT delante de what time."
+     "Shall we…? para proponer (GB). Se dice what time, casi siempre sin AT."
     ],
     [
      "¿Te viene bien el sábado?",
@@ -999,7 +999,7 @@
      "Con artículo: I share A flat."
     ],
     [
-     "Vivo en el primer piso.",
+     "Vivo en la primera planta.",
      "ON the first floor, no «in»."
     ],
     [
@@ -1217,7 +1217,7 @@
    "s": [
     [
      "¿A qué hora sale mi vuelo?",
-     "WHAT TIME = a qué hora, sin AT."
+     "WHAT TIME = a qué hora, casi siempre sin AT."
     ],
     [
      "Perdí mi conexión.",
@@ -1788,7 +1788,7 @@
     ],
     [
      "Por cierto, ¿cómo está tu familia?",
-     "By the way = por cierto. Family va en singular: how IS."
+     "By the way = por cierto. Family suele ir en singular: how IS."
     ],
     [
      "En realidad, no lo sabía.",
@@ -1878,7 +1878,7 @@
     "la piscina",
     "el agente inmobiliario",
     "la hipoteca",
-    "la chimenea",
+    "la chimenea (del salón)",
     "los muebles"
    ]
   },
@@ -1950,8 +1950,8 @@
     "el jefe",
     "el médico",
     "el abogado",
-    "el niño",
-    "los niños",
+    "el niño o la niña",
+    "los niños (niños y niñas)",
     "el hombre",
     "la mujer",
     "la gente",
@@ -2020,7 +2020,7 @@
     "nadar",
     "el fútbol",
     "el partido",
-    "ganar",
+    "ganar (un partido)",
     "perder",
     "cansado",
     "sano"
@@ -2045,9 +2045,9 @@
     "cargar (la batería)",
     "descargar",
     "el dinero",
-    "el banco",
+    "el banco (dinero)",
     "el paquete",
-    "la dirección",
+    "la dirección (calle y número)",
     "la inteligencia artificial",
     "la publicidad",
     "gratis",
@@ -2117,7 +2117,7 @@
     "bonito, mono",
     "feo",
     "amable",
-    "divertido, gracioso",
+    "gracioso",
     "tímido",
     "vago, perezoso",
     "inteligente, listo",
@@ -2333,7 +2333,7 @@
     "fuera de servicio (máquina)",
     "el técnico",
     "el aire acondicionado",
-    "la fuga, el escape",
+    "la fuga (de agua, de gas)",
     "reparar, arreglar",
     "el neumático",
     "la gasolina",
@@ -2383,7 +2383,7 @@
     "así que",
     "también (en medio de la frase)",
     "demasiado / también (al final)",
-    "bastante, suficiente",
+    "suficiente",
     "casi",
     "ya",
     "todavía (en frases negativas)",

@@ -15,7 +15,7 @@ const FACES = [
   { bg:"#7d6a7a", skin:"dore",  hair:"#c9a063", cut:"long",    top:"#ead9c0", neck:"v",    more:[] },
   { bg:"#5f7f74", skin:"dore",  hair:"#241813", cut:"ras",     top:"#d8b27a", neck:"col",  more:["barbe"] },
 ];
-const FACE_OF = { dylan:0, rebecca:1, laure:2, vincent:3 };
+const FACE_OF = { dylan:0, rebecca:1, laure:2, vincent:3, "jacques-breugne":7 };
 
 function faceSvg(id){
   let h = 7; for(const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
